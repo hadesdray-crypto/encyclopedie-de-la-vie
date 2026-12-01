@@ -195,6 +195,10 @@ def est_vivant(obs):
     )
 
 
+# Photos refusées à la vérification (tête invisible, animal mort, pas le bon animal...) : jamais reprises.
+REFUSEES = set(json.loads((RACINE / "src/data/photos-refusees.json").read_text())) if (RACINE / "src/data/photos-refusees.json").exists() else set()
+
+
 def choisir_photos(latin, combien):
     """Photos libres d'observations confirmées, jamais notées « mort »,
     en préférant celles notées « vivant ». Une seule photo par observation."""
@@ -206,7 +210,7 @@ def choisir_photos(latin, combien):
             continue
         for p in o.get("photos") or []:
             lic = (p.get("license_code") or "").lower()
-            if lic in LICENCES_PHOTO and p.get("url"):
+            if lic in LICENCES_PHOTO and p.get("url") and f"https://www.inaturalist.org/observations/{o['id']}" not in REFUSEES:
                 choix.append({
                     "url": p["url"].replace("/square.", "/medium."),
                     "auteur": p.get("attribution") or "",

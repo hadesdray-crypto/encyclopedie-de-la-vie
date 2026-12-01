@@ -17,6 +17,7 @@ import { demarrerHorsLigne } from "@/lib/hors-ligne";
 import { demarrerMajApk } from "@/lib/maj-apk";
 import { demarrerFleche } from "@/lib/fleche";
 import { demarrerImagesFiches } from "@/lib/image-fiche";
+import { demarrerCadrage } from "@/lib/cadrage";
 import { demarrerClavier } from "@/lib/clavier";
 import { demarrerLectureLongue } from "@/lib/lecture-longue";
 import { Accueil } from "@/pages/accueil";
@@ -134,6 +135,7 @@ function App() {
 
 demarrerBarreHaut();
 demarrerImagesFiches();
+demarrerCadrage();
 createRoot(document.getElementById("app")!).render(
   <StrictMode>
     <App />

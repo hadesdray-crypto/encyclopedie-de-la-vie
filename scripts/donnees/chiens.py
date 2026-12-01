@@ -47,6 +47,10 @@ RETIREES = {l.strip() for l in (RACINE / "scripts/chiens-photos-retirees.txt").r
 LICENCES_OK = ("cc0", "cc-zero", "public domain", "domaine public", "pd-", "cc by", "cc-by")
 
 
+# Photos refusées à la vérification (pas le bon animal, tête cachée...) : jamais reprises.
+REFUSEES = set(json.loads((Path(__file__).resolve().parents[2] / "src/data/photos-refusees.json").read_text())) if (Path(__file__).resolve().parents[2] / "src/data/photos-refusees.json").exists() else set()
+
+
 def get(url, binaire=False):
     for essai in range(4):
         try:
@@ -351,7 +355,7 @@ def collecter(limite=0):
                 photos.append(garde)
                 continue
             info = info_image(f)
-            if not info:
+            if not info or info["page"] in REFUSEES:
                 continue
             nom_fichier = f"{rid}-{len(photos) + 1}.webp"
             try:

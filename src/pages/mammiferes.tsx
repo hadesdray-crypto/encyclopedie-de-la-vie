@@ -34,6 +34,7 @@ import crisVerifies from "@/data/cris-verifies.json";
 import creditsPhotos from "@/data/credits-photos.json";
 import creditsPhotosAjouts from "@/data/credits-photos-ajouts.json";
 import photosExistantes from "@/data/photos.json";
+import { NotePhoto, ToujoursUtile } from "@/components/note-photo";
 import estimations from "@/data/estimations.json";
 
 type Estimation = { t: string; n: number; p?: number; accord?: number };
@@ -258,11 +259,13 @@ export function Fiche({ id, integre = false }: { id: string; integre?: boolean }
       <div className={`mx-auto mt-4 grid justify-center gap-4 ${grande?.imageFemelle ? "grid-cols-2" : "grid-cols-1"}`}>
         <figure className="text-center">
           <PhotoEntiere src={grande?.image ?? `m/${e.id}.webp`} id={e.id} nom={e.nom} className="medaillon-or mx-auto block size-40 overflow-hidden"><Portrait id={e.id} src={grande?.image} /></PhotoEntiere>
-          <p className="mt-1 text-[11px] texte-doux">Touche la photo pour la voir en entier.</p>
+          {grande || autre || A_PHOTO.has(e.id) ? <p className="mt-1 text-[11px] texte-doux">Touche la photo pour la voir en entier.</p> : null}
+          <NotePhoto src={grande?.image ?? `m/${e.id}.webp`} />
+          {!grande && !autre && !A_PHOTO.has(e.id) ? <p className="mx-auto mt-1 max-w-xs text-sm font-bold">Pas encore de photo de cet animal.</p> : null}
           {grande?.imageFemelle ? <figcaption className="mt-2 text-sm">Mâle</figcaption> : null}
         </figure>
         {grande?.imageFemelle ? (
-          <figure className="text-center"><PhotoEntiere src={grande.imageFemelle} id={e.id} nom={e.nom} className="medaillon-or mx-auto block size-40 overflow-hidden"><Portrait id={e.id} src={grande.imageFemelle} /></PhotoEntiere><figcaption className="mt-2 text-sm">Femelle</figcaption></figure>
+          <figure className="text-center"><PhotoEntiere src={grande.imageFemelle} id={e.id} nom={e.nom} className="medaillon-or mx-auto block size-40 overflow-hidden"><Portrait id={e.id} src={grande.imageFemelle} /></PhotoEntiere><NotePhoto src={grande.imageFemelle} /><figcaption className="mt-2 text-sm">Femelle</figcaption></figure>
         ) : null}
       </div>
       <Titre>{e.nom}</Titre>
@@ -282,6 +285,7 @@ export function Fiche({ id, integre = false }: { id: string; integre?: boolean }
       ) : null}
       {grande ? <p className="mx-auto mt-3 max-w-sm text-center text-lg"><Texte>{grande.phrase}</Texte></p> : null}
       {autre ? <p className="mx-auto mt-3 max-w-sm text-center text-lg"><Texte>{autre.phrase}</Texte></p> : null}
+      <ToujoursUtile id={e.id} />
       {autre?.dessin ? <p className="mt-1 text-center text-[11px] texte-doux">Dessin original fait pour l'application : ce n'est pas une photo.</p> : null}
       {CREDITS_PHOTOS[e.id] && !grande ? <p className="mt-1 text-center text-[11px] texte-doux">Photo : {credit(CREDITS_PHOTOS[e.id])}</p> : null}
       {!CREDITS_PHOTOS[e.id] && A_PHOTO.has(e.id) && !grande ? <p className="mt-1 text-center text-[10px] texte-doux">Source inconnue.</p> : null}
@@ -291,6 +295,7 @@ export function Fiche({ id, integre = false }: { id: string; integre?: boolean }
             <figure key={i}>
               <PhotoEntiere src={`g/${e.id}-${i + 1}.webp`} id={e.id} nom={e.nom} className="block w-full"><img src={`g/${e.id}-${i + 1}.webp`} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-[0_8px_18px_rgba(0,0,0,.4)]" /></PhotoEntiere>
               <figcaption className="mt-1 text-[10px] leading-tight texte-doux">{credit(c)}</figcaption>
+              <NotePhoto src={`g/${e.id}-${i + 1}.webp`} />
             </figure>
           ))}
         </div>

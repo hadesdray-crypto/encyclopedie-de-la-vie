@@ -37,6 +37,10 @@ LICENCES_OK = ("cc0", "public domain", "pd", "cc by", "cc-by")
 LICENCES_NON = ("nc", "nd")
 
 
+# Photos refusées à la vérification (pas d'oiseau, tête cachée, oiseau mort...) : jamais reprises.
+REFUSEES = set(json.loads((Path(__file__).resolve().parents[2] / "src/data/photos-refusees.json").read_text())) if (Path(__file__).resolve().parents[2] / "src/data/photos-refusees.json").exists() else set()
+
+
 def get(url, brut=False, essais=5):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     for k in range(essais):
@@ -226,7 +230,7 @@ def main():
             vus = set()
             for sexe, liste in groupes:
                 for p in liste:
-                    if p["fichier"] in vus:
+                    if p["fichier"] in vus or p["page"] in REFUSEES:
                         continue
                     vus.add(p["fichier"])
                     nom_f = f"{oid}-{len(fiche['photos'])}.webp"

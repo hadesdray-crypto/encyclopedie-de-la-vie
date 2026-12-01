@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { LuSearch } from "react-icons/lu";
 import donnees from "@/data/oiseaux.json";
 import { Entete, Titre } from "@/components/entete";
+import { NotePhoto, ToujoursUtile, texteNotePhoto } from "@/components/note-photo";
 import { voyagesDe } from "@/pages/voyageurs";
 import { GROUPES_OISEAUX, groupeOiseau } from "@/lib/groupes-oiseaux";
 
@@ -17,6 +18,8 @@ type Oiseau = {
 const OISEAUX = (donnees as { oiseaux: Oiseau[] }).oiseaux;
 const sansAccent = (t: string) => t.toLocaleLowerCase("fr").normalize("NFD").replace(/\p{M}/gu, "");
 const SEXE = { male: "Le mâle", femelle: "La femelle" } as const;
+/** La photo de l'oiseau lui-même (pas celle de son œuf). */
+const photoDe = (o: { photos: Photo[] }) => o.photos.find((p) => texteNotePhoto(p.src) !== "Son œuf.");
 
 export function OiseauxPage({ id, params }: { id?: string; params?: URLSearchParams }) {
   const fiche = id ? oiseauParId(id) : undefined;
@@ -29,7 +32,7 @@ function CarteOiseau({ o }: { o: Oiseau }) {
   return (
     <li>
       <a href={`#/oiseaux/${o.id}`} className="block rounded-3xl bg-card p-2 text-[#2a1c14]">
-        {o.photos[0] ? <img src={o.photos[0].src} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" /> : <span className="block aspect-[4/3] rounded-2xl bg-[#e9dcc8]" />}
+        {photoDe(o) ? <img src={photoDe(o)!.src} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" /> : <span className="block aspect-[4/3] rounded-2xl bg-[#e9dcc8]" />}
         <span className="mt-1 block font-display text-lg leading-tight">{o.nom}</span>
         <span className="block text-xs italic">{o.latin}</span>
         {o.cris.length ? <span className="block text-xs font-black text-[#8d4e1f]">{o.cris.length} cri{o.cris.length > 1 ? "s" : ""}</span> : null}
@@ -56,7 +59,7 @@ function Liste({ groupe }: { groupe: string | null }) {
     () =>
       GROUPES_OISEAUX.map((x) => {
         const membres = OISEAUX.filter((o) => groupeOiseau(o.latin) === x.id);
-        return { ...x, n: membres.length, photo: membres.find((o) => o.photos[0])?.photos[0].src };
+        return { ...x, n: membres.length, photo: membres.map(photoDe).find(Boolean)?.src };
       }).filter((x) => x.n > 0),
     [],
   );
@@ -119,10 +122,13 @@ export function Fiche({ o, integre = false }: { o: Oiseau; integre?: boolean }) 
           {o.pourquoi ? <p className="mt-1 texte-doux">{o.pourquoi}</p> : null}
         </div>
       ) : null}
+      <ToujoursUtile id={o.id} />
+      {!photoDe(o) ? <p className="mx-auto mt-3 max-w-xs rounded-2xl bg-white/10 px-3 py-2 text-center text-sm font-bold">Pas encore de photo de cet oiseau{o.photos.length ? " : seulement de son œuf" : ""}.</p> : null}
       {o.photos.map((p) => (
         <figure key={p.src} className="mt-4">
           <img src={p.src} alt={o.nom} className="mx-auto aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_10px_22px_rgba(0,0,0,.45)]" />
           <figcaption className="mt-1 text-center text-[11px] texte-doux">{p.sexe ? `${SEXE[p.sexe]} · ` : ""}<a href={p.page} target="_blank" rel="noreferrer">{p.auteur} · {p.licence}</a></figcaption>
+          <NotePhoto src={p.src} />
         </figure>
       ))}
       <section className="carte-nuit mt-4 rounded-3xl px-4 py-4">

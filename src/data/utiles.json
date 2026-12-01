@@ -1,0 +1,202 @@
+{
+"gyps-fulvus": {
+"texte": "Certains trouvent le vautour fauve pas très beau. Pourtant il nettoie la nature en mangeant les animaux morts, ce qui aide à empêcher les maladies de se propager.",
+"sources": [
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC8345826",
+"https://www.cambridge.org/core/product/EB2955C79C7A14558F3423C030A18BD6/core-reader",
+"https://bioone.org/journals/journal-of-raptor-research/volume-55/issue-3/JRR-20-22/Reviewing-the-Role-of-Vultures-at-the-Human-Wildlife-Livestock/10.3356/JRR-20-22.full"
+]
+},
+"gypaetus-barbatus": {
+"texte": "Certains trouvent le gypaète barbu un peu impressionnant. Pourtant il mange les os que les autres animaux laissent derrière eux, si bien que rien ne traîne dans la montagne.",
+"sources": [
+"https://Audubon.Org/news/the-lammergeier-0",
+"https://a-z-animals.com/articles/the-bone-breakers-meet-the-only-animal-that-eats-skeletons-for-breakfast/",
+"https://reed.edu/biology/courses/BIO342/2012_syllabus/2012_WEBSITES/IvyH.BeardedVultures.2012"
+]
+},
+"cathartes-aura": {
+"texte": "Certains trouvent l'urubu à tête rouge pas très joli. Pourtant il fait le ménage en mangeant les animaux morts, ce qui évite que les maladies se répandent.",
+"sources": [
+"https://www.nps.gov/miss/learn/nature/turkeyvulture2.htm",
+"https://mdc.mo.gov/wildlife/wildlife-facts/bird-facts/vulture-facts",
+"https://site.extension.uga.edu/camdenanr/2023/12/valuable-vultures/"
+]
+},
+"vultur-gryphus": {
+"texte": "Certains trouvent le condor des Andes un peu austère. Pourtant il nettoie les montagnes en mangeant les animaux morts, ce qui réduit les risques de maladies.",
+"sources": [
+"https://peru.wcs.org/en-us/Wildlife/Andean-Condor.aspx",
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC11288668",
+"https://bou.org.uk/?p=74653"
+]
+},
+"corvus-corax": {
+"texte": "Certains trouvent le grand corbeau sinistre. Pourtant il aide à nettoyer la nature en mangeant des animaux morts.",
+"sources": [
+"https://www.eol.org/pages/45510016/articles",
+"https://animalia.bio/common-raven",
+"https://www.nps.gov/articles/000/common-raven.htm"
+]
+},
+"1006071": {
+"texte": "Certains trouvent la hyène tachetée peu sympathique. Pourtant elle mange les restes d'animaux morts, ce qui garde les lieux propres et limite les maladies.",
+"sources": [
+"https://news.umich.edu/hyena-scavenging-provides-public-health-and-economic-benefits-to-african-cities",
+"https://www.scientificamerican.com/article/hungry-hyenas-can-help-human-health/",
+"https://www.bornfree.org.uk/news/30-facts-about-hyenas/"
+]
+},
+"1006072": {
+"texte": "Certains trouvent la hyène rayée un peu mystérieuse. Pourtant elle nettoie la nature en mangeant les restes d'animaux morts, et rien ne se perd.",
+"sources": [
+"https://www.oneearth.org/species-of-the-week-striped-hyena/",
+"https://india.mongabay.com/2023/10/scavenging-hyenas-save-carcass-disposal-costs/",
+"https://www.bornfree.org.uk/news/30-facts-about-hyenas/"
+]
+},
+"1004539": {
+"texte": "Certains trouvent les chauves-souris un peu étranges. Pourtant la roussette d'Égypte transporte du pollen et des graines, et aide ainsi les arbres et les plantes à se multiplier.",
+"sources": [
+"https://www.frontiersin.org/articles/10.3389/fevo.2021.641411/full",
+"https://www.eol.org/pt-BR/pages/323421/articles",
+"https://zenodo.org/records/7763021/files/Mphethe%20et%20al.%202023.pdf"
+]
+},
+"1004389": {
+"texte": "Certains trouvent les grandes chauves-souris un peu effrayantes. Pourtant la roussette paillée transporte des graines sur de très longues distances, ce qui aide de nouveaux arbres à pousser.",
+"sources": [
+"https://www.mpg.de/13271542/fruit-bats-seed-dispersal",
+"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4605647/",
+"https://doaj.org/article/5723410e623c45179fc9b8779c8c292b"
+]
+},
+"1004507": {
+"texte": "Certains trouvent les grandes chauves-souris appelées renards volants impressionnantes. Pourtant elles aident les arbres à faire des fruits en transportant leur pollen, comme pour le durian.",
+"sources": [
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC5677486",
+"https://www.nationalgeographic.com/animals/article/animals-science-nature-bats-pollination-durian-mutualism",
+"https://www.frontiersin.org/articles/10.3389/fevo.2021.641411/full"
+]
+},
+"1005262": {
+"texte": "Certaines personnes ont peur des chauves-souris. Pourtant le molosse du Brésil mange chaque nuit énormément d'insectes, dont ceux qui abîment les récoltes.",
+"sources": [
+"https://agris.fao.org/search/en/records/65dec6ca0f3e94b9e5d130ad",
+"https://pubmed.ncbi.nlm.nih.gov/18536245/",
+"https://ask.ifas.ufl.edu/uw289"
+]
+},
+"1004339": {
+"texte": "Certains trouvent les taupes embêtantes dans le jardin. Pourtant elles aèrent la terre, ce qui aide les plantes à pousser, et mangent des petites bêtes qui abîment les racines.",
+"sources": [
+"https://www.wildlifeonline.me.uk/animals/species/european-mole",
+"https://www.iucn-uk-peatlandprogramme.org/wildlife-explorer/mammals/mole",
+"https://soil.evs.buffalo.edu/index.php/Moles"
+]
+},
+"1004300": {
+"texte": "Certains trouvent le condylure à nez étoilé très bizarre. Pourtant il aère la terre humide en creusant ses galeries et mange des petits animaux de la terre, comme les vers.",
+"sources": [
+"https://eol.org/pages/327366/articles",
+"https://www.purdue.edu/uns/html3month/2004/040603.Gibb.mole.html",
+"https://soil.evs.buffalo.edu/index.php/Moles"
+]
+},
+"1000023": {
+"texte": "Certains trouvent l'opossum de Virginie pas très mignon. Pourtant il mange des tiques et des escargots, et il aide à nettoyer en mangeant des animaux morts.",
+"sources": [
+"https://vetmed.illinois.edu/vetmed-wildlife-blog/why-should-i-care-about-virginia-opossums/",
+"https://blogs.ifas.ufl.edu/leeco/?p=2139",
+"https://www.cbc.ca/natureofthings/features/opossums-misunderstood-marsupials"
+]
+},
+"1000520": {
+"texte": "Certains trouvent l'oryctérope étrange avec son long museau. Pourtant les grands terriers qu'il creuse servent d'abris à beaucoup d'autres animaux, comme des oiseaux et des reptiles.",
+"sources": [
+"https://www.wits.ac.za/news/latest-news/opinion/2020/2020-11/daytime-sightings-of-aardvarks-show-troubled-times-in-the-kalahari.html",
+"https://researchrepository.ru.ac.za/handle/123456789/4329",
+"https://repository.up.ac.za/handle/2263/89641"
+]
+},
+"1006119": {
+"texte": "Certains trouvent le tapir un peu bizarre avec son petit nez en trompe. Pourtant il mange des fruits puis sème leurs graines en se promenant, ce qui aide la forêt à repousser.",
+"sources": [
+"https://www.woodwellclimate.org/tapirs-can-play-surprising-role-in-amazon-forest-restoration",
+"https://www.scielo.br/j/aa/a/tcyw5Y5qmppHJnjhxFkGdXm/?lang=en",
+"https://news.mongabay.com/short-article/2026/04/celebrating-the-gardeners-of-the-forest-on-world-tapir-day/"
+]
+},
+"1006117": {
+"texte": "Certains trouvent le tapir de Malaisie curieux avec sa robe noire et blanche. Pourtant il mange beaucoup de plantes et de fruits et répand leurs graines, ce qui aide la forêt à se renouveler.",
+"sources": [
+"https://repositorio.unesp.br/handle/11449/112794",
+"https://news.mongabay.com/short-article/2026/04/celebrating-the-gardeners-of-the-forest-on-world-tapir-day/",
+"https://www.malaymail.com/news/what-you-think/2026/05/27/saving-the-tapir-saving-our-forests-kim-catalina-richard-and-hasmahzaiti-omar/221558"
+]
+},
+"1006116": {
+"texte": "Certains trouvent le tapir de Baird un peu drôle à regarder. Pourtant il sème des graines dans ses crottes en se promenant, ce qui aide la forêt à repousser.",
+"sources": [
+"https://guatemala.wcs.org/en-us/Wildlife/Bairds-tapir.aspx",
+"https://www.rewild.org/wild-about/bairds-tapir",
+"https://repository.si.edu/server/api/core/bitstreams/89d324ec-b121-46ef-9cec-06ed79d87fa1/content"
+]
+},
+"1000166": {
+"texte": "Certains trouvent le diable de Tasmanie bien trop grognon. Pourtant il nettoie la forêt en mangeant les animaux morts, petits comme grands.",
+"sources": [
+"https://pmc.ncbi.nlm.nih.gov/articles/PMC7089560",
+"https://pubmed.ncbi.nlm.nih.gov/30487308/",
+"https://www.utas.edu.au/news/2018/11/29/801-tassie-devils-decline-has-left-a-feast-of-carrion-for-feral-cats/"
+]
+},
+"1005800": {
+"texte": "Certains trouvent le pangolin géant bizarre avec ses grandes écailles. Pourtant il mange énormément de fourmis et de termites, ce qui garde leur nombre en équilibre.",
+"sources": [
+"https://www.ifaw.org/journal/pangolins-ecosystem-gardeners",
+"https://earthsky.org/?p=524360",
+"https://news.mongabay.com/2025/02/pangolin-burrows-are-biodiversity-magnets-in-burnt-forests-study-shows/"
+]
+},
+"1005808": {
+"texte": "Certains trouvent la mouffette rayée gênante à cause de son odeur. Pourtant elle mange beaucoup d'insectes et de petits rongeurs qui abîment les cultures.",
+"sources": [
+"https://www.maine.gov/dacf/php/gotpests/othercritters/skunks.htm",
+"https://www.nps.gov/articles/species-spotlight-striped-skunk.htm",
+"https://www.fws.gov/story/living-skunks"
+]
+},
+"1004880": {
+"texte": "Certains trouvent la chauve-souris vampire effrayante. Pourtant sa salive contient une substance que des chercheurs étudient pour fabriquer un médicament qui aiderait des malades.",
+"sources": [
+"https://www.sciencenews.org/article/nifty-spittle-compound-bat-saliva-may-aid-stroke-patients",
+"https://www.scientificamerican.com/article/vampire-bat-saliva-compou",
+"https://discovermagazine.com/technology/draculin-stroke-drug-from-vampire-bats-moves-closer-to-circulation"
+]
+},
+"1001280": {
+"texte": "Certains trouvent le rat-taupe nu très bizarre. Pourtant il résiste si bien à certaines maladies que des scientifiques l'étudient pour apprendre à mieux soigner les gens.",
+"sources": [
+"https://www.cam.ac.uk/stories/weird-naked-mole-rats",
+"https://link.springer.com/article/10.1007/s42991-025-00549-0",
+"https://www.mcgill.ca/bioengineering-hyperbook/article/physics-superorganisms-2024/naked-mole-rats"
+]
+},
+"1006390": {
+"texte": "Certains trouvent l'hippopotame gros et pas très élégant. Pourtant ses crottes apportent à la rivière des éléments qui aident la vie dans l'eau.",
+"sources": [
+"https://www.smithsonianmag.com/smart-news/east-africa-relies-hippo-poop-transport-key-nutrient-180972086/",
+"https://news.ucsb.edu/2015/015281/life-force-african-rivers",
+"https://news.mongabay.com/2019/05/hippos-poop-a-lot-of-silica-and-thats-critical-for-africas-rivers-and-lakes/"
+]
+},
+"1005519": {
+"texte": "Certaines personnes n'aiment pas trop les chauves-souris. Pourtant la sérotine brune mange des insectes, comme les scarabées, qui abîment les cultures.",
+"sources": [
+"https://ask.ifas.ufl.edu/uw289",
+"https://mdc.mo.gov/discover-nature/field-guide/big-brown-bat",
+"https://njaes.rutgers.edu/FS1270"
+]
+}
+}

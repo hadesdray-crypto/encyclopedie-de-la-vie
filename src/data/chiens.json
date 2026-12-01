@@ -120,13 +120,6 @@
      "auteur": "Teddy Llovet",
      "licence": "CC BY 2.0",
      "page": "https://commons.wikimedia.org/wiki/File:Turkish_Akbash.jpg"
-    },
-    {
-     "fichier": "Akbash dog on guard.jpg",
-     "src": "chiens/akbash-2.webp",
-     "auteur": "Jerry Kirkhart from Los Osos, Calif.",
-     "licence": "CC BY 2.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Akbash_dog_on_guard.jpg"
     }
    ],
    "pays": [
@@ -2534,13 +2527,6 @@
      "auteur": "Gautier Barbe",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Tete_Border_Terrier.JPG"
-    },
-    {
-     "fichier": "Border terrier 10.jpg",
-     "src": "chiens/border-terrier-2.webp",
-     "auteur": "Emmanuelle Adjoa Bessi",
-     "licence": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Border_terrier_10.jpg"
     }
    ]
   },
@@ -2633,13 +2619,6 @@
      "auteur": "Pleple2000",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Australian_Cattle_Dog_22.04.2012_5pl.jpg"
-    },
-    {
-     "fichier": "Peaceful rural scene in South East Queensland.jpg",
-     "src": "chiens/bouvier-australien-2.webp",
-     "auteur": "George Jackman",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Peaceful_rural_scene_in_South_East_Queensland.jpg"
     }
    ],
    "pays": [
@@ -3568,13 +3547,6 @@
      "auteur": "Alephalpha",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Briquet_Griffon_Vendeen.jpg"
-    },
-    {
-     "fichier": "Medium Vendéen Griffon.JPG",
-     "src": "chiens/briquet-griffon-vendeen-2.webp",
-     "auteur": "Canarian",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Medium_Vend%C3%A9en_Griffon.JPG"
     }
    ]
   },
@@ -4913,13 +4885,6 @@
      "auteur": "Auteur inconnu",
      "licence": "CC BY 2.5",
      "page": "https://commons.wikimedia.org/wiki/File:PolishScenthound-SCARLETzGraj%C4%85cejSfory.wl.B.Zieli%C5%84ska.foto.1.jpg"
-    },
-    {
-     "fichier": "PolishScenthounds-Konkurs dzikarzy i tropowców Przechlewko maj 2004.jpg",
-     "src": "chiens/chien-courant-polonais-2.webp",
-     "auteur": "Auteur inconnu",
-     "licence": "CC BY 2.5",
-     "page": "https://commons.wikimedia.org/wiki/File:PolishScenthounds-Konkurs_dzikarzy_i_tropowc%C3%B3w_Przechlewko_maj_2004.jpg"
     }
    ],
    "pays": [
@@ -6251,15 +6216,7 @@
    "origine": "Îles Marquises (Polynésie française)",
    "intro": "Le chien des Marquises ou chien marquisien est une race de chien éteinte des îles Marquises, en Polynésie française. Comme d'autres souches de chiens polynésiens, il a été introduit aux Marquises par les ancêtres des Polynésiens lors de leurs migrations. Servant de totem tribal et de symbole religieux, il était parfois consommé comme viande bien que moins fréquemment que dans d'autres parties du Pacifique en raison de sa rareté. On pense que ces chiens indigènes se sont éteints avant l'arrivée des Européens, qui n'ont pas signalé leur présence sur les îles.",
    "histoire": "On sait peu de choses sur le chien des Marquises. Il a été introduit dans l'archipel par les premiers colons polynésiens, en même temps que le poulet et le cochon domestiques, et que le rat polynésien. On pense que l'espèce s'est éteinte avant l'arrivée des explorateurs espagnols en 1595, bien que certains aient pu survivre au-delà de cette date.",
-   "photos": [
-    {
-     "fichier": "Dog relief from meʻae Iʻipona, Puamaʻu Village, Hiva Oa, Marquesas Islands, photograph by Moth Clark, 2009 (levels adjusted).jpg",
-     "src": "chiens/chien-des-marquises-1.webp",
-     "auteur": "Moth Clark",
-     "licence": "CC BY-SA 2.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Dog_relief_from_me%CA%BBae_I%CA%BBipona,_Puama%CA%BBu_Village,_Hiva_Oa,_Marquesas_Islands,_photograph_by_Moth_Clark,_2009_(levels_adjusted).jpg"
-    }
-   ]
+   "photos": []
   },
   {
    "id": "chien-du-groenland",
@@ -6353,15 +6310,7 @@
    "groupe": "8",
    "fci": "301",
    "vie": "environ 13 ans",
-   "photos": [
-    {
-     "fichier": "American water spaniel 01.jpg",
-     "src": "chiens/chien-d-eau-americain-1.webp",
-     "auteur": "Auteur inconnu",
-     "licence": "CC BY 2.5",
-     "page": "https://commons.wikimedia.org/wiki/File:American_water_spaniel_01.jpg"
-    }
-   ],
+   "photos": [],
    "pays": [
     "USA"
    ]
@@ -7193,13 +7142,6 @@
      "auteur": "de:Benutzer:Jan Eduard, contrast Pleple2000",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Cirneco_dell_Etna_611.jpg"
-    },
-    {
-     "fichier": "Cirneco.JPG",
-     "src": "chiens/cirneco-de-l-etna-2.webp",
-     "auteur": "Arsène lapin",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Cirneco.JPG"
     }
    ],
    "pays": [
@@ -7308,13 +7250,6 @@
      "auteur": "Jean-Pol GRANDMONT",
      "licence": "CC BY 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:%22Bill%22_-_Cocker_spaniel_anglais_1.jpg"
-    },
-    {
-     "fichier": "Working Cocker retrieving game.jpg",
-     "src": "chiens/cocker-spaniel-anglais-2.webp",
-     "auteur": "Xavier Laurent Lévy",
-     "licence": "CC BY-SA 4.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Working_Cocker_retrieving_game.jpg"
     }
    ],
    "pays": [
@@ -8201,13 +8136,6 @@
      "auteur": "Auteur inconnu",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:AmericanFoxhound2.jpg"
-    },
-    {
-     "fichier": "Steepleschase Atlanta American Foxhound.jpg",
-     "src": "chiens/foxhound-americain-2.webp",
-     "auteur": "Jack Kennard from Atlanta, USA",
-     "licence": "CC BY 2.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Steepleschase_Atlanta_American_Foxhound.jpg"
     }
    ],
    "pays": [
@@ -8328,13 +8256,6 @@
      "auteur": "Canarian",
      "licence": "CC BY-SA 4.0",
      "page": "https://commons.wikimedia.org/wiki/File:Frenchhoundtricolore.jpg"
-    },
-    {
-     "fichier": "Meute chien Bourbansais.jpg",
-     "src": "chiens/francais-tricolore-2.webp",
-     "auteur": "Abujoy",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Meute_chien_Bourbansais.jpg"
     }
    ],
    "pays": [
@@ -10003,15 +9924,7 @@
    "groupe": "9",
    "fci": "227",
    "portee": "environ 4,9 petits",
-   "photos": [
-    {
-     "fichier": "Lhasaapso.jpg",
-     "src": "chiens/lhassa-apso-1.webp",
-     "auteur": "Lhasaapso",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Lhasaapso.jpg"
-    }
-   ],
+   "photos": [],
    "pays": [
     "CHN"
    ]
@@ -13939,15 +13852,7 @@
    "queue": "mince longue et velue",
    "intro": "Le vertagus, vertragus, ouertragoï ou lévrier celte, est un lévrier d'origine asiatique aujourd'hui disparu. Le terme celte, ouertragoï, est adapté au latin et cité par Martial et Julius Firmicus Maternus.",
    "histoire": "Au IIe millénaire av. J.-C., ce lévrier était utilisé pour la chasse en terrain découvert. En l'an 139, Flavius Arrien, dit Xenophon le Jeune, écrit un traité de la chasse décrivant la sélection, l'élevage et les techniques de dressage pour la chasse à vue avec des vertragi.",
-   "photos": [
-    {
-     "fichier": "Evariste Luminais, 1906, Gaulois revenant de la chasse, huile sur toile,60,5 x 50 cm,Musée des Beaux-Arts de Rennes.jpg",
-     "src": "chiens/vertagus-1.webp",
-     "auteur": "Évariste-Vital Luminais",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Evariste_Luminais,_1906,_Gaulois_revenant_de_la_chasse,_huile_sur_toile,60,5_x_50_cm,Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg"
-    }
-   ],
+   "photos": [],
    "pays": [
     "GBR",
     "FRA",
@@ -14658,15 +14563,7 @@
    "intro": "L'American Bobtail ou bobtail américain est une nouvelle race de chat originaire des États-Unis. Ce chat de taille moyenne à grande est caractérisé par sa quasi-absence de queue.",
    "histoire": "La race fut découverte en 1965 par un couple d'Américains, les Sanders, dans l'État de l'Arizona. Le chaton avait une allure sauvage et la queue courte et remontée sur le dos. Ils décidèrent immédiatement de l'adopter et le nommèrent Yodie.",
    "vie_texte": "Son espérance de vie se situe entre onze et quinze ans.",
-   "photos": [
-    {
-     "fichier": "Bobtail Tabby Cat MISSI WITH BABY-1996.jpg",
-     "src": "chiens/bobtail-americain-1.webp",
-     "auteur": "User:Klarissae",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Bobtail_Tabby_Cat_MISSI_WITH_BABY-1996.jpg"
-    }
-   ],
+   "photos": [],
    "pays": [
     "USA"
    ]
@@ -15911,13 +15808,6 @@
      "auteur": "Heikki Siltala",
      "licence": "CC BY 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:GIC_Arhantin_Samuli.JPG"
-    },
-    {
-     "fichier": "Foreign white (SIAw67) and siamese (SIAn).JPG",
-     "src": "chiens/foreign-white-2.webp",
-     "auteur": "Heikki Siltala",
-     "licence": "CC BY 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Foreign_white_(SIAw67)_and_siamese_(SIAn).JPG"
     }
    ],
    "pays": [
@@ -15974,13 +15864,6 @@
      "auteur": "Dave Scelfo from Point Pleasant Beach, NJ, USA",
      "licence": "CC BY-SA 2.0",
      "page": "https://commons.wikimedia.org/wiki/File:Havana_Brown_-_choco.jpg"
-    },
-    {
-     "fichier": "Havana Brown - brown whiskers.jpg",
-     "src": "chiens/havana-brown-2.webp",
-     "auteur": "Dave Scelfo from Point Pleasant Beach, NJ, USA",
-     "licence": "CC BY-SA 2.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Havana_Brown_-_brown_whiskers.jpg"
     }
    ],
    "pays": [
@@ -16111,13 +15994,6 @@
      "auteur": "Bebopscrx",
      "licence": "CC BY-SA 3.0",
      "page": "https://commons.wikimedia.org/wiki/File:Laperm_LH_blacktabby_white.jpg"
-    },
-    {
-     "fichier": "Laperm blacktortie white.jpg",
-     "src": "chiens/laperm-2.webp",
-     "auteur": "Bebopscrx",
-     "licence": "CC BY-SA 3.0",
-     "page": "https://commons.wikimedia.org/wiki/File:Laperm_blacktortie_white.jpg"
     }
    ],
    "pays": [

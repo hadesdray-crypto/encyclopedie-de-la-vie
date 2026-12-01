@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-01",
+    "titre": "Toutes les photos vérifiées une par une",
+    "points": [
+      "Les 5 666 photos d'animaux ont été regardées une par une, plusieurs fois : on doit voir l'animal et sa tête.",
+      "Les photos sans tête, où on ne reconnaissait pas l'animal, où il avait l'air mort, ou qui montraient autre chose (timbre, objet, foule, mauvais animal) ont été retirées : 278 photos principales, 76 photos de galerie, 42 photos d'oiseaux et 17 de chiens et chats. Quand une autre bonne photo du même animal existait, elle a pris la place ; sinon la fiche dit « Pas encore de photo ».",
+      "Sous certaines photos, un petit mot explique : l'animal dort, ce sont ses os (squelette ou fossile), c'est un animal de musée, ou c'est son œuf. Un oiseau n'est plus jamais montré par son œuf en premier.",
+      "Les photos rognées sont maintenant centrées sur la tête de l'animal.",
+      "Nouveau : « Tous les animaux sont utiles », pour 25 animaux que certains trouvent moches (vautours, hyènes, chauves-souris, taupes, rat-taupe nu…), avec 3 sources pour chacun."
+    ]
+  },
+  {
     "date": "2026-11-23",
     "titre": "Les vrais noms des oiseaux",
     "points": [

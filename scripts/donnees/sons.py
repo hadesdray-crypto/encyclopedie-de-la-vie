@@ -315,6 +315,8 @@ def main(n_cris, n_photos):
                 cand += source(latin)
             except Exception as exc:  # noqa: BLE001
                 print("  photo", latin, exc, file=sys.stderr)
+        refusees = set(lire("photos-refusees.json", []))
+        cand = [c for c in cand if c["source"] not in refusees]
         cand.sort(key=trier)
         ok = False
         for c in cand[:6]:
