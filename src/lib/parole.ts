@@ -1,7 +1,7 @@
 // Une seule voix pour toute l'application : on sait toujours si Plume parle,
 // et le bouton Pause de Plume peut l'arrêter de n'importe où.
 import { useEffect, useState } from "react";
-import { lire, stopper } from "@/components/voix";
+import { lire, lireAnglais, stopper } from "@/components/voix";
 
 let enCours = false;
 let dernierTexte = "";
@@ -16,6 +16,15 @@ export function dire(texte: string, fin?: () => void) {
   dernierTexte = texte;
   publier(true);
   lire(texte, () => {
+    publier(false);
+    fin?.();
+  });
+}
+
+/** Dire en anglais (école de Plume). */
+export function direAnglais(texte: string, fin?: () => void) {
+  publier(true);
+  lireAnglais(texte, () => {
     publier(false);
     fin?.();
   });

@@ -11,6 +11,7 @@ import { VERSION_APP, accepterMiseAJour, relancerHorsLigne, useHorsLigne, verifi
 import { permettreInternet, useInternet } from "@/lib/internet";
 import { Portrait } from "@/components/portrait";
 import { PorteParents } from "@/components/porte-parents";
+import { EcoleParents } from "@/components/ecole-parents";
 import { ModeDeveloppeur } from "@/components/dev-parents";
 
 export function ProfilPage() {
@@ -96,6 +97,7 @@ export function CoinParents() {
         <PorteParents>
         <div className="mt-2 text-sm">
           <p className="mb-3 font-extrabold">Les paquets de cartes : un paquet de 5, 10 ou 15 cartes chaque jour, et d'autres à gagner en lisant des fiches et en jouant.</p>
+          <EcoleParents />
           <TempsParJour />
           <PhotoDeFin />
           <AdresseConcepteur />

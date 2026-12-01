@@ -118,6 +118,41 @@ export async function lire(texte: string, onFin: () => void) {
   suite();
 }
 
+/** Lire un mot ou une phrase en anglais (école de Plume) : la voix anglaise de l'appareil, un peu plus lente. */
+export async function lireAnglais(texte: string, onFin: () => void) {
+  const moi = ++jeton;
+  const fini = () => {
+    if (moi === jeton) onFin();
+  };
+  const native = voixNative();
+  if (native) {
+    try {
+      await native.stop();
+      if (moi !== jeton) return;
+      await native.speak({ text: texte, lang: "en-GB", rate: 0.85 * tauxVoix(), pitch: 1 });
+    } catch {
+      /* pas de voix anglaise installée */
+    }
+    fini();
+    return;
+  }
+  if (!("speechSynthesis" in window)) {
+    fini();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const voix = window.speechSynthesis.getVoices();
+  const anglaise = voix.find((v) => v.lang.toLowerCase().startsWith("en-gb")) ?? voix.find((v) => v.lang.toLowerCase().startsWith("en"));
+  const phrase = new SpeechSynthesisUtterance(texte);
+  phrase.lang = "en-GB";
+  phrase.rate = 0.85 * tauxVoix();
+  if (anglaise) phrase.voice = anglaise;
+  phrase.onend = fini;
+  phrase.onerror = fini;
+  window.speechSynthesis.resume();
+  window.speechSynthesis.speak(phrase);
+}
+
 export function stopper() {
   jeton++;
   voixNative()?.stop().catch(() => {});

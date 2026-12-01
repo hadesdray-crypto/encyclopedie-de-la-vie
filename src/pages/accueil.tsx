@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState, type ComponentType } from "react";
-import { LuBird, LuBone, LuBookOpen, LuChevronRight, LuCrown, LuDices, LuDog, LuFlame, LuHourglass, LuLayers, LuMap, LuPawPrint, LuRabbit, LuSearch, LuSettings, LuTv } from "react-icons/lu";
+import { LuBird, LuBone, LuBookOpen, LuChevronRight, LuCrown, LuDices, LuDog, LuFlame, LuHourglass, LuGraduationCap, LuLayers, LuMap, LuPawPrint, LuRabbit, LuSearch, LuSettings, LuTv } from "react-icons/lu";
 import { Installer } from "@/components/installer";
 import { voixPossible } from "@/components/voix";
 import { avatar } from "@/lib/reglages";
@@ -7,6 +7,7 @@ import { paquetDuJour, paquetsDisponibles, paquetsIllimites } from "@/lib/recomp
 import { lireVues } from "@/lib/carnet";
 import { defiFait, serie } from "@/lib/defis";
 import { dire } from "@/lib/parole";
+import { ecoleActive, reglagesEcole, seanceDuJourFaite } from "@/lib/ecole";
 import { plumeDit, plumeParleSeule, plumePeutProposer, presentationFaite } from "@/lib/plume";
 
 // La carte du monde de l'Aventure est lourde : elle se charge juste après la page.
@@ -151,6 +152,18 @@ export function Accueil() {
           <LuLayers className="absolute -bottom-1 right-1 size-12 text-white/35" aria-hidden="true" />
         </a>
       </div>
+
+      {/* L'école de Plume (un parent peut la cacher ou l'éteindre dans le Coin des parents) */}
+      {ecoleActive() && reglagesEcole().accueil ? (
+        <a href="#/ecole" className="relative mt-2.5 flex min-h-[4.6rem] items-center gap-3 overflow-hidden rounded-[1.4rem] px-3 py-2.5 shadow-[0_10px_22px_rgba(0,0,0,.45)]" style={{ background: "linear-gradient(160deg,#ffcf5a,#e0892a)" }}>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[1.35rem] text-[#2a1650]">L'école de Plume</span>
+            <span className="block text-[12.5px] font-bold leading-tight text-[#3a2410]">Maths, français, anglais, écriture : {reglagesEcole().duree} minutes par jour</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-[#2a1650] px-3 py-1 text-xs font-black text-[#f3d48a]">{seanceDuJourFaite() ? "Faite aujourd'hui" : "Séance à faire"}</span>
+          <LuGraduationCap className="absolute -bottom-1 right-24 size-11 text-[#2a1650]/20" aria-hidden="true" />
+        </a>
+      ) : null}
 
       {/* La carte du monde */}
       <a href="#/voyageurs" className="relative mt-2.5 block h-[7.4rem] overflow-hidden rounded-[1.4rem] border-2 border-[#e8c98a] bg-[#14214a] shadow-[0_10px_22px_rgba(0,0,0,.45)]">

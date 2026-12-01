@@ -56,6 +56,7 @@ function VersOptions() {
   location.replace("#/options");
   return null;
 }
+const Ecole = lazy(() => import("@/pages/ecole").then((m) => ({ default: m.EcolePage })));
 const Options = lazy(() => import("@/pages/options").then((m) => ({ default: m.OptionsPage })));
 
 type Page = ComponentType<{ id?: string; params: URLSearchParams }>;
@@ -87,6 +88,7 @@ const ROUTES: [string, Page][] = [
   ["/voyageurs", Voyageurs],
   ["/oiseaux", Oiseaux],
   ["/domestiques", Domestiques],
+  ["/ecole", Ecole],
   ["/migrations", Migrations],
 ];
 

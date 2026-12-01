@@ -11,6 +11,7 @@ const SOURCES = [
   ["Liste rouge de l'UICN, World Spider Catalog, Reptile Database, AmphibiaWeb, AviList", "Nombres d'espèces. L'application écrit des chiffres prudents (« plus de… »)."],
   ["Movebank", "Études GPS publiques (lion de Tsavo, kinkajou). Les trajets ne sont chargés qu'avec l'accord d'un adulte."],
   ["Polices Nunito et Fraunces", "Licence SIL Open Font License."],
+  ["Police d'écriture attachée Playwrite FR Trad (Google / TypeTogether), pour l'école de Plume", "Licence SIL Open Font License."],
 ];
 
 export function SourcesPage() {
