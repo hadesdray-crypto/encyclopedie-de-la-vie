@@ -8,6 +8,8 @@ import {
   abonnerEcole,
   ajusterNiveau,
   bilanCompetences,
+  effacerSignalementsEcole,
+  questionsSignalees,
   changerReglages,
   erreursEcole,
   joursEcole,
@@ -144,6 +146,16 @@ function CarnetProgres() {
               {e.enonce} — réponse donnée : « {e.donne} », bonne réponse : « {e.solution} »
             </p>
           ))}
+        </div>
+      ) : null}
+      {questionsSignalees().length ? (
+        <div className="rounded-2xl bg-white/60 px-3 py-2">
+          <p className="font-extrabold">Questions signalées par l'enfant</p>
+          <p className="text-xs opacity-80">Avec le petit « ? ». À transmettre au Concepteur pour correction (l'adresse d'envoi est à compléter).</p>
+          {questionsSignalees().map((x) => (
+            <p key={x.cle} className="border-t border-black/10 py-1 first:border-0">{x.enonce} — réponse attendue : « {x.solution} »</p>
+          ))}
+          <button type="button" onClick={effacerSignalementsEcole} className="mt-1 text-xs font-extrabold underline">Effacer la liste</button>
         </div>
       ) : null}
       {!jours.length && !erreurs.length ? <p className="opacity-80">Rien encore : le carnet se remplit après la première séance.</p> : null}

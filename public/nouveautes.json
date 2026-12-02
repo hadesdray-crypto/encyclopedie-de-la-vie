@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-02",
+    "titre": "L'école de Plume : corrections",
+    "points": [
+      "Le bouton Retour (et la flèche du téléphone) ramène bien à l'école puis à l'accueil, sans relancer la séance.",
+      "Nouveau petit « ? » sous chaque question de l'école pour signaler une erreur : la liste va dans le carnet de progrès du Coin des parents."
+    ]
+  },
+  {
+    "date": "2026-12-02",
     "titre": "L'école de Plume",
     "points": [
       "Nouveau : l'école de Plume, sur l'accueil. Des exercices de maths, de français, d'anglais et d'écriture attachée, d'après les programmes officiels de l'école (CE1, CE2 et CM1).",

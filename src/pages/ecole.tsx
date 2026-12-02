@@ -24,6 +24,7 @@ import {
   reglagesEcole,
   reponseJuste,
   seanceDuJourFaite,
+  signalerQuestion,
   testFait,
   type Matiere,
   type Question,
@@ -34,7 +35,14 @@ import { sons } from "@/lib/sons";
 import { bonneReponse } from "@/lib/recompenses";
 import { definirEcran, plumeDit, plumeFete } from "@/lib/plume";
 import { useModeJeu, useQuitterPartie } from "@/lib/mode-jeu";
-import { aller } from "@/lib/routeur";
+import { peutRevenir } from "@/lib/routeur";
+
+/** Revenir à l'accueil de l'école : un pas en arrière (comme la flèche du téléphone), sans empiler de page. */
+function retourEcole() {
+  taire();
+  if (peutRevenir()) window.history.back();
+  else window.location.replace("#/ecole");
+}
 
 const ICONES: Record<Matiere, typeof LuCalculator> = { maths: LuCalculator, francais: LuBookOpen, anglais: LuLanguages, ecriture: LuPencilLine };
 const FONDS: Record<Matiere, string> = {
@@ -211,7 +219,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
   const quitter = useCallback(() => {
     taire();
     enregistrerTemps(false);
-    aller("/ecole");
+    retourEcole();
   }, [enregistrerTemps]);
   useQuitterPartie(!fini, quitter);
 
@@ -301,7 +309,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
     const total = bilan.ok + bilan.ko;
     return (
       <main className="mx-auto max-w-xl px-3 pt-2">
-        <EnTete titre={titre} onQuitter={() => aller("/ecole")} />
+        <EnTete titre={titre} onQuitter={retourEcole} />
         <section className="apparait mt-6 rounded-[1.6rem] bg-card px-5 py-6 text-center text-[#2a1c14]">
           <p className="font-display text-3xl">Séance finie !</p>
           <p className="mt-2 text-lg font-bold">{bilan.ok} bonne{bilan.ok > 1 ? "s" : ""} réponse{bilan.ok > 1 ? "s" : ""} sur {total}.</p>
@@ -317,7 +325,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
             })}
           </div>
         </section>
-        <button type="button" onClick={() => aller("/ecole")} className="bouton-jeu mt-4 w-full rounded-full py-4 font-display text-2xl">Retour à l'école</button>
+        <button type="button" onClick={retourEcole} className="bouton-jeu mt-4 w-full rounded-full py-4 font-display text-2xl">Retour à l'école</button>
       </main>
     );
   }
@@ -341,6 +349,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
         </div>
       )}
       {etape ? <QuestionVue key={numero} q={etape.q} repondu={reponse} onRepondre={repondre} /> : <p className="mt-6 text-center">Plus de question pour l'instant.</p>}
+      {etape ? <PetitSignal q={etape.q} /> : null}
       {reponse && etape ? (
         <Resultat
           juste={reponse.juste}
@@ -359,6 +368,26 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
         />
       ) : null}
     </main>
+  );
+}
+
+/** Le tout petit « ? » : signaler une erreur dans cette question (la liste va dans le Coin des parents). */
+function PetitSignal({ q }: { q: Question }) {
+  const [etat, setEtat] = useState<"rien" | "demande" | "fait">("rien");
+  useEffect(() => setEtat("rien"), [q]);
+  if (etat === "fait") return <p className="mt-3 text-center text-xs font-bold text-[#d9c7ff]">Merci ! Un parent verra ce message dans le Coin des parents.</p>;
+  if (etat === "demande")
+    return (
+      <div className="mx-auto mt-3 flex max-w-xs items-center justify-center gap-2 text-xs font-bold">
+        <span>Il y a une erreur dans cette question ?</span>
+        <button type="button" onClick={() => { signalerQuestion(q); setEtat("fait"); }} className="rounded-full bg-card px-3 py-1.5 font-extrabold text-[#2a1c14]">Oui</button>
+        <button type="button" onClick={() => setEtat("rien")} className="rounded-full bg-white/15 px-3 py-1.5 font-extrabold">Non</button>
+      </div>
+    );
+  return (
+    <div className="mt-3 flex justify-end">
+      <button type="button" onClick={() => setEtat("demande")} aria-label="Signaler une erreur dans cette question" className="grid size-7 place-items-center rounded-full bg-white/15 text-sm font-black text-white/80">?</button>
+    </div>
   );
 }
 
@@ -484,7 +513,7 @@ function DefiTables() {
   const [reste, setReste] = useState(60);
   const champ = useRef<HTMLInputElement>(null);
   const ancienRecord = useMemo(() => recordTables(), []);
-  const quitter = useCallback(() => aller("/ecole"), []);
+  const quitter = useCallback(() => retourEcole(), []);
   useQuitterPartie(phase === "jeu", quitter);
 
   useEffect(() => {

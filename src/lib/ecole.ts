@@ -109,6 +109,7 @@ type Etat = {
   jours: Journee[];
   erreurs: Erreur[];
   record: number; // défi des tables
+  signalements?: { j: number; cle: string; enonce: string; solution: string }[];
 };
 
 const CLE = "leonie-ecole";
@@ -388,4 +389,17 @@ export function bilanCompetences() {
     }
     return { c, ok, ko };
   }).filter((x) => x.ok + x.ko > 0);
+}
+
+// ---------------------------------------------------------------- le petit « ? » : signaler une erreur dans une question
+export function signalerQuestion(q: Question) {
+  const e = lire();
+  const liste = (e.signalements ?? []).filter((x) => x.cle !== q.cle);
+  const enonce = [q.enonce.replace(/\*\*/g, ""), q.sous && q.sous !== q.enonce ? q.sous : ""].filter(Boolean).join(" — ");
+  ecrire({ ...e, signalements: [{ j: jourActuel(), cle: q.cle, enonce, solution: q.solution ?? "" }, ...liste].slice(0, 50) });
+}
+export const questionsSignalees = () => lire().signalements ?? [];
+export function effacerSignalementsEcole() {
+  const e = lire();
+  ecrire({ ...e, signalements: [] });
 }
