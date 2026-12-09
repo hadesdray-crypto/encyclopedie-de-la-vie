@@ -10,6 +10,7 @@ import { Barre, ouvertureDepuisBarre } from "@/components/barre";
 import { lireInterface } from "@/lib/interface";
 import { Cadeau } from "@/components/cadeau";
 import { MiseAJour } from "@/components/mise-a-jour";
+import { Quitter } from "@/components/quitter";
 import { Plume } from "@/components/guide";
 import { Histoire } from "@/components/histoire";
 import { DefsTissus } from "@/components/vestiaire";
@@ -135,6 +136,7 @@ function App() {
       <NouveauPouvoir />
       <TempsEcran />
       <DexCadre chemin={chemin} />
+      <Quitter />
     </>
   );
 }

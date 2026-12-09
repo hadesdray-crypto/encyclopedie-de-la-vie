@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-09",
+    "titre": "Flèche retour : l'appli propose de quitter",
+    "points": [
+      "Flèche retour : à l'accueil, l'appli propose de quitter."
+    ]
+  },
+  {
+    "date": "2026-12-09",
     "titre": "Le coin des parents : seulement avec le code des grands",
     "points": [
       "Le Coin des parents, le mode développeur et le temps d'écran en plus s'ouvrent seulement avec le code des grands à 6 chiffres.",
