@@ -20,6 +20,8 @@ import {
   reglagesEcole,
   remettreAZero,
 } from "@/lib/ecole";
+import { MINUTES_POSSIBLES, changerVerrou, reglageVerrou } from "@/lib/verrou-ecole";
+import { changerIA, reglageIA } from "@/lib/ia-plume";
 
 function Choix<T extends string | number>({ valeurs, valeur, nom, onChoix, libelle }: { valeurs: readonly T[]; valeur: T; nom: string; onChoix: (v: T) => void; libelle: (v: T) => string }) {
   return (
@@ -58,6 +60,7 @@ export function EcoleParents() {
       {r.actif ? (
         <>
           <Interrupteur oui={r.accueil} onChange={(v) => changerReglages({ accueil: v })}>La montrer sur l'accueil</Interrupteur>
+          <ReglagesVerrou />
           <p className="mt-3 font-extrabold">Classe</p>
           <Choix valeurs={[1, 2, 3] as const} valeur={r.classe} nom="Classe" onChoix={(v) => changerReglages({ classe: v })} libelle={(v) => NOMS_CLASSE[v]} />
           <p className="mt-3 font-extrabold">Durée d'une séance</p>
@@ -80,6 +83,7 @@ export function EcoleParents() {
               <button type="button" onClick={() => ajusterNiveau(m.id, 0.5)} className="rounded-full bg-white px-2.5 py-1 text-xs font-extrabold">Trop facile</button>
             </div>
           ))}
+          <ReglagesIA />
           <button type="button" onClick={() => setCarnet((c) => !c)} className="bouton-bois mt-3 w-full rounded-full px-4 py-2 font-extrabold">{carnet ? "Fermer le carnet de progrès" : "Voir le carnet de progrès"}</button>
           {carnet ? <CarnetProgres /> : null}
           {confirmer ? (
@@ -159,6 +163,50 @@ function CarnetProgres() {
         </div>
       ) : null}
       {!jours.length && !erreurs.length ? <p className="opacity-80">Rien encore : le carnet se remplit après la première séance.</p> : null}
+    </div>
+  );
+}
+
+/** L'entraînement obligatoire avant d'ouvrir l'encyclopédie. */
+function ReglagesVerrou() {
+  const [v, setV] = useState(reglageVerrou);
+  const changer = (x: Partial<typeof v>) => {
+    changerVerrou(x);
+    setV(reglageVerrou());
+  };
+  return (
+    <div className="mt-3 rounded-2xl bg-white/50 px-3 py-2">
+      <p className="font-extrabold">Entraînement avant de jouer</p>
+      <p className="text-xs opacity-80">Chaque jour, l'encyclopédie s'ouvre après quelques minutes d'exercices (temps actif : seulement quand l'enfant répond). L'enfant choisit par quoi commencer : séance du jour, tables, cours. Vous pouvez ouvrir sans exercice pour la journée avec votre code.</p>
+      <Interrupteur oui={v.actif} onChange={(x) => changer({ actif: x })}>Exercices obligatoires chaque jour</Interrupteur>
+      {v.actif ? <Choix valeurs={MINUTES_POSSIBLES} valeur={v.minutes as (typeof MINUTES_POSSIBLES)[number]} nom="Minutes d'exercice par jour" onChoix={(m) => changer({ minutes: m })} libelle={(m) => `${m} min`} /> : null}
+    </div>
+  );
+}
+
+/** Plume explique les cours photographiés, avec Internet (Google Gemini, offre gratuite, clé du parent). */
+function ReglagesIA() {
+  const [r, setR] = useState(reglageIA);
+  const [cle, setCle] = useState(r.cle);
+  const changer = (x: Partial<typeof r>) => {
+    changerIA(x);
+    setR(reglageIA());
+  };
+  return (
+    <div className="mt-3 rounded-2xl bg-white/50 px-3 py-2">
+      <p className="font-extrabold">Plume explique avec Internet (cours en photo)</p>
+      <p className="text-xs opacity-80">Sans Internet, Plume lit le texte d'une photo de cours sur la tablette et fabrique un petit quiz. Avec cette option, la photo du cours est envoyée à Google Gemini (intelligence artificielle, offre gratuite) pour une explication étape par étape, un quiz et des réponses aux questions de l'enfant. Rien d'autre n'est envoyé. Évitez les photos où figure le nom de l'enfant. Sur l'offre gratuite, Google peut utiliser les envois pour améliorer ses produits.</p>
+      <Interrupteur oui={r.actif} onChange={(x) => changer({ actif: x })}>Permettre à Plume d'expliquer avec Internet</Interrupteur>
+      {r.actif ? (
+        <>
+          <p className="mt-2 text-xs font-extrabold">Clé gratuite Google (créée sur aistudio.google.com/apikey avec un compte Google, sans carte bancaire)</p>
+          <div className="mt-1 flex gap-2">
+            <input value={cle} onChange={(e) => setCle(e.target.value)} placeholder="Coller la clé ici" aria-label="Clé Google Gemini" autoComplete="off" spellCheck={false} className="min-w-0 flex-1 rounded-xl bg-white px-2 py-1.5 text-sm" />
+            <button type="button" onClick={() => changer({ cle: cle.trim() })} className="rounded-full bg-[#8d4e1f] px-3 py-1.5 text-sm font-extrabold text-white">Enregistrer</button>
+          </div>
+          <p className="mt-1 text-xs">{r.cle ? "Clé enregistrée sur cette tablette." : "Pas encore de clé."}</p>
+        </>
+      ) : null}
     </div>
   );
 }

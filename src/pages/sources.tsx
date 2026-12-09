@@ -6,6 +6,7 @@ const SOURCES = [
   ["PHYLACINE 1.2 (Faurby et al., 2018)", "Les habitats en plus : eau douce, mer, terre ferme. Seulement les données publiées (« Reported »)."],
   ["Wikipédia et Wikimedia Commons", "Photos des espèces. Les crédits de chaque photo restent à ajouter."],
   ["Natural Earth", "Contours des pays de la carte. Domaine public."],
+  ["Tesseract (tesseract.js)", "Lecture du texte des photos de cours, sur la tablette. Licence Apache 2.0."],
   ["Commission internationale de stratigraphie (charte 2026)", "Âges des grandes périodes."],
   ["Moody et al. 2024, Nature Ecology & Evolution", "Âge proposé pour LUCA (environ 4,2 milliards d'années, discuté)."],
   ["Liste rouge de l'UICN, World Spider Catalog, Reptile Database, AmphibiaWeb, AviList", "Nombres d'espèces. L'application écrit des chiffres prudents (« plus de… »)."],

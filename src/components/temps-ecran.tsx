@@ -59,8 +59,8 @@ function EcranRepos({ presence }: { presence: Presence }) {
   const [adulte, setAdulte] = useState(false);
   const [reponse, setReponse] = useState("");
   // Une multiplication différente à chaque fois : Leonie ne peut pas apprendre la réponse par cœur.
-  const [a, b] = useMemo(() => [12 + Math.floor(Math.random() * 8), 6 + Math.floor(Math.random() * 4)], []);
-  const bon = reponse.trim() === String(a * b);
+  const [a, b] = useMemo(() => [100 + Math.floor(Math.random() * 900), 21 + Math.floor(Math.random() * 79)], []);
+  const bon = reponse.replace(/\s/g, "") === String(a * b);
   return (
     <div role="dialog" aria-modal="true" aria-label="Temps d'écran terminé" className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-[radial-gradient(circle_at_50%_30%,#3a2470,#120c2c_70%)] px-5 py-8 text-center text-[#fff3d0]">
       <div className="mx-auto max-w-sm">

@@ -1,5 +1,7 @@
 import { DexCadre } from "@/components/dex";
 import { TempsEcran } from "@/components/temps-ecran";
+import { PorteEcole } from "@/components/porte-ecole";
+import { NouveauPouvoir } from "@/components/nouveau-pouvoir";
 import { demarrerTempsEcran } from "@/lib/temps-ecran";
 import { StrictMode, Suspense, lazy, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
@@ -129,6 +131,8 @@ function App() {
       <DefsTissus />
       <Plume chemin={chemin} params={params} />
       <Histoire />
+      <PorteEcole chemin={chemin} params={params} />
+      <NouveauPouvoir />
       <TempsEcran />
       <DexCadre chemin={chemin} />
     </>

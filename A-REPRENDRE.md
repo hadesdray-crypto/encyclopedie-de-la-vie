@@ -46,3 +46,10 @@ Aucune erreur dans la console. Les points 1 à 3 ci-dessous sont faits.
 - `#/options` : d'abord « Choisis ton personnage » (les 4 Plume, repos, bonus, ＋), puis de grosses tuiles de réglages (Voix et sons, Apparence, Présentations, Plumedex, L'application, Grandes personnes…).
 - `#/personnage?id=…` : fiche d'un personnage (gros bouton Choisir) + tuiles Voix / Tenue / Caractère / Paroles (3 niveaux) / Nom / Comportement. Tout s'enregistre tout seul.
 - L'ancien atelier est supprimé (`#/atelier` renvoie vers Options). Fichiers : `pages/options.tsx`, `pages/personnage.tsx`, `components/reglages-ui.tsx`, `components/paroles.tsx`, `lib/personnages.ts`.
+
+## 9 décembre — École de Plume : tables par cœur, entraînement du jour, cours en photo
+- `src/lib/verrou-ecole.ts` + `src/components/porte-ecole.tsx` : chaque jour, l'appli s'ouvre après N minutes d'exercices (10 par défaut, temps actif = réponse depuis moins d'une minute). Pages libres : `/ecole`, `/profil`, `/options?s=parents`. Réglages : Options → Grandes personnes → École de Plume. Adulte : « Ouvrir sans exercice aujourd'hui » (code parents). Éteint d'office dans l'édition commerce.
+- `src/lib/tables-coeur.ts` + `src/pages/ecole-tables.tsx` (`#/ecole?mode=tables[&t=N]`) : suivi des 55 calculs (a×b = b×a), « par cœur » = juste en ≤ 4 s deux jours différents, répétition incrémentale, correction retapée, grand tableau 10×10. La séance et le défi alimentent aussi ce suivi.
+- `src/lib/pouvoirs.ts` + `src/components/nouveau-pouvoir.tsx` (`#/ecole?mode=pouvoirs`) : pouvoirs débloqués (table par cœur, compétence à 85 % sur 6 réponses), l'enfant choisit à quoi ça lui sert.
+- `src/lib/encouragements.ts` : félicitations du travail et des progrès (pas de « tu es intelligente »), d'après Mueller & Dweck 1998, Brummelman 2014, Blackwell 2007, Bandura & Schunk 1981.
+- `src/lib/cours.ts`, `src/lib/ocr.ts`, `src/lib/ia-plume.ts`, `src/pages/ecole-cours.tsx` (`#/ecole?mode=cours[&id=]`) : photos de cours dans IndexedDB ; lecture du texte sur l'appareil (Tesseract, `public/ocr`, ~8,4 Mo) + quiz à trous ; avec la clé Gemini gratuite d'un parent : explication, quiz, questions (modèles essayés en cascade).

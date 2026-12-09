@@ -36,6 +36,13 @@ import { bonneReponse } from "@/lib/recompenses";
 import { definirEcran, plumeDit, plumeFete } from "@/lib/plume";
 import { useModeJeu, useQuitterPartie } from "@/lib/mode-jeu";
 import { peutRevenir } from "@/lib/routeur";
+import { AtelierTables } from "@/pages/ecole-tables";
+import { MesCours } from "@/pages/ecole-cours";
+import { LivrePouvoirs } from "@/components/nouveau-pouvoir";
+import { signalerActivite, useCompteurEcole, useVerrou } from "@/lib/verrou-ecole";
+import { noterFait, nombreParCoeur } from "@/lib/tables-coeur";
+import { verifierCompetence, mesPouvoirs } from "@/lib/pouvoirs";
+import { APRES_ERREUR, REUSSI_APRES_ERREUR, SERIE, encourager } from "@/lib/encouragements";
 
 /** Revenir à l'accueil de l'école : un pas en arrière (comme la flèche du téléphone), sans empiler de page. */
 function retourEcole() {
@@ -84,11 +91,14 @@ export function EcolePage({ params }: { params: URLSearchParams }) {
       <main className="mx-auto max-w-xl px-4 pt-4">
         <Entete siVide="/" />
         <Titre>L'école de Plume</Titre>
-        <p className="mx-auto mt-4 max-w-sm rounded-2xl bg-white/10 px-4 py-3 text-center font-bold">L'école de Plume est éteinte. Un parent peut l'allumer dans le Coin des parents (dans « Mon carnet »).</p>
+        <p className="mx-auto mt-4 max-w-sm rounded-2xl bg-white/10 px-4 py-3 text-center font-bold">L'école de Plume est éteinte. Un parent peut l'allumer dans Options → Grandes personnes.</p>
       </main>
     );
   }
   if (mode === "defi") return <DefiTables />;
+  if (mode === "tables") return <AtelierTables key={params.get("t") ?? ""} table={Number(params.get("t")) || undefined} />;
+  if (mode === "cours") return <MesCours key={params.get("id") ?? ""} id={params.get("id")} />;
+  if (mode === "pouvoirs") return <PagePouvoirs />;
   if (mode) {
     const r = reglagesEcole();
     const liste = mode === "seance" ? MATIERES.map((m) => m.id).filter((m) => r.matieres[m]) : [mode as Matiere].filter((m) => r.matieres[m]);
@@ -110,6 +120,21 @@ function AccueilEcole() {
         <span className="block text-sm font-bold text-[#3a2410]">{faite ? "Bravo, elle est faite ! Tu peux en refaire une si tu veux." : "Un peu de tout, mélangé : c'est comme ça qu'on retient le mieux."}</span>
         <span className="mt-2 inline-block rounded-full bg-[#2a1650] px-4 py-1.5 font-display text-lg text-[#f3d48a]">{faite ? "Refaire" : "Commencer"}</span>
       </a>
+      <EntrainementDuJour />
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <a href="#/ecole?mode=tables" className="flex min-h-[6.2rem] flex-col justify-between rounded-[1.2rem] px-2.5 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,.4)]" style={{ background: "linear-gradient(160deg,#4fb6ff,#2a5fa8)" }}>
+          <span className="font-display text-[1.05rem] leading-tight">Mes tables par cœur</span>
+          <span className="text-[11px] font-bold">{nombreParCoeur()} sur 100</span>
+        </a>
+        <a href="#/ecole?mode=cours" className="flex min-h-[6.2rem] flex-col justify-between rounded-[1.2rem] px-2.5 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,.4)]" style={{ background: "linear-gradient(160deg,#c9a4ff,#6a3fc0)" }}>
+          <span className="font-display text-[1.05rem] leading-tight">Mes cours en photo</span>
+          <span className="text-[11px] font-bold">Plume m'aide</span>
+        </a>
+        <a href="#/ecole?mode=pouvoirs" className="flex min-h-[6.2rem] flex-col justify-between rounded-[1.2rem] bg-[linear-gradient(160deg,#fff3d0,#f3d48a)] px-2.5 py-2 text-[#2a1650] shadow-[0_8px_18px_rgba(0,0,0,.4)]">
+          <span className="font-display text-[1.05rem] leading-tight">Mon livre des pouvoirs</span>
+          <span className="text-[11px] font-bold">{mesPouvoirs().length} pouvoir{mesPouvoirs().length > 1 ? "s" : ""}</span>
+        </a>
+      </div>
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         {actives.map(({ id, nom }) => {
           const p = progresMatiere(id);
@@ -139,6 +164,45 @@ function AccueilEcole() {
       ) : null}
       {!actives.length ? <p className="mt-4 text-center font-bold">Aucune matière n'est choisie. Un parent peut en choisir dans le Coin des parents.</p> : null}
       <p className="mt-4 pb-4 text-center text-xs texte-doux">D'après les programmes officiels de l'école (cycle 2). Tout reste sur cette tablette.</p>
+    </main>
+  );
+}
+
+/** L'entraînement du jour : combien de minutes sont faites avant que l'encyclopédie s'ouvre. */
+function EntrainementDuJour() {
+  const v = useVerrou();
+  if (!v.requises) return null;
+  const min = v.requises / 60;
+  const fait = v.secondes >= v.requises;
+  return (
+    <div className="mt-3 rounded-[1.2rem] bg-white/10 px-4 py-2.5">
+      <p className="text-sm font-extrabold">{fait ? `Entraînement du jour fait : ${Math.floor(v.secondes / 60)} min. Bravo pour ton travail !` : `Entraînement du jour : ${Math.floor(v.faites / 60)} min sur ${min}`}</p>
+      <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/10">
+        <div className="h-full rounded-full bg-[linear-gradient(90deg,#f3d48a,#ff9f43)]" style={{ width: `${Math.min(100, (v.secondes / v.requises) * 100)}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/** Fin de séance : s'il manque encore des minutes pour ouvrir l'encyclopédie, on le dit et on propose la suite. */
+function SuiteVerrou() {
+  const v = useVerrou();
+  if (!v.ferme) return null;
+  const reste = Math.max(1, Math.ceil((v.requises - v.secondes) / 60));
+  return (
+    <div className="mt-3 rounded-[1.2rem] bg-white/10 px-4 py-3 text-center">
+      <p className="font-bold">Encore {reste} minute{reste > 1 ? "s" : ""} d'entraînement et l'encyclopédie s'ouvre !</p>
+      <a href="#/ecole?mode=tables" className="mt-2 inline-block rounded-full bg-[#4fb6ff] px-4 py-2 font-extrabold text-[#10204a]">Continuer avec mes tables</a>
+    </div>
+  );
+}
+
+function PagePouvoirs() {
+  return (
+    <main className="mx-auto max-w-xl px-3 pt-2 pb-8">
+      <EnTete titre="Mon livre des pouvoirs" onQuitter={retourEcole} />
+      <p className="mt-3 text-center font-bold text-[#d9c7ff]">Chaque chose bien apprise te donne un pouvoir : voici ce que tu peux faire maintenant, grâce à ton travail.</p>
+      <LivrePouvoirs />
     </main>
   );
 }
@@ -185,6 +249,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
   const [bilan, setBilan] = useState({ ok: 0, ko: 0 });
   const [numero, setNumero] = useState(0);
   const tempsNote = useRef(0);
+  const ratees = useRef(new Set<string>());
   const titre = matieres.length === 1 ? MATIERES.find((m) => m.id === matieres[0])?.nom ?? "" : "La séance du jour";
 
   function suivante(): Etape | null {
@@ -207,14 +272,12 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
     return () => window.clearInterval(t);
   }, [fini]);
 
-  const enregistrerTemps = useCallback(
-    (finie: boolean) => {
-      const delta = secondes - tempsNote.current;
-      tempsNote.current = secondes;
-      noterTemps(Math.max(0, delta), finie);
-    },
-    [secondes],
-  );
+  // Le temps de travail est compté par le compteur de l'école (temps actif seulement) ; ici, on note juste « séance finie ».
+  useCompteurEcole(!fini);
+  const enregistrerTemps = useCallback((finie: boolean) => {
+    tempsNote.current = secondes;
+    if (finie) noterTemps(0, true);
+  }, [secondes]);
 
   const quitter = useCallback(() => {
     taire();
@@ -244,6 +307,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
   function repondre(juste: boolean, donne: string) {
     if (!etape || reponse) return;
     const q = etape.q;
+    signalerActivite();
     setReponse({ juste, donne });
     setBilan((b) => ({ ok: b.ok + (juste ? 1 : 0), ko: b.ko + (juste ? 0 : 1) }));
     posees.current.add(q.cle);
@@ -263,7 +327,21 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
       return;
     }
     const { monte } = noterEcole(q, juste, donne);
+    // Les calculs des tables comptent aussi dans « Mes tables par cœur ».
+    if (q.comp.startsWith("m-tables")) {
+      const [a, b] = (q.cle.split("|")[1] ?? "").split("x").map(Number);
+      if (a && b) noterFait(a, b, juste);
+    }
+    verifierCompetence(q.comp);
     if (!juste) aRefaire.current.push({ q, dans: 3 });
+    // Plume encourage le travail (jamais « tu es intelligente ») : après une erreur, quand une question ratée est réussie, et toutes les 5 bonnes réponses.
+    if (!juste) {
+      ratees.current.add(q.cle);
+      if (!voixPossible()) encourager(APRES_ERREUR, false);
+    } else if (ratees.current.has(q.cle)) {
+      ratees.current.delete(q.cle);
+      encourager(REUSSI_APRES_ERREUR, false);
+    } else if ((bilan.ok + 1) % 5 === 0) encourager(SERIE, false);
     if (monte) plumeDit("Tu progresses ! Je te donne des questions un peu plus difficiles.", 4000);
   }
 
@@ -325,6 +403,7 @@ function Seance({ matieres, duJour }: { matieres: Matiere[]; duJour: boolean }) 
             })}
           </div>
         </section>
+        <SuiteVerrou />
         <button type="button" onClick={retourEcole} className="bouton-jeu mt-4 w-full rounded-full py-4 font-display text-2xl">Retour à l'école</button>
       </main>
     );
@@ -513,6 +592,11 @@ function DefiTables() {
   const [reste, setReste] = useState(60);
   const champ = useRef<HTMLInputElement>(null);
   const ancienRecord = useMemo(() => recordTables(), []);
+  useCompteurEcole(phase === "jeu");
+  const debutCalc = useRef(Date.now());
+  useEffect(() => {
+    debutCalc.current = Date.now();
+  }, [calc]);
   const quitter = useCallback(() => retourEcole(), []);
   useQuitterPartie(phase === "jeu", quitter);
 
@@ -525,7 +609,6 @@ function DefiTables() {
     if (phase === "jeu" && reste <= 0) {
       setPhase("fin");
       noterRecord(score);
-      noterTemps(60, false);
       if (score >= 12) {
         sons.victoire();
         plumeFete();
@@ -538,6 +621,8 @@ function DefiTables() {
 
   function valider() {
     if (!saisie.trim()) return;
+    signalerActivite();
+    noterFait(calc.a, calc.b, Number(saisie) === calc.p, Date.now() - debutCalc.current);
     if (Number(saisie) === calc.p) {
       setScore((s) => s + 1);
       sons.bonne();

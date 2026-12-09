@@ -11,6 +11,8 @@ export function PorteParents({ children, titre = "Coin des parents" }: { childre
   const [reponse, setReponse] = useState("");
   const [msg, setMsg] = useState("");
   const aCode = codeDefini();
+  // Une grande multiplication différente à chaque fois : l'enfant ne peut pas apprendre la réponse par cœur.
+  const [question] = useState(() => [100 + Math.floor(Math.random() * 900), 21 + Math.floor(Math.random() * 79)]);
 
   if (ouvert) {
     return (
@@ -47,9 +49,9 @@ export function PorteParents({ children, titre = "Coin des parents" }: { childre
           <button type="button" onClick={() => setOubli((o) => !o)} className="underline">Code oublié ?</button>
           {oubli ? (
             <div className="mt-2">
-              <p>Pour un adulte : combien font 17 × 23 ? Le code sera effacé et tu en choisiras un nouveau.</p>
+              <p>Pour un adulte : combien font {question[0]} × {question[1]} ? Le code sera effacé et tu en choisiras un nouveau.</p>
               <input inputMode="numeric" value={reponse} onChange={(e) => setReponse(e.target.value)} aria-label="Réponse" className="mt-1 w-24 rounded-xl border border-[#a07a45] bg-white px-2 py-1 text-[#2a1c14]" />
-              <button type="button" disabled={reponse.trim() !== "391"} onClick={() => { effacerCode(); fermerCoin(); setOuvert(false); setOubli(false); setReponse(""); setMsg("Code effacé : choisis-en un nouveau."); }} className="bouton-bois ml-2 rounded-full px-3 py-1 font-extrabold disabled:opacity-50">Effacer</button>
+              <button type="button" disabled={reponse.replace(/\s/g, "") !== String(question[0] * question[1])} onClick={() => { effacerCode(); fermerCoin(); setOuvert(false); setOubli(false); setReponse(""); setMsg("Code effacé : choisis-en un nouveau."); }} className="bouton-bois ml-2 rounded-full px-3 py-1 font-extrabold disabled:opacity-50">Effacer</button>
             </div>
           ) : null}
         </div>
