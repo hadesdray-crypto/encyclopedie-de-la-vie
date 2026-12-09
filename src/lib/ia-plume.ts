@@ -31,7 +31,7 @@ export const iaPossible = () => {
 };
 
 // Les noms des modèles changent souvent : on essaie l'un après l'autre (le premier qui répond gagne, et on le retient).
-const MODELES = ["gemini-flash-latest", "gemini-3.6-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"];
+const MODELES = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"];
 const CLE_MODELE = "leonie-ia-modele";
 
 const CONSIGNE = `Tu es Plume, une chouette douce et patiente qui aide la princesse Léonie, une fille de 8 ans en CE2, à comprendre ses cours de l'école.
