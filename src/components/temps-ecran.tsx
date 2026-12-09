@@ -1,6 +1,7 @@
 // Quand le temps d'écran du jour est passé, Plume le dit avec douceur, chacune à sa manière.
 // 10 minutes avant, elle prévient. Si Leonie est en pleine partie, elle peut la finir.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { SaisieCodeGrands } from "@/components/porte-parents";
 import { PlumeDessin, type Caractere } from "@/components/plume-dessin";
 import { voixPossible } from "@/components/voix";
 import { dire, taire } from "@/lib/parole";
@@ -57,10 +58,7 @@ export function TempsEcran() {
 
 function EcranRepos({ presence }: { presence: Presence }) {
   const [adulte, setAdulte] = useState(false);
-  const [reponse, setReponse] = useState("");
-  // Une multiplication différente à chaque fois : Leonie ne peut pas apprendre la réponse par cœur.
-  const [a, b] = useMemo(() => [100 + Math.floor(Math.random() * 900), 21 + Math.floor(Math.random() * 79)], []);
-  const bon = reponse.replace(/\s/g, "") === String(a * b);
+  const [ok, setOk] = useState(false);
   return (
     <div role="dialog" aria-modal="true" aria-label="Temps d'écran terminé" className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-[radial-gradient(circle_at_50%_30%,#3a2470,#120c2c_70%)] px-5 py-8 text-center text-[#fff3d0]">
       <div className="mx-auto max-w-sm">
@@ -80,9 +78,8 @@ function EcranRepos({ presence }: { presence: Presence }) {
             <button type="button" onClick={() => setAdulte(true)} className="font-extrabold underline">Pour un adulte</button>
           ) : (
             <>
-              <label className="block font-extrabold">Pour un adulte : combien font {a} × {b} ?</label>
-              <input inputMode="numeric" value={reponse} onChange={(ev) => setReponse(ev.target.value)} className="mt-2 w-28 rounded-xl bg-white px-3 py-2 text-center text-[#2a1c14]" />
-              {bon ? (
+              {!ok ? <SaisieCodeGrands titre="Pour un adulte" onOk={() => setOk(true)} /> : null}
+              {ok ? (
                 <div className="mt-3 grid gap-2">
                   <button type="button" onClick={() => encoreDuTemps(15)} className="bouton-bois rounded-full py-2 font-extrabold">15 minutes de plus</button>
                   <button type="button" onClick={() => encoreDuTemps(30)} className="bouton-bois rounded-full py-2 font-extrabold">30 minutes de plus</button>

@@ -88,7 +88,6 @@ export function Application() {
 
 export function CoinParents() {
   const { permis } = useInternet();
-  const [reponse, setReponse] = useState("");
   const [ouvert, setOuvert] = useState(false);
   return (
     <section className="mt-4 rounded-3xl bg-card px-4 py-4">
@@ -107,9 +106,7 @@ export function CoinParents() {
             <button type="button" onClick={() => permettreInternet(false)} className="bouton-bois mt-3 rounded-full px-4 py-2 font-extrabold">Éteindre les options Internet</button>
           ) : (
             <div className="mt-3">
-              <label className="block font-extrabold">Pour un adulte : combien font 13 × 7 ?</label>
-              <input inputMode="numeric" value={reponse} onChange={(e) => setReponse(e.target.value)} className="mt-1 w-28 rounded-xl border border-[#a07a45] bg-white px-3 py-2" />
-              <button type="button" disabled={reponse.trim() !== "91"} onClick={() => permettreInternet(true)} className="bouton-bois ml-2 rounded-full px-4 py-2 font-extrabold disabled:opacity-40">Allumer</button>
+              <button type="button" onClick={() => permettreInternet(true)} className="bouton-bois rounded-full px-4 py-2 font-extrabold">Allumer les options Internet</button>
             </div>
           )}
           <ModeDeveloppeur />

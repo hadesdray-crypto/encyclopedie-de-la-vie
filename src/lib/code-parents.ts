@@ -1,36 +1,15 @@
-// Le code du Coin des parents : 4 chiffres choisis par un adulte, gardés sur l'appareil (jamais en clair).
-// Une fois le code donné, le coin reste ouvert 10 minutes, puis se referme tout seul.
-const CLE = "leonie-code-parents";
-const CLE_OUVERT = "leonie-parents-ouvert-jusqua";
-const SEL = "leonie-encyclopedie-2026";
+// Le Coin des parents s'ouvre seulement avec le code des grands (6 chiffres, voir code-grands.ts).
+// Pas de « code oublié », pas de question de secours. Une fois le code donné, le coin reste ouvert 10 minutes.
+import { bonCodeGrands } from "@/lib/code-grands";
 
-async function empreinte(code: string): Promise<string> {
-  try {
-    const donnees = new TextEncoder().encode(SEL + code);
-    const h = await crypto.subtle.digest("SHA-256", donnees);
-    return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  } catch {
-    let h = 5381;
-    for (const c of SEL + code) h = ((h << 5) + h + c.charCodeAt(0)) | 0;
-    return `s${h}`;
-  }
-}
-export const codeDefini = () => {
-  try { return !!localStorage.getItem(CLE); } catch { return false; }
-};
-export async function definirCode(code: string) {
-  try { localStorage.setItem(CLE, await empreinte(code)); } catch { /* rien */ }
-  ouvrirPourUnTemps();
-}
+const CLE_OUVERT = "leonie-parents-ouvert-jusqua";
+
 export async function verifierCode(code: string) {
-  try {
-    if ((await empreinte(code)) === localStorage.getItem(CLE)) { ouvrirPourUnTemps(); return true; }
-  } catch { /* rien */ }
+  if (await bonCodeGrands(code)) {
+    ouvrirPourUnTemps();
+    return true;
+  }
   return false;
-}
-export function effacerCode() {
-  try { localStorage.removeItem(CLE); } catch { /* rien */ }
-  ouvrirPourUnTemps();
 }
 function ouvrirPourUnTemps() {
   try { sessionStorage.setItem(CLE_OUVERT, String(Date.now() + 10 * 60 * 1000)); } catch { /* rien */ }
@@ -42,7 +21,5 @@ export const coinOuvert = () => {
   try { return Number(sessionStorage.getItem(CLE_OUVERT) ?? 0) > Date.now(); } catch { return false; }
 };
 
-/** Le code du mode développeur (6 chiffres), comparé sans être écrit en clair. */
-export async function verifierCodeDev(code: string) {
-  return (await empreinte("dev:" + code)) === (await empreinte("dev:" + "666666"));
-}
+/** Le mode développeur s'allume avec le même code des grands. */
+export const verifierCodeDev = (code: string) => bonCodeGrands(code);
