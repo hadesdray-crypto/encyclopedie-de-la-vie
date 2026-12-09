@@ -5,12 +5,17 @@
 import type { Analyse, MatiereCours } from "@/lib/cours";
 
 const CLE = "leonie-ia-plume";
+// La clé peut être déjà mise dans l'application Android de Léonie à la fabrication (secret GitHub GEMINI_CLE) :
+// le parent n'a plus qu'à allumer l'option. Jamais dans le code du dépôt, jamais dans la version vendue.
+declare const __CLE_IA__: string;
+export const CLE_INTEGREE = typeof __CLE_IA__ === "string" ? __CLE_IA__ : "";
 type Reglage = { actif: boolean; cle: string };
 export function reglageIA(): Reglage {
   try {
-    return { actif: false, cle: "", ...JSON.parse(localStorage.getItem(CLE) || "{}") };
+    const r = { actif: false, cle: "", ...JSON.parse(localStorage.getItem(CLE) || "{}") };
+    return { ...r, cle: r.cle || CLE_INTEGREE };
   } catch {
-    return { actif: false, cle: "" };
+    return { actif: false, cle: CLE_INTEGREE };
   }
 }
 export function changerIA(r: Partial<Reglage>) {

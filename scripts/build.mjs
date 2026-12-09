@@ -138,7 +138,7 @@ const OPTIONS = {
   sourcemap: SERVE,
   metafile: true,
   logLevel: "warning",
-  define: { "process.env.NODE_ENV": SERVE ? '"development"' : '"production"', __HORS_LIGNE__: SERVE || ARTIFACT || APK ? "false" : "true", __PAQUETS__: ARTIFACT ? "true" : "false", __APK__: APK ? "true" : "false", __EDITION__: JSON.stringify(COMMERCE ? "commerce" : "leonie"), __APK_VERSION__: JSON.stringify(Number(process.env.APK_VERSION || 0)), __VERSION_APP__: JSON.stringify(new Date().toISOString().slice(0, 16).replace("T", " ")) },
+  define: { "process.env.NODE_ENV": SERVE ? '"development"' : '"production"', __HORS_LIGNE__: SERVE || ARTIFACT || APK ? "false" : "true", __PAQUETS__: ARTIFACT ? "true" : "false", __APK__: APK ? "true" : "false", __CLE_IA__: JSON.stringify(APK && !COMMERCE ? process.env.GEMINI_CLE || "" : ""), __EDITION__: JSON.stringify(COMMERCE ? "commerce" : "leonie"), __APK_VERSION__: JSON.stringify(Number(process.env.APK_VERSION || 0)), __VERSION_APP__: JSON.stringify(new Date().toISOString().slice(0, 16).replace("T", " ")) },
 };
 
 function ecrirePage(js, css) {

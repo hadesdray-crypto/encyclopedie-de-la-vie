@@ -21,7 +21,7 @@ import {
   remettreAZero,
 } from "@/lib/ecole";
 import { MINUTES_POSSIBLES, changerVerrou, reglageVerrou } from "@/lib/verrou-ecole";
-import { changerIA, reglageIA } from "@/lib/ia-plume";
+import { CLE_INTEGREE, changerIA, reglageIA } from "@/lib/ia-plume";
 
 function Choix<T extends string | number>({ valeurs, valeur, nom, onChoix, libelle }: { valeurs: readonly T[]; valeur: T; nom: string; onChoix: (v: T) => void; libelle: (v: T) => string }) {
   return (
@@ -197,7 +197,8 @@ function ReglagesIA() {
       <p className="font-extrabold">Plume explique avec Internet (cours en photo)</p>
       <p className="text-xs opacity-80">Sans Internet, Plume lit le texte d'une photo de cours sur la tablette et fabrique un petit quiz. Avec cette option, la photo du cours est envoyée à Google Gemini (intelligence artificielle, offre gratuite) pour une explication étape par étape, un quiz et des réponses aux questions de l'enfant. Rien d'autre n'est envoyé. Évitez les photos où figure le nom de l'enfant. Sur l'offre gratuite, Google peut utiliser les envois pour améliorer ses produits.</p>
       <Interrupteur oui={r.actif} onChange={(x) => changer({ actif: x })}>Permettre à Plume d'expliquer avec Internet</Interrupteur>
-      {r.actif ? (
+      {r.actif && CLE_INTEGREE ? <p className="mt-1 text-xs font-extrabold">La clé est déjà dans l'application : rien d'autre à faire.</p> : null}
+      {r.actif && !CLE_INTEGREE ? (
         <>
           <p className="mt-2 text-xs font-extrabold">Clé gratuite Google (créée sur aistudio.google.com/apikey avec un compte Google, sans carte bancaire)</p>
           <div className="mt-1 flex gap-2">
