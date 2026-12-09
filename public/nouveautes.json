@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-09",
+    "titre": "Le coin des parents : seulement avec le code des grands",
+    "points": [
+      "Le Coin des parents, le mode développeur et le temps d'écran en plus s'ouvrent seulement avec le code des grands à 6 chiffres.",
+      "Plus de « code oublié » ni de calcul à résoudre pour entrer."
+    ]
+  },
+  {
+    "date": "2026-12-09",
     "titre": "L'école de Plume : tables par cœur, entraînement du jour, cours en photo",
     "points": [
       "Entraînement du jour : chaque jour, l'encyclopédie s'ouvre après 10 minutes d'exercices (seulement le temps où Léonie répond). Elle choisit par quoi commencer : séance du jour, tables ou cours. Un adulte peut ouvrir sans exercice avec son code, et régler la durée (5, 10, 15 ou 20 minutes) dans Options → Grandes personnes.",
