@@ -1,0 +1,128 @@
+{
+ "ur": {
+  "fichier": "Ur-Nassiriyah.jpg",
+  "auteur": "M.Lubinski",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ur-Nassiriyah.jpg",
+  "legende": "Ruines d'Ur et ziggourat d'Ur-Nammu, près de Nassiriya (Irak)"
+ },
+ "uruk": {
+  "fichier": "Uruk Archaeological site at Warka, Iraq MOD 45156521.jpg",
+  "auteur": "SAC Andy Holmes (RAF)/MOD",
+  "licence": "OGL v1.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Uruk_Archaeological_site_at_Warka,_Iraq_MOD_45156521.jpg",
+  "legende": "Vue du site d'Uruk, à Warka (Irak)"
+ },
+ "eridu": {
+  "fichier": "Fired clay brick stamped with the name of Amar-Sin, Ur III, from Eridu, currently housed in the British Museum.jpg",
+  "auteur": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fired_clay_brick_stamped_with_the_name_of_Amar-Sin,_Ur_III,_from_Eridu,_currently_housed_in_the_British_Museum.jpg",
+  "legende": "Brique estampillée au nom d'Amar-Sin, trouvée à Eridu (British Museum)"
+ },
+ "gobekli": {
+  "fichier": "Göbekli Tepe, Urfa.jpg",
+  "auteur": "Teomancimit",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg",
+  "legende": "Göbekli Tepe, près de Şanlıurfa (Turquie)"
+ },
+ "catal": {
+  "fichier": "Çatalhöyük after the first excavations by James Mellaart and his team..jpg",
+  "auteur": "Omar hoftun",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BCk_after_the_first_excavations_by_James_Mellaart_and_his_team..jpg",
+  "legende": "Fouilles de Çatalhöyük (Turquie)"
+ },
+ "natoufien": {
+  "fichier": "Limestone & basalt mortars from Eynan, early Natufian circa 12500 BC.jpg",
+  "auteur": "WorldHistoryPics.com",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Limestone_%26_basalt_mortars_from_Eynan,_early_Natufian_circa_12500_BC.jpg",
+  "legende": "Mortiers natoufiens en calcaire et basalte d'Eynan (Aïn Mallaha), Musée d'Israël, Jérusalem"
+ },
+ "mohenjo": {
+  "fichier": "Mohenjo-daro.jpg",
+  "auteur": "Grjatoi",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohenjo-daro.jpg",
+  "legende": "Ruines de Mohenjo-daro (Pakistan)"
+ },
+ "gizeh": {
+  "fichier": "All Gizah Pyramids.jpg",
+  "auteur": "Ricardo Liberato",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+  "legende": "Les pyramides de Gizeh (Égypte)"
+ },
+ "caral": {
+  "fichier": "PeruCaral05.jpg",
+  "auteur": "Håkan Svensson Xauxa",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PeruCaral05.jpg",
+  "legende": "Pyramides de Caral, vallée de Supe (Pérou)"
+ },
+ "stonehenge": {
+  "fichier": "Stonehenge2007 07 30.jpg",
+  "auteur": "garethwiscombe",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg",
+  "legende": "Stonehenge (Angleterre)"
+ },
+ "suse": {
+  "fichier": "Tchogha Zanbil.jpg",
+  "auteur": "Pentocelo",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tchogha_Zanbil.jpg",
+  "legende": "Ziggourat élamite de Tchogha Zanbil, près de Suse (Iran)"
+ },
+ "akkad": {
+  "fichier": "Stele Naram Sim Louvre Sb4.jpg",
+  "auteur": "Jastrow",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Stele_Naram_Sim_Louvre_Sb4.jpg",
+  "legende": "Stèle de victoire de Naram-Sin, roi d'Akkad (Louvre, Sb 4)"
+ },
+ "t_gilgamesh": {
+  "fichier": "British Museum Flood Tablet.jpg",
+  "auteur": "BabelStone",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet.jpg",
+  "legende": "Tablette XI de Gilgamesh, dite du Déluge (British Museum, K.3375)"
+ },
+ "t_shuruppak": {
+  "fichier": "Instructions of Shurrupak, Sumerian proverb collection, c. 2400 BC - Oriental Institute Museum, University of Chicago - DSC07114.JPG",
+  "auteur": "Daderot",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Instructions_of_Shurrupak,_Sumerian_proverb_collection,_c._2400_BC_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC07114.JPG",
+  "legende": "Instructions de Shuruppak, vers 2400 av. J.-C. (Oriental Institute, Chicago)"
+ },
+ "t_urnammu": {
+  "fichier": "Ur Nammu code Istanbul.jpg",
+  "auteur": "oncenawhile",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ur_Nammu_code_Istanbul.jpg",
+  "legende": "Code d'Ur-Nammu (musée archéologique d'Istanbul)"
+ },
+ "t_enheduanna": {
+  "fichier": "Disk of Enheduanna (2).jpg",
+  "auteur": "Mefman00",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Disk_of_Enheduanna_(2).jpg",
+  "legende": "Disque d'Enheduanna, trouvé à Ur (Penn Museum, B16665)"
+ },
+ "t_uruk_proto": {
+  "fichier": "Cuneiform tablet- administrative account with entries concerning malt and barley groats MET DP293245.jpg",
+  "auteur": "Metropolitan Museum of Art",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_with_entries_concerning_malt_and_barley_groats_MET_DP293245.jpg",
+  "legende": "Tablette proto-cunéiforme : compte de malt et de gruau d'orge, vers 3100-2900 av. J.-C. (Met, 1988.433.3)"
+ },
+ "t_enki_ninmah": {
+  "fichier": "The oldest love poem. Sumerian terracotta tablet from Nippur, Iraq. Ur III period, 2037-2029 BCE. Ancient Orient Museum, Istanbul.jpg",
+  "auteur": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_oldest_love_poem._Sumerian_terracotta_tablet_from_Nippur,_Iraq._Ur_III_period,_2037-2029_BCE._Ancient_Orient_Museum,_Istanbul.jpg",
+  "legende": "Poème d'amour sumérien pour le roi Shu-Sin, trouvé à Nippur (Istanbul, Ni 2461) — remplace Enki et Ninmah"
+ }
+}
