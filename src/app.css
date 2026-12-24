@@ -216,3 +216,28 @@ div.brique{pointer-events:none}
 
 .petit-fr{font-size:16px;margin:4px 0}
 .texte-entier{padding:10px 12px;margin:8px 0}
+
+.traducteur-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:#3B2616!important;color:#F4E3C0}.traducteur-btn b{font-family:Fraunces,Cuneiform,serif;font-size:18px;color:#F7D88A}.traducteur-btn small{font-weight:600}
+.zone-texte{resize:vertical;min-height:80px;font-family:Nunito,Cuneiform,sans-serif}
+.clavier-repli summary{font-weight:800;margin:8px 0;cursor:pointer}
+.auto-fr{font-style:italic;opacity:.85}
+
+.vue-double{display:grid;grid-template-columns:44% 1fr;gap:8px;align-items:start}
+.cote-tablette{position:sticky;top:0;align-self:start}
+.cote-tablette .argile-zone{max-height:60vh;padding:4px}
+.cote-tablette .argile-zoom button{width:36px;height:36px;font-size:18px}
+.cote-texte{min-width:0}
+.onglets{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+.onglet{border:1px solid var(--bord);background:var(--pierre);border-radius:10px;padding:7px 2px;font-weight:800;font-size:12.5px}
+.onglet.actif{background:var(--lapis);color:#F4EAD5}
+.encart{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.texte-trad{font-size:16px;line-height:1.4}
+.ligne-biblio{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:6px 8px;margin:5px 0;position:relative}
+.ligne-biblio.choisie{outline:3px solid var(--lapis)}
+.ligne-biblio .num{font-size:11px;font-weight:800;opacity:.6}
+.ligne-biblio .signes-ligne.petit{font-size:19px;background:none;padding:0;text-align:left;line-height:1.3}
+.ligne-biblio .mots{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.ligne-biblio .mot{min-width:0;flex:0 1 auto;padding:3px 6px;display:flex;flex-direction:column}
+.ligne-biblio .mot .lu{font-size:12px}.ligne-biblio .mot .sens{font-size:12px}
+.ligne-biblio .translit{font-style:italic;font-weight:700;font-size:13px}
+@media (max-width:380px){.vue-double{grid-template-columns:40% 1fr}}

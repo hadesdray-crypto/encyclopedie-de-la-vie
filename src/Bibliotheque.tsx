@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { TabletteArgile } from "./Argile";
 import { parler, taire } from "./lib/voix";
 import { changer, useReglages } from "./lib/reglages";
+import { analyserMot, chargerDico, phraseAutomatique } from "./lib/traducteur";
 
 type Fiche = { id: string; t: string; p: string; o: string; r: string; g: string; ob: string; n: number; k: number; src: string; mu: string; ph?: number };
 type Mot = { t: string; s: string; f: string; c?: number };
@@ -58,52 +59,69 @@ export function Bibliotheque({ ouvrir }: { ouvrir: (id: string) => void }) {
   );
 }
 
-const MODES = [["signes", "Signes"], ["mot", "Mot à mot"], ["litteral", "Littéral"], ["analyse", "Analyse"]] as const;
+const MODES = [["litteral", "Traduction"], ["mot", "Mot à mot"], ["signes", "Signes"], ["analyse", "Analyse"]] as const;
 export function TabletteBiblio({ id }: { id: string }) {
   const r = useReglages();
-  const mode = (r.lecture as (typeof MODES)[number][0]) || "mot";
+  const mode = (MODES.some(([m]) => m === r.lectureBiblio) ? r.lectureBiblio : "litteral") as (typeof MODES)[number][0];
   const [f, setF] = useState<Fiche | null>(null);
   const [lignes, setLignes] = useState<Ligne[] | null>(null);
-  const [voir, setVoir] = useState(true);
   const [phrases, setPhrases] = useState<Record<string, string> | null>(null);
-  useEffect(() => { chargerIndex().then((ix) => { const x = ix.find((y) => y.id === id)!; setF(x); chargerTexte(x).then(setLignes); if (x.ph) chargerPhrases().then((p) => setPhrases(p[x.id] ?? null)); }); return () => taire(); }, [id]);
+  const [auto, setAuto] = useState<Record<string, string> | null>(null);
+  const [choisie, setChoisie] = useState<string | null>(null);
+  useEffect(() => {
+    setLignes(null); setPhrases(null); setAuto(null);
+    chargerIndex().then((ix) => { const x = ix.find((y) => y.id === id)!; setF(x); chargerTexte(x).then(setLignes); if (x.ph) chargerPhrases().then((p) => setPhrases(p[x.id] ?? null)); });
+    return () => taire();
+  }, [id]);
+  // Traduction automatique de l'appli, faite tout de suite pour chaque ligne (sans Internet)
+  useEffect(() => {
+    if (!lignes) return;
+    chargerDico().then((d) => { const a: Record<string, string> = {}; for (const l of lignes) a[l.l] = phraseAutomatique(l.m.map((m) => analyserMot(d, m.t))); setAuto(a); });
+  }, [lignes]);
   const signes = useMemo(() => lignes ? lignes.slice(0, 60).map((l) => Array.from(l.m.map((m) => m.s).join("")).filter((c) => c !== "?")).filter((s) => s.length) : [], [lignes]);
   if (!f || !lignes) return <p className="note">Ouverture de la tablette…</p>;
+  const verifiee = !!phrases;
+  const trad = (l: Ligne) => phrases?.[l.l] ?? auto?.[l.l] ?? "…";
   const inconnus = lignes.reduce((a, l) => a + l.m.filter((m) => m.f === "?").length, 0);
   const total = lignes.reduce((a, l) => a + l.m.length, 0);
+  const toutLeTexte = lignes.map(trad).join(" ");
   return (
     <>
       <h2 className="petit-titre">{f.t}</h2>
-      <table className="infos"><tbody>
-        {f.r && <tr><th>Roi</th><td>{f.r}</td></tr>}
-        {f.p && <tr><th>Époque</th><td>{f.p}</td></tr>}
-        {f.o && <tr><th>Trouvé à</th><td>{f.o}</td></tr>}
-        {f.ob && <tr><th>Objet</th><td>{f.ob}</td></tr>}
-        {f.mu && <tr><th>Musée</th><td>{f.mu}</td></tr>}
-        <tr><th>Genre</th><td>{f.g}</td></tr>
-      </tbody></table>
-      <div className="ligne-boutons">
-        <button className={"puce grande-puce" + (voir ? " actif" : "")} onClick={() => setVoir(true)}>Tablette reconstituée</button>
-        {/^P\d+$/.test(f.id) && <button className="puce grande-puce" onClick={() => window.open(`https://cdli.earth/${f.id}`, "_blank")}>Vraies photos (site CDLI) ↗</button>}
-      </div>
-      {voir && signes.length > 0 && <><TabletteArgile lignes={signes} graine={f.id.length + f.n} titre={f.t} /><p className="sous">Reconstitution : les vrais signes de ce texte{lignes.length > 60 ? " (60 premières lignes)" : ""}, imprimés dans une argile dessinée.</p></>}
-      <div className="ligne-boutons modes">{MODES.map(([m, lab]) => <button key={m} className={"puce grande-puce" + (mode === m ? " actif" : "")} onClick={() => changer({ lecture: m })}>{lab}</button>)}</div>
-      {mode === "litteral" && !phrases && <p className="note">La phrase française de ce texte arrive dans une prochaine mise à jour. Le mot à mot ci-dessous est déjà exact, mot par mot, dans l'ordre sumérien.</p>}
-      {mode === "litteral" && phrases && <div className="texte-entier pierre-fond"><div className="etage-titre">Tout le texte</div><p className="fr">{lignes.map((l) => phrases[l.l] ?? "").join(" ")}</p><button className="voix pierre" onClick={() => parler(lignes.map((l) => (phrases[l.l] ?? "").replace(/\[[^\]]*\]/g, "")).join(" "))}>🔊 Écouter</button></div>}
-      {mode === "analyse" && <div className="analyse">{f.g}{f.r ? ` du roi ${f.r}` : ""}{f.p ? `, ${f.p}` : ""}{f.o ? `, trouvé à ${f.o}` : ""}{f.ob ? ` (${f.ob})` : ""}. {total} mots, dont {inconnus} sans sens connu (abîmés ou rares), marqués « ? ».</div>}
-      {lignes.map((l, i) => (
-        <div key={i} className="ligne-biblio pierre-fond">
-          <div className="etage-titre">Ligne {l.l}</div>
-          <div className="signes-ligne petit">{l.m.map((m) => m.s).join(" ")}</div>
-          {mode === "signes" && <p className="translit">{l.m.map((m) => m.t).join(" ")}</p>}
-          {(mode === "litteral" || mode === "analyse") && phrases?.[l.l] && <p className="fr petit-fr">{phrases[l.l]}</p>}
-          {(mode === "mot" || mode === "litteral" || mode === "analyse") && (
-            <div className="mots">{l.m.map((m, k) => <div key={k} className={"mot" + (m.c ? " casse" : "")}><div className="lu">{m.t}</div><div className="sens">{m.f}</div></div>)}</div>
-          )}
-          <button className="voix-mini" onClick={() => parler(l.m.map((m) => (m.f === "?" ? "inconnu" : m.f)).join(", "))} aria-label="Écouter le mot à mot">🔊</button>
+      <p className="sous">{[f.r && `roi ${f.r}`, f.ob, f.o, f.p].filter(Boolean).join(" · ")}</p>
+      <div className="vue-double">
+        <div className="cote-tablette">
+          {signes.length > 0 && <TabletteArgile lignes={signes} graine={f.id.length + f.n} titre={f.t} />}
+          <p className="sous">Reconstitution avec les vrais signes{lignes.length > 60 ? " (60 premières lignes)" : ""}.</p>
+          {/^P\d+$/.test(f.id) && <button className="puce" onClick={() => window.open(`https://cdli.earth/${f.id}`, "_blank")}>Vraies photos ↗</button>}
         </div>
-      ))}
-      <p className="source">Texte : {f.src}, projet Oracc, licence libre CC0. Signes : liste Oracc (OSL). Mot à mot : dictionnaire sumérien de Pennsylvanie (ePSD2), traduit en français. Un mot abîmé ou de sens inconnu est marqué « ? ».{phrases ? " Phrases : traduction littérale faite depuis le sumérien et son mot à mot, sans interprétation ; « [sens incertain] » quand le sens n'est pas sûr." : ""}</p>
+        <div className="cote-texte">
+          <div className="onglets">{MODES.map(([m, lab]) => <button key={m} className={"onglet" + (mode === m ? " actif" : "")} onClick={() => changer({ lectureBiblio: m })}>{lab}</button>)}</div>
+          {mode === "litteral" && (
+            <div className="encart">
+              <div className="etage-titre">{verifiee ? "Traduction vérifiée" : "Traduction automatique de l'appli"}</div>
+              <p className="fr texte-trad">{toutLeTexte}</p>
+              <button className="voix pierre" onClick={() => parler(toutLeTexte.replace(/\[[^\]]*\]/g, ""))}>🔊 Écouter</button>
+              {!verifiee && <p className="note">Faite par l'appli, sans Internet. Le mot à mot est exact ; la phrase est approximative.</p>}
+            </div>
+          )}
+          {mode === "analyse" && (
+            <div className="encart analyse">
+              {f.g}{f.r ? ` du roi ${f.r}` : ""}{f.p ? `, ${f.p}` : ""}{f.o ? `, trouvé à ${f.o}` : ""}{f.ob ? ` (${f.ob})` : ""}{f.mu ? `. Musée : ${f.mu}` : ""}. {total} mots, dont {inconnus} abîmés ou inconnus, marqués « ? ».
+            </div>
+          )}
+          {lignes.map((l, i) => (
+            <button key={i} className={"ligne-biblio" + (choisie === l.l ? " choisie" : "")} onClick={() => { setChoisie(l.l); parler(mode === "signes" ? l.m.map((m) => m.t).join(" ") : trad(l)); }}>
+              <span className="num">{l.l}</span>
+              <span className="signes-ligne petit">{l.m.map((m) => m.s).join(" ")}</span>
+              {mode === "signes" && <span className="translit">{l.m.map((m) => m.t).join(" ")}</span>}
+              {(mode === "litteral" || mode === "analyse") && <span className={"petit-fr" + (verifiee ? "" : " auto-fr")}>{trad(l)}</span>}
+              {mode === "mot" && <span className="mots">{l.m.map((m, k) => <span key={k} className={"mot" + (m.c ? " casse" : "")}><span className="lu">{m.t}</span><span className="sens">{m.f}</span></span>)}</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="source">Texte : {f.src}, projet Oracc, licence libre CC0. Signes : liste Oracc (OSL). Mot à mot : dictionnaire sumérien de Pennsylvanie (ePSD2), traduit en français. Un mot abîmé ou de sens inconnu est marqué « ? ».{verifiee ? " Traduction vérifiée : littérale, sans interprétation ; « [sens incertain] » quand le sens n'est pas sûr." : " Traduction automatique : faite par l'appli, approximative."}</p>
     </>
   );
 }

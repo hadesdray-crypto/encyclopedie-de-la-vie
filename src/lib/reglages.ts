@@ -1,6 +1,6 @@
 // Réglages et progression, gardés sur le téléphone.
 import { useEffect, useState } from "react";
-export type Reglages = { fond: string; theme: "desert" | "nuit" | "argile"; guide: boolean; vitesse: number; aigus: number; volume: number; entree: boolean; cartes: string[]; favoris: string[]; entreeVue: boolean; signesSus?: string[]; lecture?: string; parcours?: string[]; nomScribe?: string; recordMemoire?: number; recordChrono?: number };
+export type Reglages = { fond: string; theme: "desert" | "nuit" | "argile"; guide: boolean; vitesse: number; aigus: number; volume: number; entree: boolean; cartes: string[]; favoris: string[]; entreeVue: boolean; signesSus?: string[]; lecture?: string; parcours?: string[]; nomScribe?: string; recordMemoire?: number; recordChrono?: number; lectureBiblio?: string };
 const DEFAUT: Reglages = { fond: "fond-ur", theme: "desert", guide: true, vitesse: 1, aigus: 1, volume: 1, entree: true, cartes: [], favoris: [], entreeVue: false };
 const CLE = "civ-reglages";
 let r: Reglages = DEFAUT;

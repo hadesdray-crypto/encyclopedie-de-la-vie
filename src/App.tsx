@@ -3,6 +3,7 @@ import { Entree } from "./Entree";
 import { TabletteArgile } from "./Argile";
 import { Apprendre } from "./Apprendre";
 import { Bibliotheque, TabletteBiblio } from "./Bibliotheque";
+import { Traducteur } from "./Traducteur";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, useReglages } from "./lib/reglages";
@@ -21,7 +22,7 @@ const FONDS = [
 ];
 const TITRES: Record<string, string> = {
   carte: "La carte", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
-  jouer: "Jouer", bibliotheque: "La bibliothèque", btab: "Tablette", apprendre: "Apprendre le sumérien", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
+  jouer: "Jouer", bibliotheque: "La bibliothèque", traducteur: "Le traducteur", btab: "Tablette", apprendre: "Apprendre le sumérien", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
 };
 
 // --- petits morceaux réutilisés ---
@@ -115,6 +116,7 @@ export function App() {
         {ecran.e === "jouer" && <Jouer />}
         {ecran.e === "apprendre" && <Apprendre />}
         {ecran.e === "bibliotheque" && <div className="page"><Bibliotheque ouvrir={(id) => aller("btab", id)} /></div>}
+        {ecran.e === "traducteur" && <Traducteur />}
         {ecran.e === "btab" && <div className="page"><TabletteBiblio id={ecran.p!} /></div>}
         {ecran.e === "cartes" && <Cartes aller={aller} />}
         {ecran.e === "arbre" && <Arbre aller={aller} />}
@@ -331,6 +333,7 @@ function Tablettes({ aller }: { aller: (e: string, p?: string) => void }) {
   return (
     <div className="page">
       <button className="large-bouton pierre bleu biblio-btn" onClick={() => aller("bibliotheque")}><span className="cu">𒁾𒁾𒁾</span><b>La bibliothèque : des milliers de tablettes</b><small>Inscriptions de rois, textes de la vie courante… signes et mot à mot</small></button>
+      <button className="large-bouton pierre traducteur-btn" onClick={() => aller("traducteur")}><b>𒅗 Le traducteur</b><small>Sumérien ⇄ français, sans Internet</small></button>
       <h3>Les grands textes</h3>
       <p className="note">Chaque tablette : sa vraie photo, ce qu'on sait d'elle, puis la traduction signe par signe.</p>
       <div className="liste">
