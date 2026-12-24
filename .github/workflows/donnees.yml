@@ -1,0 +1,26 @@
+name: Civilisations (récupération des textes)
+
+on:
+  push:
+    branches: [civilisations]
+    paths: ["scripts/donnees/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer les textes
+        run: python3 scripts/donnees/recuperer.py
+      - name: Ranger dans la branche civ-donnees
+        run: |
+          mkdir /tmp/sortie && cp -r donnees-brutes/* /tmp/sortie/
+          git config user.name "fabrication" && git config user.email "fabrication@users.noreply.github.com"
+          git checkout --orphan civ-donnees
+          git rm -rfq .
+          cp -r /tmp/sortie/* .
+          git add -A && git commit -qm "Textes Oracc récupérés"
+          git push -f origin civ-donnees

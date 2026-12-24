@@ -3,6 +3,7 @@ name: Civilisations (application Android)
 on:
   push:
     branches: [civilisations]
+    paths-ignore: ["scripts/donnees/**", ".github/workflows/donnees.yml"]
   workflow_dispatch:
 
 permissions:
