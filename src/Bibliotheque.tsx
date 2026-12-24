@@ -4,11 +4,13 @@ import { TabletteArgile } from "./Argile";
 import { parler, taire } from "./lib/voix";
 import { changer, useReglages } from "./lib/reglages";
 
-type Fiche = { id: string; t: string; p: string; o: string; r: string; g: string; ob: string; n: number; k: number; src: string; mu: string };
+type Fiche = { id: string; t: string; p: string; o: string; r: string; g: string; ob: string; n: number; k: number; src: string; mu: string; ph?: number };
 type Mot = { t: string; s: string; f: string; c?: number };
 type Ligne = { l: string; m: Mot[] };
 let INDEX: Fiche[] | null = null;
 const PAQUETS = new Map<number, Record<string, Ligne[]>>();
+let PHRASES: Record<string, Record<string, string>> | null = null;
+async function chargerPhrases() { if (!PHRASES) PHRASES = await (await fetch("bibliotheque/phrases.json")).json(); return PHRASES!; }
 async function chargerIndex() { if (!INDEX) INDEX = await (await fetch("bibliotheque/index.json")).json(); return INDEX!; }
 async function chargerTexte(f: Fiche) {
   if (!PAQUETS.has(f.k)) PAQUETS.set(f.k, await (await fetch(`bibliotheque/t${f.k}.json`)).json());
@@ -22,15 +24,16 @@ export function Bibliotheque({ ouvrir }: { ouvrir: (id: string) => void }) {
   const [genre, setGenre] = useState("");
   const [periode, setPeriode] = useState("");
   const [nb, setNb] = useState(40);
+  const [avecPhrases, setAvecPhrases] = useState(false);
   useEffect(() => { chargerIndex().then(setListe); }, []);
   const genres = useMemo(() => liste ? [...new Set(liste.map((x) => x.g).filter(Boolean))].sort() : [], [liste]);
   const periodes = useMemo(() => liste ? [...new Set(liste.map((x) => x.p).filter(Boolean))].sort() : [], [liste]);
   const res = useMemo(() => {
     if (!liste) return [];
     const m = sansAccent(q.trim());
-    return liste.filter((x) => (!genre || x.g === genre) && (!periode || x.p === periode) && (!m || sansAccent(`${x.t} ${x.r} ${x.o} ${x.ob} ${x.mu}`).includes(m)));
-  }, [liste, q, genre, periode]);
-  useEffect(() => setNb(40), [q, genre, periode]);
+    return liste.filter((x) => (!genre || x.g === genre) && (!periode || x.p === periode) && (!avecPhrases || x.ph) && (!m || sansAccent(`${x.t} ${x.r} ${x.o} ${x.ob} ${x.mu}`).includes(m)));
+  }, [liste, q, genre, periode, avecPhrases]);
+  useEffect(() => setNb(40), [q, genre, periode, avecPhrases]);
   if (!liste) return <p className="note">Ouverture de la bibliothèque…</p>;
   return (
     <>
@@ -41,11 +44,12 @@ export function Bibliotheque({ ouvrir }: { ouvrir: (id: string) => void }) {
         <select className="choix-liste" value={genre} onChange={(e) => setGenre(e.target.value)}><option value="">Tous les genres</option>{genres.map((g) => <option key={g}>{g}</option>)}</select>
         <select className="choix-liste" value={periode} onChange={(e) => setPeriode(e.target.value)}><option value="">Toutes les époques</option>{periodes.map((g) => <option key={g}>{g}</option>)}</select>
       </div>
+      <label className="coche"><input type="checkbox" checked={avecPhrases} onChange={(e) => setAvecPhrases(e.target.checked)} /> Seulement les textes traduits en phrases ({liste.filter((x) => x.ph).length})</label>
       <p className="sous">{res.length.toLocaleString("fr-FR")} résultat{res.length > 1 ? "s" : ""}</p>
       <div className="liste">
         {res.slice(0, nb).map((x) => (
           <button key={x.id} className="item pierre" onClick={() => ouvrir(x.id)}>
-            <b>{x.t}</b><span>{[x.r && `roi ${x.r}`, x.ob, x.o, x.p].filter(Boolean).join(" · ")}</span><span className="sous">{x.n} ligne{x.n > 1 ? "s" : ""} · {x.g}</span>
+            <b>{x.t}</b><span>{[x.r && `roi ${x.r}`, x.ob, x.o, x.p].filter(Boolean).join(" · ")}</span><span className="sous">{x.n} ligne{x.n > 1 ? "s" : ""} · {x.g}{x.ph ? " · traduit en phrases" : ""}</span>
           </button>
         ))}
       </div>
@@ -61,7 +65,8 @@ export function TabletteBiblio({ id }: { id: string }) {
   const [f, setF] = useState<Fiche | null>(null);
   const [lignes, setLignes] = useState<Ligne[] | null>(null);
   const [voir, setVoir] = useState(true);
-  useEffect(() => { chargerIndex().then((ix) => { const x = ix.find((y) => y.id === id)!; setF(x); chargerTexte(x).then(setLignes); }); return () => taire(); }, [id]);
+  const [phrases, setPhrases] = useState<Record<string, string> | null>(null);
+  useEffect(() => { chargerIndex().then((ix) => { const x = ix.find((y) => y.id === id)!; setF(x); chargerTexte(x).then(setLignes); if (x.ph) chargerPhrases().then((p) => setPhrases(p[x.id] ?? null)); }); return () => taire(); }, [id]);
   const signes = useMemo(() => lignes ? lignes.slice(0, 60).map((l) => Array.from(l.m.map((m) => m.s).join("")).filter((c) => c !== "?")).filter((s) => s.length) : [], [lignes]);
   if (!f || !lignes) return <p className="note">Ouverture de la tablette…</p>;
   const inconnus = lignes.reduce((a, l) => a + l.m.filter((m) => m.f === "?").length, 0);
@@ -83,20 +88,22 @@ export function TabletteBiblio({ id }: { id: string }) {
       </div>
       {voir && signes.length > 0 && <><TabletteArgile lignes={signes} graine={f.id.length + f.n} titre={f.t} /><p className="sous">Reconstitution : les vrais signes de ce texte{lignes.length > 60 ? " (60 premières lignes)" : ""}, imprimés dans une argile dessinée.</p></>}
       <div className="ligne-boutons modes">{MODES.map(([m, lab]) => <button key={m} className={"puce grande-puce" + (mode === m ? " actif" : "")} onClick={() => changer({ lecture: m })}>{lab}</button>)}</div>
-      {mode === "litteral" && <p className="note">La phrase française de ce texte arrive dans une prochaine mise à jour. Le mot à mot ci-dessous est déjà exact, mot par mot, dans l'ordre sumérien.</p>}
+      {mode === "litteral" && !phrases && <p className="note">La phrase française de ce texte arrive dans une prochaine mise à jour. Le mot à mot ci-dessous est déjà exact, mot par mot, dans l'ordre sumérien.</p>}
+      {mode === "litteral" && phrases && <div className="texte-entier pierre-fond"><div className="etage-titre">Tout le texte</div><p className="fr">{lignes.map((l) => phrases[l.l] ?? "").join(" ")}</p><button className="voix pierre" onClick={() => parler(lignes.map((l) => (phrases[l.l] ?? "").replace(/\[[^\]]*\]/g, "")).join(" "))}>🔊 Écouter</button></div>}
       {mode === "analyse" && <div className="analyse">{f.g}{f.r ? ` du roi ${f.r}` : ""}{f.p ? `, ${f.p}` : ""}{f.o ? `, trouvé à ${f.o}` : ""}{f.ob ? ` (${f.ob})` : ""}. {total} mots, dont {inconnus} sans sens connu (abîmés ou rares), marqués « ? ».</div>}
       {lignes.map((l, i) => (
         <div key={i} className="ligne-biblio pierre-fond">
           <div className="etage-titre">Ligne {l.l}</div>
           <div className="signes-ligne petit">{l.m.map((m) => m.s).join(" ")}</div>
           {mode === "signes" && <p className="translit">{l.m.map((m) => m.t).join(" ")}</p>}
+          {(mode === "litteral" || mode === "analyse") && phrases?.[l.l] && <p className="fr petit-fr">{phrases[l.l]}</p>}
           {(mode === "mot" || mode === "litteral" || mode === "analyse") && (
             <div className="mots">{l.m.map((m, k) => <div key={k} className={"mot" + (m.c ? " casse" : "")}><div className="lu">{m.t}</div><div className="sens">{m.f}</div></div>)}</div>
           )}
           <button className="voix-mini" onClick={() => parler(l.m.map((m) => (m.f === "?" ? "inconnu" : m.f)).join(", "))} aria-label="Écouter le mot à mot">🔊</button>
         </div>
       ))}
-      <p className="source">Texte : {f.src}, projet Oracc, licence libre CC0. Signes : liste Oracc (OSL). Mot à mot : dictionnaire sumérien de Pennsylvanie (ePSD2), traduit en français. Un mot abîmé ou de sens inconnu est marqué « ? ».</p>
+      <p className="source">Texte : {f.src}, projet Oracc, licence libre CC0. Signes : liste Oracc (OSL). Mot à mot : dictionnaire sumérien de Pennsylvanie (ePSD2), traduit en français. Un mot abîmé ou de sens inconnu est marqué « ? ».{phrases ? " Phrases : traduction littérale faite depuis le sumérien et son mot à mot, sans interprétation ; « [sens incertain] » quand le sens n'est pas sûr." : ""}</p>
     </>
   );
 }

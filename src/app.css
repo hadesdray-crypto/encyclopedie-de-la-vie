@@ -213,3 +213,6 @@ div.brique{pointer-events:none}
 .signes-ligne.petit{font-size:24px;text-align:left}
 .mot.casse{border-style:dashed;opacity:.8}
 .voix-mini{position:absolute;right:8px;top:6px;border:none;background:none;font-size:18px}
+
+.petit-fr{font-size:16px;margin:4px 0}
+.texte-entier{padding:10px 12px;margin:8px 0}
