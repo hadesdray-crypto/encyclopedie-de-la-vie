@@ -204,6 +204,7 @@ export const AIDE: Record<string, string> = {
   frise: "Toutes les époques, de la toute première à Babylone. Touche une époque pour l'ouvrir.",
   epoque: "La fiche d'une époque, avec une vraie photo, ce qu'il faut savoir et les lieux à voir sur la carte.",
   traducteur: "Écris du sumérien en lettres ou en signes : je donne chaque mot, sa grammaire et une phrase. Ou écris en français pour avoir le sumérien.",
+  religions: "Touche une religion pour la découvrir, puis un parallèle : le Déluge, la création, l'Éden, Babel, Moïse, les lois… Chaque fois : ce qui se ressemble, ce qui diffère, et l'avis des historiens.",
   bibliotheque: "Toutes les tablettes : cherche un roi, une ville ou un objet. Chaque tablette a ses signes et son mot à mot.",
   btab: "Choisis le mode de lecture : les signes, le mot à mot, puis l'analyse. Un mot abîmé ou inconnu est marqué « ? ».",
   tablettes: "Les tablettes, avec leur vraie photo et leur traduction signe par signe quand elle est prête.",

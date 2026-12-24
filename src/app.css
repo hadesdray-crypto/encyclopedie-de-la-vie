@@ -256,3 +256,19 @@ div.brique{pointer-events:none}
 .mire{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #ffde7a;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
 .wiki img{float:right;width:40%;max-width:180px;border-radius:10px;margin:0 0 6px 8px}
 .wiki p{line-height:1.45}
+
+.religions-btn{background:#24324F!important;color:#E9E1CF}.religions-btn b{color:#F7D88A!important}.religions-btn span{color:#DCD3BE}
+.trois-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.rel-carte{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-width:2px!important}
+.rel-carte.choisie{outline:3px solid var(--lapis)}
+.rel-symbole{font-size:34px;line-height:1}
+.rel-carte b{font-size:13px}
+.parallele{margin:8px 0;overflow:hidden}
+.parallele-tete{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:none;padding:10px 34px 10px 12px;position:relative}
+.parallele-tete b{font-family:Fraunces,serif;font-size:16px}.parallele-tete small{font-weight:600;opacity:.8}
+.fleche-ouvrir{position:absolute;right:12px;top:12px;opacity:.6}
+.parallele-corps{padding:0 12px 12px}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col-ok{background:rgba(94,140,58,.12);border-radius:10px;padding:6px 8px}.col-diff{background:rgba(168,87,46,.12);border-radius:10px;padding:6px 8px}
+.deux-col ul{padding-left:16px;margin:4px 0;font-size:13.5px}
+@media (max-width:400px){.deux-col{grid-template-columns:1fr}}
