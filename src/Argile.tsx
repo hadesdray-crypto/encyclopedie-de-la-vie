@@ -107,10 +107,13 @@ export function dessinerTablette(cv: HTMLCanvasElement, lignes: string[][], grai
     x.stroke();
   }
 
-  // 2. Lignes réglées tracées par le scribe
+  // 2. Lignes réglées tracées par le scribe (une seule empreinte, réutilisée)
+  const trait = document.createElement("canvas");
+  trait.width = Math.ceil(W - marge * 1.2 + 12); trait.height = 16;
+  creuser(trait.getContext("2d")!, (c) => { c.fillRect(6, 6, W - marge * 1.2, 2.2); }, [0, 0, trait.width, 16], 1.2);
   for (let i = 1; i < rangs.length; i++) {
     const y = marge + i * H - H * 0.08;
-    creuser(x, (c) => { c.fillRect(marge * 0.6, y, W - marge * 1.2, 2.2); }, W, HT, 1.2);
+    x.drawImage(trait, marge * 0.6 - 6, y - 6);
   }
   // 3. Les signes, imprimés en creux
   x.font = `${TS}px Cuneiform, 'Noto Sans Cuneiform', serif`;
@@ -120,7 +123,8 @@ export function dessinerTablette(cv: HTMLCanvasElement, lignes: string[][], grai
     for (const s of rang) {
       const l = larg(s);
       const dx = (r() - 0.5) * 2, dy = (r() - 0.5) * 3, rot = (r() - 0.5) * 0.03;
-      creuser(x, (c) => { c.save(); c.translate(px + dx, py + dy); c.rotate(rot); c.font = x.font; c.fillText(s, 0, 0); c.restore(); }, W, HT, 2.4);
+      const sp = sprite(s, l, TS);
+      x.save(); x.translate(px + dx, py + dy); x.rotate(rot); x.drawImage(sp, -10, -TS * 1.15); x.restore();
       px += l + ecart;
     }
   });
@@ -133,28 +137,42 @@ export function dessinerTablette(cv: HTMLCanvasElement, lignes: string[][], grai
 }
 
 // Impression en creux : fond sombre, paroi haut-gauche dans l'ombre, paroi bas-droite éclairée, bourrelet autour.
+// Travaille sur une petite zone autour du signe (rapide même pour de longues tablettes).
 const tmp = typeof document !== "undefined" ? document.createElement("canvas") : null;
-function creuser(x: CanvasRenderingContext2D, forme: (c: CanvasRenderingContext2D) => void, W: number, H: number, d: number) {
+function creuser(x: CanvasRenderingContext2D, forme: (c: CanvasRenderingContext2D) => void, zone: [number, number, number, number], d: number) {
   if (!tmp) return;
-  if (tmp.width !== W || tmp.height !== H) { tmp.width = W; tmp.height = H; }
+  const [bx, by, bw, bh] = zone.map(Math.round) as [number, number, number, number];
+  if (tmp.width < bw || tmp.height < bh) { tmp.width = Math.max(tmp.width, bw); tmp.height = Math.max(tmp.height, bh); }
   const t = tmp.getContext("2d")!;
+  const dessiner = (dx: number, dy: number) => { t.save(); t.translate(dx - bx, dy - by); forme(t); t.restore(); };
   const couche = (couleur: string, dxIn: number, dyIn: number, dxOut: number, dyOut: number, flou: number) => {
-    t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, W, H);
-    t.fillStyle = couleur; t.save(); t.translate(dxIn, dyIn); forme(t); t.restore();
-    t.globalCompositeOperation = "destination-out"; t.save(); t.translate(dxOut, dyOut); forme(t); t.restore();
-    x.save(); x.filter = flou ? `blur(${flou}px)` : "none"; x.drawImage(tmp, 0, 0); x.restore();
+    t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, bw, bh);
+    t.fillStyle = couleur; dessiner(dxIn, dyIn);
+    t.globalCompositeOperation = "destination-out"; dessiner(dxOut, dyOut);
+    x.save(); x.filter = flou ? `blur(${flou}px)` : "none"; x.drawImage(tmp, 0, 0, bw, bh, bx, by, bw, bh); x.restore();
   };
-  // bourrelet d'argile repoussée (clair en haut-gauche, sombre en bas-droite)
   couche("rgba(255,236,200,.35)", -d * 1.2, -d * 1.2, 0, 0, 1.2);
   couche("rgba(50,30,12,.30)", d * 1.2, d * 1.2, 0, 0, 1.2);
-  // fond du creux
-  t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, W, H);
-  t.fillStyle = "rgba(72,45,20,.7)"; forme(t);
-  x.drawImage(tmp, 0, 0);
-  // paroi dans l'ombre (haut-gauche, à l'intérieur)
+  t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, bw, bh);
+  t.fillStyle = "rgba(72,45,20,.7)"; dessiner(0, 0);
+  x.drawImage(tmp, 0, 0, bw, bh, bx, by, bw, bh);
   couche("rgba(30,16,5,.75)", 0, 0, d, d, 0.6);
-  // paroi éclairée (bas-droite, à l'intérieur)
   couche("rgba(240,210,160,.55)", 0, 0, -d * 0.9, -d * 0.9, 0.6);
+}
+
+// Chaque signe est imprimé une seule fois dans une petite image, puis réutilisé (rapide pour les longues tablettes).
+const sprites = new Map<string, HTMLCanvasElement>();
+function sprite(s: string, l: number, TS: number) {
+  const cle = s + TS;
+  let c = sprites.get(cle);
+  if (c) return c;
+  c = document.createElement("canvas");
+  c.width = Math.ceil(l + 20); c.height = Math.ceil(TS * 1.5);
+  const x = c.getContext("2d")!;
+  x.font = `${TS}px Cuneiform, 'Noto Sans Cuneiform', serif`;
+  creuser(x, (k) => { k.font = x.font; k.fillText(s, 10, TS * 1.15); }, [0, 0, c.width, c.height], 2.4);
+  sprites.set(cle, c);
+  return c;
 }
 
 export function TabletteArgile({ lignes, graine = 1, titre }: Props) {
@@ -163,7 +181,11 @@ export function TabletteArgile({ lignes, graine = 1, titre }: Props) {
   const [pret, setPret] = useState(false);
   useEffect(() => {
     let fini = false;
-    const go = () => { if (!fini && cv.current) { dessinerTablette(cv.current, lignes, graine); setPret(true); } };
+    const go = () => {
+      if (fini || !cv.current) return;
+      try { dessinerTablette(cv.current, lignes, graine); } catch (e) { console.error("tablette", e); }
+      setPret(true);
+    };
     (document as unknown as { fonts?: { load: (f: string) => Promise<unknown> } }).fonts?.load("62px Cuneiform").then(go, go) ?? go();
     return () => { fini = true; };
   }, [lignes, graine]);

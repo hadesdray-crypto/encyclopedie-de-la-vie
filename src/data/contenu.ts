@@ -202,6 +202,8 @@ export const AIDE: Record<string, string> = {
   carte: "Fais glisser la barre du temps : les villes apparaissent à leur époque. Touche une ville pour lire sa fiche.",
   frise: "Toutes les époques, de la toute première à Babylone. Touche une époque pour l'ouvrir.",
   epoque: "La fiche d'une époque, avec une vraie photo, ce qu'il faut savoir et les lieux à voir sur la carte.",
+  bibliotheque: "Toutes les tablettes : cherche un roi, une ville ou un objet. Chaque tablette a ses signes et son mot à mot.",
+  btab: "Choisis le mode de lecture : les signes, le mot à mot, puis l'analyse. Un mot abîmé ou inconnu est marqué « ? ».",
   tablettes: "Les tablettes, avec leur vraie photo et leur traduction signe par signe quand elle est prête.",
   tablette: "Touche « Lire signe par signe » pour voir chaque signe, sa lecture, son sens, puis la phrase en français.",
   lecture: "Ligne par ligne : le signe, sa lecture, le sens de chaque mot, puis la phrase en français. Touche le bouton voix pour écouter.",

@@ -179,7 +179,7 @@ div.brique{pointer-events:none}
 .analyse{background:rgba(31,78,156,.1);border-left:4px solid var(--lapis);padding:8px 10px;border-radius:6px;line-height:1.45}
 .argile{margin:8px 0}
 .argile-zone{width:100%;max-height:520px;border-radius:12px;background:#2A1C10;padding:10px}
-.argile-zone canvas{display:block;transition:opacity .4s}
+.argile-zone canvas{display:block}
 .argile-zoom{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
 .argile-zoom button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:var(--pierre);font-size:22px;font-weight:800}
 
@@ -206,3 +206,10 @@ div.brique{pointer-events:none}
 .carte-mem.vue{background:var(--carte)}.carte-mem.trouvee{background:#D6E3C2;opacity:.85}
 .sens-mem{font-weight:800;line-height:1.2}
 .cu.ok{color:#3E7A1E!important}.cu.ko{color:#A8402E!important}
+
+.biblio-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px}.biblio-btn .cu{color:#F7D88A;font-size:30px}.biblio-btn b{font-family:Fraunces,serif;font-size:18px}.biblio-btn small{font-weight:600}
+.choix-liste{flex:1;min-width:140px;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1px solid var(--bord);background:var(--carte);color:var(--texte)}
+.ligne-biblio{position:relative;padding:8px 10px;margin:8px 0}
+.signes-ligne.petit{font-size:24px;text-align:left}
+.mot.casse{border-style:dashed;opacity:.8}
+.voix-mini{position:absolute;right:8px;top:6px;border:none;background:none;font-size:18px}
