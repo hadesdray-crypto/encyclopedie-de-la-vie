@@ -8,9 +8,11 @@ os.makedirs(SORTIE, exist_ok=True)
 journal = []
 
 def telecharger(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Civilisations-app/1.0 (educational)"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return r.read()
+    # Les zips sont d'abord téléchargés par curl (voir le fichier de la machine de fabrication), avec la chaîne de certificats complétée.
+    local = os.path.join("zips", url.rsplit("/", 1)[1])
+    if os.path.exists(local) and os.path.getsize(local) > 1000:
+        return open(local, "rb").read()
+    raise RuntimeError("zip absent : " + local)
 
 def graphemes(gdl, det=False):
     out = []

@@ -13,7 +13,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Récupérer les textes
+      - name: Télécharger les zips (chaîne de certificats complétée)
+        run: |
+          mkdir -p zips
+          H=oracc.museum.upenn.edu
+          # Le serveur n'envoie pas son certificat intermédiaire : on le récupère à l'adresse indiquée dans son certificat.
+          echo | openssl s_client -connect $H:443 -servername $H 2>/dev/null | openssl x509 > feuille.pem
+          AIA=$(openssl x509 -in feuille.pem -noout -text | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/CA Issuers - URI://')
+          echo "Intermédiaire : $AIA"
+          curl -sSL "$AIA" -o inter.der
+          (openssl x509 -inform DER -in inter.der 2>/dev/null || cat inter.der) > inter.pem
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > chaine.pem
+          for p in etcsri epsd2-royal dcclt epsd2-praxis epsd2-earlylit rimanum; do
+            curl -sSL --cacert chaine.pem -A "Civilisations-app/1.0 (educational)" -o zips/$p.zip "https://$H/json/$p.zip" || echo "échec $p"
+            ls -la zips/$p.zip || true
+          done
+      - name: Réduire les textes
         run: python3 scripts/donnees/recuperer.py
       - name: Ranger dans la branche civ-donnees
         run: |
