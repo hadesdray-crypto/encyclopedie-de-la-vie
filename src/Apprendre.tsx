@@ -4,11 +4,13 @@ import { GRAMMAIRE, LECONS, PHRASES, PRONONCIATION, SIGNES, type Signe } from ".
 import { parler, taire } from "./lib/voix";
 import { son } from "./lib/sons";
 import { changer, useReglages } from "./lib/reglages";
+import { Diplome, Parcours } from "./Parcours";
+import { Chrono, Memoire, Quotidien, Reponds } from "./Jeux";
 
 const melange = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 
 export function Apprendre() {
-  const [vue, setVue] = useState<"menu" | "lecon" | "tracer" | "vocab" | "grammaire" | "phrases" | "quiz" | "son">("menu");
+  const [vue, setVue] = useState<"menu" | "parcours" | "diplome" | "quotidien" | "memoire" | "chrono" | "reponds" | "lecon" | "tracer" | "vocab" | "grammaire" | "phrases" | "quiz" | "son">("menu");
   const [lecon, setLecon] = useState(1);
   const r = useReglages();
   useEffect(() => () => taire(), []);
@@ -17,7 +19,16 @@ export function Apprendre() {
     return (
       <div className="page">
         <p className="gros">Apprends à lire, écrire et prononcer le sumérien, la langue des tablettes.</p>
-        <p className="note">{sus.length} / {SIGNES.length} signes maîtrisés.</p>
+        <button className="large-bouton pierre bleu parcours-btn" onClick={() => setVue("parcours")}><span className="cu">𒁾𒊬</span><b>Le parcours du scribe</b><small>8 niveaux · {(r.parcours ?? []).length} leçon(s) faite(s) · du zéro jusqu'à lire, écrire et parler</small></button>
+        <button className="large-bouton pierre quotidien-btn" onClick={() => setVue("quotidien")}><b>👋 Parler tout de suite</b><small>Bonjour, au revoir, oui, non, merci, ton nom, pourquoi…</small></button>
+        <h3>Jeux</h3>
+        <div className="grille-apprendre">
+          {[["memoire", "🃏", "Mémoire", "Retrouve les paires"], ["chrono", "⏳", "Chrono", "60 secondes, le plus de signes"], ["reponds", "💬", "Réponds", "Une petite conversation"]].map(([v, c, t, s2]) => (
+            <button key={v} className="tuile pierre" onClick={() => setVue(v as typeof vue)}><span className="emo">{c}</span><b>{t}</b><small>{s2}</small></button>
+          ))}
+        </div>
+        <h3>Entraînement libre</h3>
+        <p className="note">{sus.length} / {SIGNES.length} signes de base maîtrisés.</p>
         <div className="grille-apprendre">
           {[["lecon", "𒀭", "Les signes", "Leçons pas à pas"], ["tracer", "𒁹", "Écrire", "Trace les signes au doigt"], ["vocab", "𒅗", "Mots", "Cartes à retourner"],
             ["grammaire", "𒁾", "Grammaire", "Comment on fait une phrase"], ["phrases", "𒈗", "Phrases", "Vraies formules des rois"], ["quiz", "𒍣", "Défi", "Teste ce que tu sais"], ["son", "𒌓", "Prononcer", "Comment ça se dit"]].map(([v, c, t, s]) => (
@@ -29,6 +40,12 @@ export function Apprendre() {
     );
   }
   const retourMenu = <button className="puce" onClick={() => { taire(); setVue("menu"); }}>‹ Apprendre</button>;
+  if (vue === "quotidien") return <div className="page">{retourMenu}<Quotidien /></div>;
+  if (vue === "memoire") return <div className="page">{retourMenu}<Memoire /></div>;
+  if (vue === "chrono") return <div className="page">{retourMenu}<Chrono /></div>;
+  if (vue === "reponds") return <div className="page">{retourMenu}<Reponds /></div>;
+  if (vue === "parcours") return <div className="page">{retourMenu}<Parcours onDiplome={() => setVue("diplome")} /></div>;
+  if (vue === "diplome") return <div className="page">{retourMenu}<Diplome /></div>;
   if (vue === "lecon") return <div className="page">{retourMenu}<Lecon n={lecon} setN={setLecon} /></div>;
   if (vue === "tracer") return <div className="page">{retourMenu}<Tracer /></div>;
   if (vue === "vocab") return <div className="page">{retourMenu}<Cartes /></div>;

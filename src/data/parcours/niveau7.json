@@ -1,0 +1,754 @@
+{
+ "niveau": 7,
+ "titre": "Écrire",
+ "lecons": [
+  {
+   "id": "7-1",
+   "titre": "Signes-mots et signes-sons",
+   "explication": [
+    "Un signe peut valoir un mot entier. On l'appelle un logogramme. Le signe lugal veut dire « roi ».",
+    "Un signe peut aussi valoir un simple son. On l'appelle un syllabogramme. Les signes ma, na, ga servent souvent ainsi.",
+    "Un même signe peut jouer les deux rôles. Le signe a veut dire « eau », mais il note aussi le son « a ».",
+    "Parfois, un signe-son répète la fin du mot. C'est un complément phonétique. Dans kalam-ma, « ma » rappelle que kalam finit par m.",
+    "Ce dernier signe porte aussi la grammaire : kalam-ma peut vouloir dire « du Pays » ou « dans le Pays »."
+   ],
+   "signes": [
+    {
+     "lu": "ma",
+     "sens": "son « ma »"
+    },
+    {
+     "lu": "na",
+     "sens": "son « na » ; pierre dressée"
+    },
+    {
+     "lu": "ga",
+     "sens": "son « ga » ; lait"
+    },
+    {
+     "lu": "la",
+     "sens": "son « la »"
+    },
+    {
+     "lu": "ra",
+     "sens": "son « ra » ; frapper"
+    },
+    {
+     "lu": "ba",
+     "sens": "son « ba » ; partager"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "lugal",
+     "fr": "roi",
+     "dit": "lougal"
+    },
+    {
+     "su": "kalam",
+     "fr": "le Pays (Sumer)",
+     "dit": "kalam"
+    },
+    {
+     "su": "kur",
+     "fr": "montagne ; pays étranger",
+     "dit": "kour"
+    },
+    {
+     "su": "an",
+     "fr": "ciel",
+     "dit": "ane"
+    },
+    {
+     "su": "ga",
+     "fr": "lait",
+     "dit": "ga"
+    },
+    {
+     "su": "a",
+     "fr": "eau",
+     "dit": "a"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal kalam-ma",
+     "mot": [
+      "roi",
+      "du Pays"
+     ],
+     "fr": "le roi du Pays",
+     "dit": "lougal kalama",
+     "source": "composé"
+    },
+    {
+     "su": "lugal kur-ra",
+     "mot": [
+      "roi",
+      "de la montagne"
+     ],
+     "fr": "le roi de la montagne",
+     "dit": "lougal kourra",
+     "source": "composé"
+    },
+    {
+     "su": "mul an-na",
+     "mot": [
+      "étoile",
+      "du ciel"
+     ],
+     "fr": "l'étoile du ciel",
+     "dit": "moul anna",
+     "source": "composé"
+    },
+    {
+     "su": "lugal-la-ni",
+     "mot": [
+      "son roi"
+     ],
+     "fr": "son roi",
+     "dit": "lougalani",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Qu'est-ce qu'un logogramme ?",
+     "choix": [
+      "un signe qui vaut un mot",
+      "un signe qui vaut seulement un chiffre",
+      "un dessin sans lecture"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Dans kalam-ma, à quoi sert « ma » ?",
+     "choix": [
+      "il rappelle que kalam finit par m",
+      "il veut dire « bateau »",
+      "il marque une question"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire ga ?",
+     "choix": [
+      "pain",
+      "lait",
+      "bière"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "l'étoile du ciel",
+     "morceaux": [
+      "mul",
+      "an-na"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "le roi de la montagne",
+     "morceaux": [
+      "lugal",
+      "kur-ra"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "le roi du Pays",
+     "su": "lugal kalam-ma"
+    },
+    {
+     "type": "ecrire",
+     "fr": "le lait",
+     "su": "ga"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal kalam-ma",
+     "dit": "lougal kalama",
+     "fr": "le roi du Pays"
+    },
+    {
+     "type": "ecouter",
+     "su": "mul an-na",
+     "dit": "moul anna",
+     "fr": "l'étoile du ciel"
+    }
+   ]
+  },
+  {
+   "id": "7-2",
+   "titre": "Les signes qui classent : les déterminatifs",
+   "explication": [
+    "Un déterminatif est un signe qu'on ne prononce pas. Il dit à quelle famille appartient le mot.",
+    "On le note entre accolades. {d} annonce un dieu : {d}utu, le dieu Soleil. C'est le signe an, lu comme un petit « d » pour diŋir.",
+    "{ŋiš} annonce un objet en bois, {na4} une pierre, {urud} un objet en cuivre, {lu2} un métier ou un homme.",
+    "Certains se placent après le mot : {ki} pour un lieu, {mušen} pour un oiseau, {ku6} pour un poisson.",
+    "Quand tu lis à voix haute, saute le déterminatif. {ŋiš}ig se dit simplement « ig »."
+   ],
+   "signes": [
+    {
+     "lu": "ig",
+     "sens": "porte"
+    },
+    {
+     "lu": "tukul",
+     "sens": "arme"
+    },
+    {
+     "lu": "na4",
+     "sens": "pierre"
+    },
+    {
+     "lu": "urud",
+     "sens": "cuivre"
+    },
+    {
+     "lu": "gi",
+     "sens": "roseau"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "{d}utu",
+     "fr": "le dieu Soleil",
+     "dit": "outou"
+    },
+    {
+     "su": "{d}en-lil2",
+     "fr": "le dieu Enlil",
+     "dit": "énlil"
+    },
+    {
+     "su": "{d}inana",
+     "fr": "la déesse Inanna",
+     "dit": "inana"
+    },
+    {
+     "su": "{ŋiš}ig",
+     "fr": "porte",
+     "dit": "ig"
+    },
+    {
+     "su": "{ŋiš}tukul",
+     "fr": "arme",
+     "dit": "toukoul"
+    },
+    {
+     "su": "unug{ki}",
+     "fr": "la ville d'Uruk",
+     "dit": "ounoug"
+    },
+    {
+     "su": "nibru{ki}",
+     "fr": "la ville de Nippur",
+     "dit": "nibrou"
+    },
+    {
+     "su": "gi",
+     "fr": "roseau",
+     "dit": "gui"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "{d}utu lugal-ŋu10",
+     "mot": [
+      "le dieu Soleil",
+      "mon roi"
+     ],
+     "fr": "Utu, mon roi.",
+     "dit": "outou lougalngou",
+     "source": "composé"
+    },
+    {
+     "su": "{ŋiš}ig e2-a",
+     "mot": [
+      "la porte",
+      "de la maison"
+     ],
+     "fr": "la porte de la maison",
+     "dit": "ig éa",
+     "source": "composé"
+    },
+    {
+     "su": "lugal unug{ki}-ga",
+     "mot": [
+      "roi",
+      "d'Uruk"
+     ],
+     "fr": "le roi d'Uruk",
+     "dit": "lougal ounouga",
+     "source": "composé"
+    },
+    {
+     "su": "{d}inana nin-ŋu10",
+     "mot": [
+      "la déesse Inanna",
+      "ma dame"
+     ],
+     "fr": "Inanna, ma dame.",
+     "dit": "inana ninngou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que signale {d} devant un mot ?",
+     "choix": [
+      "un dieu",
+      "un lieu",
+      "un oiseau"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Où se place {ki} ?",
+     "choix": [
+      "après le nom du lieu",
+      "toujours en début de ligne",
+      "devant le verbe"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on {ŋiš}tukul ?",
+     "choix": [
+      "nguich-toukoul",
+      "toukoul",
+      "nguich"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quel signe annonce un objet en bois ?",
+     "choix": [
+      "{na4}",
+      "{ŋiš}",
+      "{urud}"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "le roi d'Uruk",
+     "morceaux": [
+      "lugal",
+      "unug{ki}-ga"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "le dieu Soleil",
+     "su": "{d}utu"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la porte",
+     "su": "{ŋiš}ig"
+    },
+    {
+     "type": "ecouter",
+     "su": "{d}en-lil2",
+     "dit": "énlil",
+     "fr": "le dieu Enlil"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal unug{ki}-ga",
+     "dit": "lougal ounouga",
+     "fr": "le roi d'Uruk"
+    }
+   ]
+  },
+  {
+   "id": "7-3",
+   "titre": "Écrire son nom",
+   "explication": [
+    "Pour un nom étranger, on découpe en syllabes. On écrit un signe par syllabe, avec un tiret entre les signes.",
+    "Le sumérien n'a pas tous nos sons. Il n'y a pas de signes pour « o », « f » ou « v ». On prend le son le plus proche.",
+    "« o » devient souvent « u » (ou). « f » peut devenir « p », et « v » peut devenir « b ». Ton nom écrit sera donc approximatif.",
+    "Exemples : Marie → ma-ri. Sara → sa-ra. Nina → ni-na. Louna → lu-na. Paul → pa-ul.",
+    "Le signe lu de Louna est aussi le signe udu, « mouton ». Ici, seul le son compte."
+   ],
+   "signes": [
+    {
+     "lu": "ri",
+     "sens": "son « ri »"
+    },
+    {
+     "lu": "ni",
+     "sens": "son « ni »"
+    },
+    {
+     "lu": "sa",
+     "sens": "son « sa » ; tendon"
+    },
+    {
+     "lu": "pa",
+     "sens": "son « pa » ; branche"
+    },
+    {
+     "lu": "ul",
+     "sens": "son « oul »"
+    },
+    {
+     "lu": "ti",
+     "sens": "son « ti » ; vie, côte"
+    },
+    {
+     "lu": "li",
+     "sens": "son « li »"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "mu",
+     "fr": "nom ; année",
+     "dit": "mou"
+    },
+    {
+     "su": "mu-ŋu10",
+     "fr": "mon nom",
+     "dit": "moungou"
+    },
+    {
+     "su": "mu-zu",
+     "fr": "ton nom",
+     "dit": "mouzou"
+    },
+    {
+     "su": "a-ba",
+     "fr": "qui",
+     "dit": "aba"
+    },
+    {
+     "su": "a-na",
+     "fr": "quoi",
+     "dit": "ana"
+    },
+    {
+     "su": "lu2",
+     "fr": "personne",
+     "dit": "lou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "mu-ŋu10 ma-ri-am3",
+     "mot": [
+      "mon nom",
+      "c'est Marie"
+     ],
+     "fr": "Mon nom est Marie.",
+     "dit": "moungou mariame",
+     "source": "composé"
+    },
+    {
+     "su": "mu-ŋu10 sa-ra-am3",
+     "mot": [
+      "mon nom",
+      "c'est Sara"
+     ],
+     "fr": "Mon nom est Sara.",
+     "dit": "moungou saraame",
+     "source": "composé"
+    },
+    {
+     "su": "a-ba me-en",
+     "mot": [
+      "qui",
+      "es-tu"
+     ],
+     "fr": "Qui es-tu ?",
+     "dit": "aba méne",
+     "source": "composé"
+    },
+    {
+     "su": "mu-zu a-na-am3",
+     "mot": [
+      "ton nom",
+      "quel est-il"
+     ],
+     "fr": "Quel est ton nom ?",
+     "dit": "mouzou anaame",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Comment écrit-on un nom étranger ?",
+     "choix": [
+      "en syllabes, signe par signe",
+      "avec un seul logogramme",
+      "avec des chiffres"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que fait-on avec le son « o » ?",
+     "choix": [
+      "on le remplace souvent par « u »",
+      "on dessine un rond",
+      "on le remplace par « a »"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire mu-zu ?",
+     "choix": [
+      "mon nom",
+      "ton nom",
+      "son nom"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "Mon nom est Sara.",
+     "morceaux": [
+      "mu-ŋu10",
+      "sa-ra-am3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Quel est ton nom ?",
+     "morceaux": [
+      "mu-zu",
+      "a-na-am3"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "Marie",
+     "su": "ma-ri"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Nina",
+     "su": "ni-na"
+    },
+    {
+     "type": "ecrire",
+     "fr": "mon nom",
+     "su": "mu-ŋu10"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu-zu a-na-am3",
+     "dit": "mouzou anaame",
+     "fr": "Quel est ton nom ?"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu-ŋu10 lu-na-am3",
+     "dit": "moungou lounaame",
+     "fr": "Mon nom est Louna."
+    }
+   ]
+  },
+  {
+   "id": "7-4",
+   "titre": "La tablette : sens de lecture et mise en page",
+   "explication": [
+    "Le scribe écrit sur de l'argile fraîche avec un roseau taillé, le calame. Il enfonce le roseau : cela fait des « clous ».",
+    "Sur une tablette classique, on lit chaque ligne de gauche à droite, et les lignes de haut en bas.",
+    "Les grandes tablettes ont des colonnes, séparées par des traits. Sur la face, les colonnes vont de gauche à droite.",
+    "Pour voir le dos, on retourne la tablette de bas en haut. Au dos, les colonnes vont de droite à gauche.",
+    "On ne met pas d'espace entre les mots comme nous. Des traits séparent les lignes. Beaucoup d'inscriptions officielles sont rangées en cases."
+   ],
+   "signes": [
+    {
+     "lu": "sar",
+     "sens": "écrire"
+    },
+    {
+     "lu": "im",
+     "sens": "argile"
+    },
+    {
+     "lu": "egir",
+     "sens": "arrière ; après"
+    },
+    {
+     "lu": "šag4",
+     "sens": "cœur ; intérieur"
+    },
+    {
+     "lu": "šid",
+     "sens": "compter"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "dub",
+     "fr": "tablette",
+     "dit": "doub"
+    },
+    {
+     "su": "dub-sar",
+     "fr": "scribe",
+     "dit": "doubsar"
+    },
+    {
+     "su": "e2-dub-ba-a",
+     "fr": "école des scribes",
+     "dit": "édoubbaa"
+    },
+    {
+     "su": "im",
+     "fr": "argile",
+     "dit": "ime"
+    },
+    {
+     "su": "gi-dub-ba",
+     "fr": "calame",
+     "dit": "guidoubba"
+    },
+    {
+     "su": "sar",
+     "fr": "écrire",
+     "dit": "sar"
+    },
+    {
+     "su": "šag4",
+     "fr": "cœur ; intérieur",
+     "dit": "chag"
+    },
+    {
+     "su": "egir",
+     "fr": "arrière ; après",
+     "dit": "éguir"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "dub-sar-me-en",
+     "mot": [
+      "je suis scribe"
+     ],
+     "fr": "Je suis scribe.",
+     "dit": "doubsarméne",
+     "source": "composé"
+    },
+    {
+     "su": "dub-sar-e dub in-sar",
+     "mot": [
+      "le scribe (qui agit)",
+      "la tablette",
+      "il a écrit"
+     ],
+     "fr": "Le scribe a écrit la tablette.",
+     "dit": "doubsaré doub inesar",
+     "source": "composé"
+    },
+    {
+     "su": "šag4 e2-dub-ba-a-ka",
+     "mot": [
+      "à l'intérieur",
+      "de l'école"
+     ],
+     "fr": "à l'intérieur de l'école",
+     "dit": "chag édoubbaaka",
+     "source": "composé"
+    },
+    {
+     "su": "gi-dub-ba-ŋu10",
+     "mot": [
+      "mon calame"
+     ],
+     "fr": "mon calame",
+     "dit": "guidoubbangou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Avec quoi écrit le scribe ?",
+     "choix": [
+      "un roseau taillé",
+      "une plume d'oiseau et de l'encre",
+      "un marteau"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment lit-on une ligne ?",
+     "choix": [
+      "de gauche à droite",
+      "de droite à gauche",
+      "de bas en haut"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Au dos d'une tablette, les colonnes vont…",
+     "choix": [
+      "de droite à gauche",
+      "de gauche à droite",
+      "en rond"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire e2-dub-ba-a ?",
+     "choix": [
+      "temple du Soleil",
+      "école des scribes",
+      "palais du roi"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "Le scribe a écrit la tablette.",
+     "morceaux": [
+      "dub-sar-e",
+      "dub",
+      "in-sar"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "le scribe",
+     "su": "dub-sar"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Je suis scribe.",
+     "su": "dub-sar-me-en"
+    },
+    {
+     "type": "ecouter",
+     "su": "e2-dub-ba-a",
+     "dit": "édoubbaa",
+     "fr": "l'école des scribes"
+    },
+    {
+     "type": "ecouter",
+     "su": "dub-sar-me-en",
+     "dit": "doubsarméne",
+     "fr": "Je suis scribe."
+    }
+   ]
+  }
+ ]
+}

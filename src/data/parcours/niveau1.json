@@ -1,0 +1,841 @@
+{
+ "niveau": 1,
+ "titre": "Les bases",
+ "lecons": [
+  {
+   "id": "1-1",
+   "titre": "Les sons du sumérien",
+   "explication": [
+    "Le sumérien se parlait dans le sud de l'Irak actuel. On l'écrivait avec des coins enfoncés dans l'argile : c'est l'écriture cunéiforme.",
+    "Personne n'a entendu cette langue depuis des milliers d'années. La prononciation est reconstituée par les chercheurs. Elle reste approximative.",
+    "Nous écrivons les sons avec nos lettres. š se dit « ch ». ŋ se dit « ng ». ḫ se dit « kh », un son raclé dans la gorge. u se dit « ou ». e se dit « é ».",
+    "Parfois un petit chiffre suit un mot : e2, lu2. Il ne se prononce pas. Il sert à distinguer des signes différents qui se lisent de la même façon."
+   ],
+   "signes": [
+    {
+     "lu": "a",
+     "sens": "eau"
+    },
+    {
+     "lu": "an",
+     "sens": "ciel"
+    },
+    {
+     "lu": "ki",
+     "sens": "terre, lieu"
+    },
+    {
+     "lu": "e2",
+     "sens": "maison, temple"
+    },
+    {
+     "lu": "lu2",
+     "sens": "homme, personne"
+    },
+    {
+     "lu": "ud",
+     "sens": "jour, soleil"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "a",
+     "fr": "eau",
+     "dit": "a"
+    },
+    {
+     "su": "an",
+     "fr": "ciel",
+     "dit": "ane"
+    },
+    {
+     "su": "ki",
+     "fr": "terre, lieu",
+     "dit": "ki"
+    },
+    {
+     "su": "e2",
+     "fr": "maison, temple",
+     "dit": "é"
+    },
+    {
+     "su": "lu2",
+     "fr": "homme, personne",
+     "dit": "lou"
+    },
+    {
+     "su": "ud",
+     "fr": "jour, soleil",
+     "dit": "oud"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "an ki",
+     "mot": [
+      "ciel",
+      "terre"
+     ],
+     "fr": "le ciel et la terre",
+     "dit": "ane ki",
+     "source": "attesté"
+    },
+    {
+     "su": "e2",
+     "mot": [
+      "maison"
+     ],
+     "fr": "une maison, un temple",
+     "dit": "é",
+     "source": "composé"
+    },
+    {
+     "su": "lu2",
+     "mot": [
+      "personne"
+     ],
+     "fr": "un homme, une personne",
+     "dit": "lou",
+     "source": "composé"
+    },
+    {
+     "su": "a",
+     "mot": [
+      "eau"
+     ],
+     "fr": "de l'eau",
+     "dit": "a",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Comment se dit la lettre š ?",
+     "choix": [
+      "kh",
+      "ch",
+      "s"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Comment se dit u en sumérien ?",
+     "choix": [
+      "ou",
+      "u comme dans « lune »",
+      "o"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire e2 ?",
+     "choix": [
+      "maison",
+      "eau",
+      "ciel"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire a ?",
+     "choix": [
+      "homme",
+      "terre",
+      "eau"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Le petit chiffre dans e2 :",
+     "choix": [
+      "se dit « deux »",
+      "veut dire deux maisons",
+      "ne se prononce pas"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "le ciel et la terre",
+     "morceaux": [
+      "an",
+      "ki"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "la maison",
+     "su": "e2"
+    },
+    {
+     "type": "ecrire",
+     "fr": "l'eau",
+     "su": "a"
+    },
+    {
+     "type": "ecrire",
+     "fr": "le ciel et la terre",
+     "su": "an ki"
+    },
+    {
+     "type": "ecouter",
+     "su": "an",
+     "dit": "ane",
+     "fr": "le ciel"
+    },
+    {
+     "type": "ecouter",
+     "su": "lu2",
+     "dit": "lou",
+     "fr": "un homme"
+    }
+   ]
+  },
+  {
+   "id": "1-2",
+   "titre": "Des images devenues signes",
+   "explication": [
+    "Au début, beaucoup de signes étaient des dessins. Une tête, une main, des montagnes, de l'eau.",
+    "Peu à peu, les scribes n'ont plus dessiné. Ils ont pressé un roseau taillé dans l'argile. Les dessins sont devenus des groupes de coins.",
+    "Le signe ka (la bouche) est une tête dont on a marqué la bouche. La tête seule se lit saŋ.",
+    "lugal, le roi, veut dire mot à mot « grand homme ». Son signe réunit le signe « grand » et le signe « homme ».",
+    "Un même signe peut avoir plusieurs lectures. Le signe du ciel, an, sert aussi à écrire « dieu » : diŋir."
+   ],
+   "signes": [
+    {
+     "lu": "lugal",
+     "sens": "roi"
+    },
+    {
+     "lu": "munus",
+     "sens": "femme"
+    },
+    {
+     "lu": "ka",
+     "sens": "bouche"
+    },
+    {
+     "lu": "šu",
+     "sens": "main"
+    },
+    {
+     "lu": "saŋ",
+     "sens": "tête"
+    },
+    {
+     "lu": "igi",
+     "sens": "œil"
+    },
+    {
+     "lu": "kur",
+     "sens": "montagne, pays étranger"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "lugal",
+     "fr": "roi",
+     "dit": "lougal"
+    },
+    {
+     "su": "munus",
+     "fr": "femme",
+     "dit": "mounous"
+    },
+    {
+     "su": "ka",
+     "fr": "bouche",
+     "dit": "ka"
+    },
+    {
+     "su": "šu",
+     "fr": "main",
+     "dit": "chou"
+    },
+    {
+     "su": "saŋ",
+     "fr": "tête",
+     "dit": "sang"
+    },
+    {
+     "su": "igi",
+     "fr": "œil",
+     "dit": "igui"
+    },
+    {
+     "su": "kur",
+     "fr": "montagne, pays étranger",
+     "dit": "kour"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal",
+     "mot": [
+      "roi"
+     ],
+     "fr": "un roi",
+     "dit": "lougal",
+     "source": "composé"
+    },
+    {
+     "su": "munus",
+     "mot": [
+      "femme"
+     ],
+     "fr": "une femme",
+     "dit": "mounous",
+     "source": "composé"
+    },
+    {
+     "su": "šu",
+     "mot": [
+      "main"
+     ],
+     "fr": "une main",
+     "dit": "chou",
+     "source": "composé"
+    },
+    {
+     "su": "kur",
+     "mot": [
+      "montagne"
+     ],
+     "fr": "une montagne",
+     "dit": "kour",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire lugal ?",
+     "choix": [
+      "roi",
+      "maison",
+      "main"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire mot à mot lugal ?",
+     "choix": [
+      "fils du ciel",
+      "grand homme",
+      "grande maison"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quel mot veut dire « main » ?",
+     "choix": [
+      "ka",
+      "igi",
+      "šu"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire igi ?",
+     "choix": [
+      "tête",
+      "œil",
+      "bouche"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kur ?",
+     "choix": [
+      "eau",
+      "montagne",
+      "femme"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ecrire",
+     "fr": "le roi",
+     "su": "lugal"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la femme",
+     "su": "munus"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la main",
+     "su": "šu"
+    },
+    {
+     "type": "ordre",
+     "fr": "un roi et une femme",
+     "morceaux": [
+      "lugal",
+      "munus"
+     ]
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal",
+     "dit": "lougal",
+     "fr": "le roi"
+    },
+    {
+     "type": "ecouter",
+     "su": "igi",
+     "dit": "igui",
+     "fr": "l'œil"
+    }
+   ]
+  },
+  {
+   "id": "1-3",
+   "titre": "Compter par soixante",
+   "explication": [
+    "Les Sumériens comptaient par dix et par soixante. Nous gardons cette trace : 60 minutes dans une heure, 60 secondes dans une minute.",
+    "Un clou vertical vaut 1 : diš. Un coin en biais vaut 10 : u. On les répète et on les additionne.",
+    "De 1 à 5 : diš, min, eš5, limmu, ia2. Ensuite, u vaut 10 et niš vaut 20.",
+    "60 se dit ŋeš2. On l'écrit de nouveau avec un clou vertical. C'est la place et le contexte qui disent s'il vaut 1 ou 60.",
+    "En parlant, le nombre suit le nom : udu min, « deux moutons ». Sur les tablettes de comptes, les scribes notent souvent le nombre en premier : u udu, « 10 moutons »."
+   ],
+   "signes": [
+    {
+     "lu": "diš",
+     "sens": "un (1)"
+    },
+    {
+     "lu": "min",
+     "sens": "deux (2)"
+    },
+    {
+     "lu": "eš5",
+     "sens": "trois (3)"
+    },
+    {
+     "lu": "limmu",
+     "sens": "quatre (4)"
+    },
+    {
+     "lu": "ia2",
+     "sens": "cinq (5)"
+    },
+    {
+     "lu": "u",
+     "sens": "dix (10)"
+    },
+    {
+     "lu": "niš",
+     "sens": "vingt (20)"
+    },
+    {
+     "lu": "udu",
+     "sens": "mouton"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "diš",
+     "fr": "un",
+     "dit": "dich"
+    },
+    {
+     "su": "min",
+     "fr": "deux",
+     "dit": "mine"
+    },
+    {
+     "su": "eš5",
+     "fr": "trois",
+     "dit": "éch"
+    },
+    {
+     "su": "limmu",
+     "fr": "quatre",
+     "dit": "limmou"
+    },
+    {
+     "su": "ia2",
+     "fr": "cinq",
+     "dit": "ia"
+    },
+    {
+     "su": "u",
+     "fr": "dix",
+     "dit": "ou"
+    },
+    {
+     "su": "niš",
+     "fr": "vingt",
+     "dit": "nich"
+    },
+    {
+     "su": "udu",
+     "fr": "mouton",
+     "dit": "oudou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "udu min",
+     "mot": [
+      "mouton",
+      "deux"
+     ],
+     "fr": "deux moutons",
+     "dit": "oudou mine",
+     "source": "composé"
+    },
+    {
+     "su": "lu2 eš5",
+     "mot": [
+      "homme",
+      "trois"
+     ],
+     "fr": "trois hommes",
+     "dit": "lou éch",
+     "source": "composé"
+    },
+    {
+     "su": "e2 limmu",
+     "mot": [
+      "maison",
+      "quatre"
+     ],
+     "fr": "quatre maisons",
+     "dit": "é limmou",
+     "source": "composé"
+    },
+    {
+     "su": "u udu",
+     "mot": [
+      "dix",
+      "mouton(s)"
+     ],
+     "fr": "10 moutons (notation de comptes)",
+     "dit": "ou oudou",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Combien vaut u ?",
+     "choix": [
+      "60",
+      "10",
+      "1"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire eš5 ?",
+     "choix": [
+      "deux",
+      "trois",
+      "cinq"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on 60 ?",
+     "choix": [
+      "ia2",
+      "ŋeš2",
+      "niš"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Dans la langue parlée, où se place le nombre ?",
+     "choix": [
+      "au début de la phrase",
+      "après le nom",
+      "avant le nom"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire niš ?",
+     "choix": [
+      "deux",
+      "vingt",
+      "douze"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "deux moutons",
+     "morceaux": [
+      "udu",
+      "min"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "trois maisons",
+     "morceaux": [
+      "e2",
+      "eš5"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "cinq",
+     "su": "ia2"
+    },
+    {
+     "type": "ecrire",
+     "fr": "quatre hommes",
+     "su": "lu2 limmu"
+    },
+    {
+     "type": "ecouter",
+     "su": "udu min",
+     "dit": "oudou mine",
+     "fr": "deux moutons"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal diš",
+     "dit": "lougal dich",
+     "fr": "un roi"
+    }
+   ]
+  },
+  {
+   "id": "1-4",
+   "titre": "Les noms : des personnes et des choses",
+   "explication": [
+    "En sumérien, il n'y a pas de masculin ni de féminin. Il n'y a pas non plus de « le », « la » ou « un ».",
+    "La langue sépare deux groupes. D'un côté les personnes : les humains et les dieux. De l'autre les choses : les objets, les lieux et les animaux.",
+    "Cette différence change certaines terminaisons. Vous le verrez au niveau 2.",
+    "Le mot dumu veut dire « enfant », fils ou fille. Pour préciser « fille », on écrit dumu-munus.",
+    "Un nom seul ne change pas : lugal veut dire « roi », « le roi » ou « un roi »."
+   ],
+   "signes": [
+    {
+     "lu": "dumu",
+     "sens": "enfant"
+    },
+    {
+     "lu": "ama",
+     "sens": "mère"
+    },
+    {
+     "lu": "gu4",
+     "sens": "bœuf"
+    },
+    {
+     "lu": "ku6",
+     "sens": "poisson"
+    },
+    {
+     "lu": "še",
+     "sens": "orge"
+    },
+    {
+     "lu": "uru",
+     "sens": "ville"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "dumu",
+     "fr": "enfant, fils ou fille",
+     "dit": "doumou"
+    },
+    {
+     "su": "dumu-munus",
+     "fr": "fille",
+     "dit": "doumou mounous"
+    },
+    {
+     "su": "ama",
+     "fr": "mère",
+     "dit": "ama"
+    },
+    {
+     "su": "gu4",
+     "fr": "bœuf",
+     "dit": "gou"
+    },
+    {
+     "su": "udu",
+     "fr": "mouton",
+     "dit": "oudou"
+    },
+    {
+     "su": "ku6",
+     "fr": "poisson",
+     "dit": "kou"
+    },
+    {
+     "su": "še",
+     "fr": "orge",
+     "dit": "ché"
+    },
+    {
+     "su": "uru",
+     "fr": "ville",
+     "dit": "ourou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "dumu-munus",
+     "mot": [
+      "fille"
+     ],
+     "fr": "une fille",
+     "dit": "doumou mounous",
+     "source": "attesté"
+    },
+    {
+     "su": "gu4 udu",
+     "mot": [
+      "bœuf",
+      "mouton"
+     ],
+     "fr": "les bœufs et les moutons",
+     "dit": "gou oudou",
+     "source": "attesté"
+    },
+    {
+     "su": "ama diš",
+     "mot": [
+      "mère",
+      "une"
+     ],
+     "fr": "une seule mère",
+     "dit": "ama dich",
+     "source": "composé"
+    },
+    {
+     "su": "ku6 u",
+     "mot": [
+      "poisson",
+      "dix"
+     ],
+     "fr": "dix poissons",
+     "dit": "kou ou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire ama ?",
+     "choix": [
+      "ville",
+      "mère",
+      "enfant"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Dans quel groupe est un mouton ?",
+     "choix": [
+      "les personnes",
+      "aucun",
+      "les choses"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Dans quel groupe est un dieu ?",
+     "choix": [
+      "les personnes",
+      "les choses",
+      "les lieux"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on « fille » ?",
+     "choix": [
+      "munus-ama",
+      "ama-lugal",
+      "dumu-munus"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Le sumérien a-t-il un masculin et un féminin ?",
+     "choix": [
+      "seulement pour les dieux",
+      "non",
+      "oui"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire še ?",
+     "choix": [
+      "orge",
+      "poisson",
+      "bœuf"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "les bœufs et les moutons",
+     "morceaux": [
+      "gu4",
+      "udu"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "cinq poissons",
+     "morceaux": [
+      "ku6",
+      "ia2"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "la fille",
+     "su": "dumu-munus"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la ville",
+     "su": "uru"
+    },
+    {
+     "type": "ecrire",
+     "fr": "dix bœufs",
+     "su": "gu4 u"
+    },
+    {
+     "type": "ecouter",
+     "su": "ama",
+     "dit": "ama",
+     "fr": "la mère"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "niveau": 0,
+ "titre": "Parler tout de suite",
+ "lecons": [
+  {
+   "id": "0-1",
+   "titre": "Parler tout de suite : bonjour, oui, non, merci…",
+   "explication": [
+    "Avant la grammaire, voici de quoi parler dès aujourd'hui : saluer, dire oui ou non, demander le nom, dire merci.",
+    "Attention, c'est honnête : les Sumériens n'ont presque pas écrit leurs conversations de tous les jours. Certaines formules sont attestées (écrites par un scribe), les autres sont composées avec de vrais mots, selon la grammaire. C'est indiqué sous chaque phrase.",
+    "Pour dire ton nom : mu-ŋu10 … -am3, « mon nom, c'est … ». Exemple : mu-ŋu10 {d}bil3-ga-mes-am3, « je m'appelle Gilgamesh », se dit « moungou bilgaméssam ».",
+    "Il n'existe aucun mot « merci » connu en sumérien. On peut dire silim-ma ḫe2-me-en, « porte-toi bien »."
+   ],
+   "signes": [
+    {
+     "lu": "silim",
+     "sens": "santé, paix, salut"
+    },
+    {
+     "lu": "nu",
+     "sens": "non, ne… pas"
+    },
+    {
+     "lu": "mu",
+     "sens": "nom ; année"
+    },
+    {
+     "lu": "zu",
+     "sens": "ton ; savoir"
+    },
+    {
+     "lu": "aš",
+     "sens": "(dans a-na-aš, pourquoi)"
+    },
+    {
+     "lu": "dug3",
+     "sens": "bon, doux"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "silim-ma",
+     "fr": "Bonjour ! (mot à mot : « en bonne santé »)",
+     "dit": "silimma"
+    },
+    {
+     "su": "silim-ma ŋen-na",
+     "fr": "Au revoir ! (mot à mot : « va en paix »)",
+     "dit": "silimma nguénna"
+    },
+    {
+     "su": "he2-am3",
+     "fr": "Oui. (mot à mot : « qu'il en soit ainsi »)",
+     "dit": "héam"
+    },
+    {
+     "su": "nu",
+     "fr": "Non. (le mot de la négation)",
+     "dit": "nou"
+    },
+    {
+     "su": "mu-zu a-na-am3",
+     "fr": "Comment t'appelles-tu ? (mot à mot : « ton nom, qu'est-ce ? »)",
+     "dit": "mouzou anaam"
+    },
+    {
+     "su": "a-ba-me-en",
+     "fr": "Qui es-tu ?",
+     "dit": "abamène"
+    },
+    {
+     "su": "a-na-aš",
+     "fr": "Pourquoi ?",
+     "dit": "anach"
+    },
+    {
+     "su": "a-na-aš i3-ak-e-en",
+     "fr": "Pourquoi fais-tu ça ?",
+     "dit": "anach iakéène"
+    },
+    {
+     "su": "ŋa2-e nu-zu",
+     "fr": "Je ne sais pas. (mot à mot : « moi, ne sachant pas »)",
+     "dit": "ngaé nouzou"
+    },
+    {
+     "su": "a-na-am3",
+     "fr": "Quoi ? / Ah bon ?",
+     "dit": "anaam"
+    },
+    {
+     "su": "silim-ma ḫe2-me-en",
+     "fr": "Merci / porte-toi bien. (aucun mot « merci » connu ; c'est une formule de politesse)",
+     "dit": "silimma khémène"
+    },
+    {
+     "su": "ŋa2-nu",
+     "fr": "Viens !",
+     "dit": "nganou"
+    },
+    {
+     "su": "tuš-a",
+     "fr": "Assieds-toi !",
+     "dit": "toucha"
+    },
+    {
+     "su": "me-še3 i3-du-un",
+     "fr": "Où vas-tu ?",
+     "dit": "méché idoune"
+    },
+    {
+     "su": "dug3-ga-am3",
+     "fr": "C'est bien ! C'est bon !",
+     "dit": "douggaam"
+    },
+    {
+     "su": "kaš ninda",
+     "fr": "De la bière et du pain.",
+     "dit": "kach ninnda"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "silim-ma",
+     "mot": [
+      "en bonne santé"
+     ],
+     "fr": "Bonjour ! (mot à mot : « en bonne santé »)",
+     "dit": "silimma",
+     "source": "composé"
+    },
+    {
+     "su": "silim-ma ŋen-na",
+     "mot": [
+      "en bonne santé",
+      "va"
+     ],
+     "fr": "Au revoir ! (mot à mot : « va en paix »)",
+     "dit": "silimma nguénna",
+     "source": "composé"
+    },
+    {
+     "su": "he2-am3",
+     "mot": [
+      "qu'il en soit ainsi"
+     ],
+     "fr": "Oui. (mot à mot : « qu'il en soit ainsi »)",
+     "dit": "héam",
+     "source": "attesté"
+    },
+    {
+     "su": "nu",
+     "mot": [
+      "non"
+     ],
+     "fr": "Non. (le mot de la négation)",
+     "dit": "nou",
+     "source": "attesté"
+    },
+    {
+     "su": "mu-zu a-na-am3",
+     "mot": [
+      "ton nom",
+      "qu'est-ce ?"
+     ],
+     "fr": "Comment t'appelles-tu ? (mot à mot : « ton nom, qu'est-ce ? »)",
+     "dit": "mouzou anaam",
+     "source": "composé"
+    },
+    {
+     "su": "a-ba-me-en",
+     "mot": [
+      "qui es-tu"
+     ],
+     "fr": "Qui es-tu ?",
+     "dit": "abamène",
+     "source": "composé"
+    },
+    {
+     "su": "a-na-aš",
+     "mot": [
+      "pourquoi"
+     ],
+     "fr": "Pourquoi ?",
+     "dit": "anach",
+     "source": "attesté"
+    },
+    {
+     "su": "a-na-aš i3-ak-e-en",
+     "mot": [
+      "pourquoi",
+      "tu fais"
+     ],
+     "fr": "Pourquoi fais-tu ça ?",
+     "dit": "anach iakéène",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Comment dit-on « bonjour » ?",
+     "choix": [
+      "silim-ma",
+      "nu",
+      "a-na-aš"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire « a-na-aš » ?",
+     "choix": [
+      "Viens !",
+      "Pourquoi ?",
+      "Oui."
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ecouter",
+     "su": "silim-ma ŋen-na",
+     "dit": "silimma nguénna",
+     "fr": "Au revoir !"
+    },
+    {
+     "type": "choix",
+     "q": "Comment demander le nom de quelqu'un ?",
+     "choix": [
+      "mu-zu a-na-am3",
+      "ŋa2-nu",
+      "kaš ninda"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Pourquoi fais-tu ça ?",
+     "morceaux": [
+      "a-na-aš",
+      "i3-ak-e-en"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "non",
+     "su": "nu"
+    },
+    {
+     "type": "ecouter",
+     "su": "he2-am3",
+     "dit": "héam",
+     "fr": "Oui."
+    },
+    {
+     "type": "choix",
+     "q": "Il n'existe pas de mot « merci » connu. Que peut-on dire à la place ?",
+     "choix": [
+      "silim-ma ḫe2-me-en (porte-toi bien)",
+      "ŋa2-e nu-zu (je ne sais pas)",
+      "tuš-a (assieds-toi)"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Je ne sais pas.",
+     "morceaux": [
+      "ŋa2-e",
+      "nu-zu"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "bonjour",
+     "su": "silim-ma"
+    },
+    {
+     "type": "ecouter",
+     "su": "a-na-am3",
+     "dit": "anaam",
+     "fr": "Quoi ? / Ah bon ?"
+    }
+   ]
+  }
+ ]
+}

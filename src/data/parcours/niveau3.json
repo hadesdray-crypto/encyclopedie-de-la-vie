@@ -1,0 +1,767 @@
+{
+ "niveau": 3,
+ "titre": "Être : « je suis », « c'est »",
+ "lecons": [
+  {
+   "id": "3-1",
+   "titre": "Je suis, tu es",
+   "explication": [
+    "En français, on dit « je suis roi ». En sumérien, le verbe « être » se colle à la fin du mot. Il forme un seul mot avec lui.",
+    "Ce petit mot « être » s'appelle la copule. Pour « je suis » et « tu es », on écrit -me-en. Exemple : lugal-me-en, « je suis roi ».",
+    "La même forme sert pour « je » et pour « tu ». C'est la situation qui dit de qui l'on parle.",
+    "Pour être clair, on peut ajouter ŋa2-e (moi) ou za-e (toi) au début. Exemple : za-e dub-sar-me-en, « toi, tu es scribe ».",
+    "Le sumérien n'a pas d'article. lugal veut dire « roi », « un roi » ou « le roi »."
+   ],
+   "signes": [
+    {
+     "lu": "me",
+     "sens": "être (avec en : me-en) "
+    },
+    {
+     "lu": "en",
+     "sens": "seigneur, sert aussi à écrire la fin -en"
+    },
+    {
+     "lu": "za",
+     "sens": "sert à écrire za-e, toi"
+    },
+    {
+     "lu": "e",
+     "sens": "sert à écrire la fin de za-e"
+    },
+    {
+     "lu": "ŋa2",
+     "sens": "sert à écrire ŋa2-e, moi"
+    },
+    {
+     "lu": "dub",
+     "sens": "tablette"
+    },
+    {
+     "lu": "sar",
+     "sens": "écrire"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "lugal",
+     "fr": "roi",
+     "dit": "lougal"
+    },
+    {
+     "su": "dub-sar",
+     "fr": "scribe",
+     "dit": "doubsar"
+    },
+    {
+     "su": "ŋa2-e",
+     "fr": "moi",
+     "dit": "ngaé"
+    },
+    {
+     "su": "za-e",
+     "fr": "toi",
+     "dit": "zaé"
+    },
+    {
+     "su": "ur-saŋ",
+     "fr": "héros",
+     "dit": "oursang"
+    },
+    {
+     "su": "sipad",
+     "fr": "berger",
+     "dit": "sipad"
+    },
+    {
+     "su": "engar",
+     "fr": "cultivateur",
+     "dit": "énngar"
+    },
+    {
+     "su": "nin",
+     "fr": "dame, reine",
+     "dit": "ninne"
+    },
+    {
+     "su": "en",
+     "fr": "seigneur",
+     "dit": "énne"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-me-en",
+     "mot": [
+      "je suis roi"
+     ],
+     "fr": "Je suis roi.",
+     "dit": "lougalméénne",
+     "source": "composé"
+    },
+    {
+     "su": "za-e dub-sar-me-en",
+     "mot": [
+      "toi",
+      "tu es scribe"
+     ],
+     "fr": "Toi, tu es scribe.",
+     "dit": "zaé doubsarméénne",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e sipad-me-en",
+     "mot": [
+      "moi",
+      "je suis berger"
+     ],
+     "fr": "Moi, je suis berger.",
+     "dit": "ngaé sipadméénne",
+     "source": "composé"
+    },
+    {
+     "su": "lugal-me-en ša3-ta ur-saŋ-me-en",
+     "mot": [
+      "je suis roi",
+      "depuis le ventre maternel",
+      "je suis un héros"
+     ],
+     "fr": "Je suis roi, héros dès le ventre de ma mère. (début d'un chant du roi Shulgi)",
+     "dit": "lougalméénne chata oursangméénne",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire lugal-me-en ?",
+     "choix": [
+      "je suis roi",
+      "c'est le roi",
+      "ils sont rois"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on « moi » ?",
+     "choix": [
+      "za-e",
+      "ŋa2-e",
+      "lugal"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Où se place la copule « être » ?",
+     "choix": [
+      "au début de la phrase",
+      "avant le nom",
+      "à la fin du mot"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "Toi, tu es scribe.",
+     "morceaux": [
+      "za-e",
+      "dub-sar-me-en"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Moi, je suis cultivateur.",
+     "morceaux": [
+      "ŋa2-e",
+      "engar-me-en"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "je suis roi",
+     "su": "lugal-me-en"
+    },
+    {
+     "type": "ecrire",
+     "fr": "toi, tu es roi",
+     "su": "za-e lugal-me-en"
+    },
+    {
+     "type": "ecouter",
+     "su": "dub-sar-me-en",
+     "dit": "doubsarméénne",
+     "fr": "je suis scribe"
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋa2-e ur-saŋ-me-en",
+     "dit": "ngaé oursangméénne",
+     "fr": "moi, je suis un héros"
+    }
+   ]
+  },
+  {
+   "id": "3-2",
+   "titre": "Il est, c'est",
+   "explication": [
+    "Pour « il est », « elle est » ou « c'est », la copule est -am3. Exemple : lugal-am3, « c'est le roi » ou « il est roi ».",
+    "Le sumérien ne distingue pas « il » et « elle ». nin-am3 veut dire « c'est la dame » ou « elle est dame ».",
+    "La copule se place à la fin du groupe entier. Avec un adjectif, elle va après l'adjectif : lugal gal-am3, « c'est un grand roi ».",
+    "Dans une phrase à deux noms, le sujet vient d'abord. Exemple : ur-saŋ lugal-am3, « le héros est roi »."
+   ],
+   "signes": [
+    {
+     "lu": "am3",
+     "sens": "il est, c'est"
+    },
+    {
+     "lu": "gal",
+     "sens": "grand"
+    },
+    {
+     "lu": "tur",
+     "sens": "petit"
+    },
+    {
+     "lu": "nin",
+     "sens": "dame, reine"
+    },
+    {
+     "lu": "e2",
+     "sens": "maison"
+    },
+    {
+     "lu": "uru",
+     "sens": "ville"
+    },
+    {
+     "lu": "kur",
+     "sens": "montagne, pays étranger"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "gal",
+     "fr": "grand",
+     "dit": "gal"
+    },
+    {
+     "su": "tur",
+     "fr": "petit",
+     "dit": "tour"
+    },
+    {
+     "su": "e2",
+     "fr": "maison",
+     "dit": "é"
+    },
+    {
+     "su": "uru",
+     "fr": "ville",
+     "dit": "ourou"
+    },
+    {
+     "su": "kur",
+     "fr": "montagne",
+     "dit": "kour"
+    },
+    {
+     "su": "kalag-ga",
+     "fr": "fort",
+     "dit": "kalagga"
+    },
+    {
+     "su": "diŋir",
+     "fr": "dieu, déesse",
+     "dit": "dinguir"
+    },
+    {
+     "su": "dumu",
+     "fr": "enfant",
+     "dit": "doumou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-am3",
+     "mot": [
+      "c'est le roi"
+     ],
+     "fr": "C'est le roi.",
+     "dit": "lougalamme",
+     "source": "composé"
+    },
+    {
+     "su": "uru gal-am3",
+     "mot": [
+      "ville",
+      "c'est une grande"
+     ],
+     "fr": "C'est une grande ville.",
+     "dit": "ourou galamme",
+     "source": "composé"
+    },
+    {
+     "su": "dumu tur-am3",
+     "mot": [
+      "enfant",
+      "est petit"
+     ],
+     "fr": "L'enfant est petit.",
+     "dit": "doumou touramme",
+     "source": "composé"
+    },
+    {
+     "su": "lugal ur-saŋ kalag-ga-am3",
+     "mot": [
+      "le roi",
+      "héros",
+      "il est puissant"
+     ],
+     "fr": "Le roi est un héros puissant.",
+     "dit": "lougal oursang kalaggaamme",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire e2 gal-am3 ?",
+     "choix": [
+      "c'est une grande maison",
+      "je suis une grande maison",
+      "la petite maison"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Quelle copule veut dire « c'est » ?",
+     "choix": [
+      "-me-en",
+      "-am3",
+      "-me-eš"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "nin-am3 veut dire :",
+     "choix": [
+      "je suis la dame",
+      "les dames",
+      "c'est la dame"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "La ville est petite.",
+     "morceaux": [
+      "uru",
+      "tur-am3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Le héros est roi.",
+     "morceaux": [
+      "ur-saŋ",
+      "lugal-am3"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "c'est le roi",
+     "su": "lugal-am3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "c'est une grande maison",
+     "su": "e2 gal-am3"
+    },
+    {
+     "type": "ecouter",
+     "su": "kur gal-am3",
+     "dit": "kour galamme",
+     "fr": "c'est une grande montagne"
+    },
+    {
+     "type": "ecouter",
+     "su": "nin-am3",
+     "dit": "ninamme",
+     "fr": "c'est la dame"
+    }
+   ]
+  },
+  {
+   "id": "3-3",
+   "titre": "Nous, vous, ils",
+   "explication": [
+    "Au pluriel, la copule change de forme. « Nous sommes » se dit -me-en-de3-en.",
+    "« Vous êtes » se dit -me-en-ze2-en. « Ils sont » ou « elles sont » se dit -me-eš.",
+    "Exemple : dub-sar-me-eš, « ils sont scribes ». La copule suffit à montrer le pluriel.",
+    "Vous avez vu -ene pour le pluriel des personnes. Devant -me-eš, il n'est pas nécessaire de l'ajouter."
+   ],
+   "signes": [
+    {
+     "lu": "de3",
+     "sens": "sert à écrire « nous sommes »"
+    },
+    {
+     "lu": "ze2",
+     "sens": "sert à écrire « vous êtes »"
+    },
+    {
+     "lu": "eš",
+     "sens": "marque « ils » ou « elles »"
+    },
+    {
+     "lu": "šeš",
+     "sens": "frère"
+    },
+    {
+     "lu": "lu2",
+     "sens": "homme, personne"
+    },
+    {
+     "lu": "engar",
+     "sens": "cultivateur"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "šeš",
+     "fr": "frère",
+     "dit": "chéch"
+    },
+    {
+     "su": "nin9",
+     "fr": "sœur",
+     "dit": "ninne"
+    },
+    {
+     "su": "lu2",
+     "fr": "homme, personne",
+     "dit": "lou"
+    },
+    {
+     "su": "arad2",
+     "fr": "serviteur",
+     "dit": "arad"
+    },
+    {
+     "su": "geme2",
+     "fr": "servante",
+     "dit": "guémé"
+    },
+    {
+     "su": "ama",
+     "fr": "mère",
+     "dit": "ama"
+    },
+    {
+     "su": "ab-ba",
+     "fr": "père, ancien",
+     "dit": "abba"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "dub-sar-me-eš",
+     "mot": [
+      "ils sont scribes"
+     ],
+     "fr": "Ils sont scribes.",
+     "dit": "doubsarmééch",
+     "source": "composé"
+    },
+    {
+     "su": "šeš-me-en-de3-en",
+     "mot": [
+      "nous sommes frères"
+     ],
+     "fr": "Nous sommes frères.",
+     "dit": "chéchméénndéénne",
+     "source": "composé"
+    },
+    {
+     "su": "engar-me-en-ze2-en",
+     "mot": [
+      "vous êtes cultivateurs"
+     ],
+     "fr": "Vous êtes cultivateurs.",
+     "dit": "énngarméénnzéénne",
+     "source": "composé"
+    },
+    {
+     "su": "arad2 lugal-la-me-eš",
+     "mot": [
+      "serviteurs",
+      "ils sont, du roi"
+     ],
+     "fr": "Ils sont les serviteurs du roi.",
+     "dit": "arad lougallamééch",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire šeš-me-eš ?",
+     "choix": [
+      "ils sont frères",
+      "nous sommes frères",
+      "tu es un frère"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment finit « nous sommes » ?",
+     "choix": [
+      "-me-eš",
+      "-me-en-de3-en",
+      "-am3"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Comment finit « vous êtes » ?",
+     "choix": [
+      "-me-en-de3-en",
+      "-me-en",
+      "-me-en-ze2-en"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "Les serviteurs sont des cultivateurs.",
+     "morceaux": [
+      "arad2-e-ne",
+      "engar-me-eš"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "ils sont scribes",
+     "su": "dub-sar-me-eš"
+    },
+    {
+     "type": "ecrire",
+     "fr": "nous sommes frères",
+     "su": "šeš-me-en-de3-en"
+    },
+    {
+     "type": "ecouter",
+     "su": "dub-sar-me-en-ze2-en",
+     "dit": "doubsarméénnzéénne",
+     "fr": "vous êtes scribes"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-me-eš",
+     "dit": "lougalmééch",
+     "fr": "ils sont rois"
+    }
+   ]
+  },
+  {
+   "id": "3-4",
+   "titre": "Faire des phrases complètes",
+   "explication": [
+    "Une phrase sans verbe d'action, construite avec « être », s'appelle une phrase nominale. L'ordre est : de qui l'on parle, puis ce qu'il est, puis la copule.",
+    "Avec un possessif : za-e dumu-ŋu10-me-en, « toi, tu es mon enfant ».",
+    "Avec « de » : le génitif est -ak. Le k ne s'écrit pas à la fin du mot ni devant une consonne : dumu lugal-la-me-en, « je suis l'enfant du roi ».",
+    "Devant -am3, le k du génitif reparaît. On écrit -kam : e2 lugal-la-kam, « c'est la maison du roi ».",
+    "Lisez toujours la fin du dernier mot : elle dit qui est qui."
+   ],
+   "signes": [
+    {
+     "lu": "kam",
+     "sens": "« c'est … de » (-ak + am3)"
+    },
+    {
+     "lu": "la",
+     "sens": "sert à écrire la fin de lugal-la"
+    },
+    {
+     "lu": "dumu",
+     "sens": "enfant"
+    },
+    {
+     "lu": "ŋu10",
+     "sens": "mon"
+    },
+    {
+     "lu": "zu",
+     "sens": "ton"
+    },
+    {
+     "lu": "ama",
+     "sens": "mère"
+    },
+    {
+     "lu": "ni",
+     "sens": "son, sa (personne)"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "dumu",
+     "fr": "enfant",
+     "dit": "doumou"
+    },
+    {
+     "su": "dam",
+     "fr": "époux, épouse",
+     "dit": "damme"
+    },
+    {
+     "su": "ad-da",
+     "fr": "père",
+     "dit": "adda"
+    },
+    {
+     "su": "kalam",
+     "fr": "le Pays (de Sumer)",
+     "dit": "kalamme"
+    },
+    {
+     "su": "zid",
+     "fr": "droit, juste",
+     "dit": "zid"
+    },
+    {
+     "su": "sipad zid",
+     "fr": "berger juste",
+     "dit": "sipad zid"
+    },
+    {
+     "su": "šeš-zu",
+     "fr": "ton frère",
+     "dit": "chéchzou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "za-e dumu-ŋu10-me-en",
+     "mot": [
+      "toi",
+      "tu es mon enfant"
+     ],
+     "fr": "Toi, tu es mon enfant.",
+     "dit": "zaé doumoungouméénne",
+     "source": "composé"
+    },
+    {
+     "su": "e2 lugal-la-kam",
+     "mot": [
+      "maison",
+      "c'est, du roi"
+     ],
+     "fr": "C'est la maison du roi.",
+     "dit": "é lougallakamme",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e dumu lugal-la-me-en",
+     "mot": [
+      "moi",
+      "enfant",
+      "je suis, du roi"
+     ],
+     "fr": "Moi, je suis l'enfant du roi.",
+     "dit": "ngaé doumou lougallaméénne",
+     "source": "composé"
+    },
+    {
+     "su": "lugal sipad zid-am3",
+     "mot": [
+      "le roi",
+      "berger",
+      "est juste"
+     ],
+     "fr": "Le roi est un berger juste.",
+     "dit": "lougal sipad zidamme",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire e2 lugal-la-kam ?",
+     "choix": [
+      "c'est la maison du roi",
+      "le roi est une maison",
+      "je suis le roi de la maison"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Pourquoi écrit-on -kam ?",
+     "choix": [
+      "c'est le pluriel",
+      "le k du génitif reparaît devant am3",
+      "c'est « nous »"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire dumu-zu-me-en, dit à quelqu'un par son enfant ?",
+     "choix": [
+      "c'est mon enfant",
+      "ils sont tes enfants",
+      "je suis ton enfant"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "Moi, je suis l'enfant du roi.",
+     "morceaux": [
+      "ŋa2-e",
+      "dumu",
+      "lugal-la-me-en"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Toi, tu es mon enfant.",
+     "morceaux": [
+      "za-e",
+      "dumu-ŋu10-me-en"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "c'est la maison du roi",
+     "su": "e2 lugal-la-kam"
+    },
+    {
+     "type": "ecrire",
+     "fr": "je suis ton enfant",
+     "su": "dumu-zu-me-en"
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋa2-e šeš-zu-me-en",
+     "dit": "ngaé chéchzouméénne",
+     "fr": "moi, je suis ton frère"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal sipad zid-am3",
+     "dit": "lougal sipad zidamme",
+     "fr": "le roi est un berger juste"
+    }
+   ]
+  }
+ ]
+}

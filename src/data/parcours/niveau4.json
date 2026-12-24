@@ -1,0 +1,837 @@
+{
+ "niveau": 4,
+ "titre": "Le verbe (première partie)",
+ "lecons": [
+  {
+   "id": "4-1",
+   "titre": "Aller, venir : le verbe simple",
+   "explication": [
+    "Le verbe sumérien se place à la fin de la phrase. Il a un cœur, la racine : ŋen (aller), tuš (s'asseoir), gub (se tenir debout).",
+    "Devant la racine, on met un préfixe. Le plus neutre est i3-. Exemple : lugal i3-ŋen, « le roi est allé ».",
+    "Ici il s'agit d'une action terminée. Après la racine, une terminaison dit qui agit : -en (je), -en (tu), rien (il, elle).",
+    "Au pluriel : -en-de3-en (nous), -en-ze2-en (vous), -eš (ils, elles). Exemple : i3-ŋen-eš, « ils sont allés ».",
+    "Ces verbes n'ont pas de complément d'objet. Le sujet ne prend alors aucune marque."
+   ],
+   "signes": [
+    {
+     "lu": "i3",
+     "sens": "préfixe neutre du verbe"
+    },
+    {
+     "lu": "ŋen",
+     "sens": "aller"
+    },
+    {
+     "lu": "tuš",
+     "sens": "s'asseoir, résider"
+    },
+    {
+     "lu": "gub",
+     "sens": "se tenir debout"
+    },
+    {
+     "lu": "en",
+     "sens": "je, tu (après le verbe)"
+    },
+    {
+     "lu": "eš",
+     "sens": "ils, elles"
+    },
+    {
+     "lu": "de3",
+     "sens": "sert à écrire « nous »"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "ŋen",
+     "fr": "aller (action terminée)",
+     "dit": "nguénne"
+    },
+    {
+     "su": "tuš",
+     "fr": "s'asseoir",
+     "dit": "touch"
+    },
+    {
+     "su": "gub",
+     "fr": "se tenir debout",
+     "dit": "goub"
+    },
+    {
+     "su": "i3-ŋen",
+     "fr": "il est allé",
+     "dit": "inguénne"
+    },
+    {
+     "su": "i3-ŋen-en",
+     "fr": "je suis allé",
+     "dit": "inguénénne"
+    },
+    {
+     "su": "i3-ŋen-eš",
+     "fr": "ils sont allés",
+     "dit": "inguénéch"
+    },
+    {
+     "su": "uru-še3",
+     "fr": "vers la ville",
+     "dit": "ourouché"
+    },
+    {
+     "su": "e2-a",
+     "fr": "dans la maison",
+     "dit": "éa"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal i3-ŋen",
+     "mot": [
+      "le roi",
+      "est allé"
+     ],
+     "fr": "Le roi est allé.",
+     "dit": "lougal inguénne",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e uru-še3 i3-ŋen-en",
+     "mot": [
+      "moi",
+      "vers la ville",
+      "je suis allé"
+     ],
+     "fr": "Moi, je suis allé à la ville.",
+     "dit": "ngaé ourouché inguénénne",
+     "source": "composé"
+    },
+    {
+     "su": "dumu e2-a i3-tuš",
+     "mot": [
+      "l'enfant",
+      "dans la maison",
+      "s'est assis"
+     ],
+     "fr": "L'enfant s'est assis dans la maison.",
+     "dit": "doumou éa itouch",
+     "source": "composé"
+    },
+    {
+     "su": "dub-sar-e-ne i3-gub-eš",
+     "mot": [
+      "les scribes",
+      "se sont tenus debout"
+     ],
+     "fr": "Les scribes se sont mis debout.",
+     "dit": "doubsaréné igoubéch",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire i3-ŋen-eš ?",
+     "choix": [
+      "ils sont allés",
+      "je suis allé",
+      "il est allé"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Où se place le verbe ?",
+     "choix": [
+      "au début",
+      "à la fin de la phrase",
+      "juste après le sujet, avant le lieu"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quelle terminaison pour « il » (action terminée) ?",
+     "choix": [
+      "-en",
+      "-eš",
+      "aucune"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "Le roi est allé à la ville.",
+     "morceaux": [
+      "lugal",
+      "uru-še3",
+      "i3-ŋen"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "L'enfant s'est assis dans la maison.",
+     "morceaux": [
+      "dumu",
+      "e2-a",
+      "i3-tuš"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il est allé",
+     "su": "i3-ŋen"
+    },
+    {
+     "type": "ecrire",
+     "fr": "ils sont allés",
+     "su": "i3-ŋen-eš"
+    },
+    {
+     "type": "ecouter",
+     "su": "i3-ŋen-en-de3-en",
+     "dit": "inguénénndéénne",
+     "fr": "nous sommes allés"
+    },
+    {
+     "type": "ecouter",
+     "su": "nin i3-gub",
+     "dit": "ninne igoub",
+     "fr": "la dame s'est tenue debout"
+    }
+   ]
+  },
+  {
+   "id": "4-2",
+   "titre": "Qui fait quoi : la marque -e",
+   "explication": [
+    "Quand une action porte sur une chose, celui qui agit reçoit -e. On l'appelle l'agent. Exemple : lugal-e, « le roi (qui agit) ».",
+    "La chose faite ne reçoit rien. lugal-e e2 mu-du3 : « le roi a construit la maison ».",
+    "Ce système s'appelle l'ergativité. Le sujet de « aller » et la maison construite se notent pareil, sans marque. Seul l'agent porte -e.",
+    "Après une consonne, l'écriture répète souvent cette consonne : dub-sar devient dub-sar-re.",
+    "Le préfixe mu- montre souvent une action tournée vers celui qui parle, ou mise en valeur. Pour une action terminée, un -n- peut signaler « il » ou « elle » devant la racine : mu-un-du3."
+   ],
+   "signes": [
+    {
+     "lu": "mu",
+     "sens": "préfixe du verbe"
+    },
+    {
+     "lu": "du3",
+     "sens": "construire"
+    },
+    {
+     "lu": "un",
+     "sens": "note le -n- de « il » après mu"
+    },
+    {
+     "lu": "in",
+     "sens": "préfixe i3 + n (il, elle)"
+    },
+    {
+     "lu": "re",
+     "sens": "marque de l'agent après r"
+    },
+    {
+     "lu": "sar",
+     "sens": "écrire"
+    },
+    {
+     "lu": "šum2",
+     "sens": "donner"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "du3",
+     "fr": "construire",
+     "dit": "dou"
+    },
+    {
+     "su": "sar",
+     "fr": "écrire",
+     "dit": "sar"
+    },
+    {
+     "su": "šum2",
+     "fr": "donner",
+     "dit": "choumme"
+    },
+    {
+     "su": "dim2",
+     "fr": "façonner, fabriquer",
+     "dit": "dimme"
+    },
+    {
+     "su": "mu-du3",
+     "fr": "il a construit",
+     "dit": "moudou"
+    },
+    {
+     "su": "in-sar",
+     "fr": "il a écrit",
+     "dit": "innsar"
+    },
+    {
+     "su": "in-šum2",
+     "fr": "il a donné",
+     "dit": "innchoumme"
+    },
+    {
+     "su": "dub",
+     "fr": "tablette",
+     "dit": "doub"
+    },
+    {
+     "su": "bad3",
+     "fr": "rempart",
+     "dit": "bad"
+    },
+    {
+     "su": "e2-gal",
+     "fr": "palais",
+     "dit": "égal"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-e e2 mu-du3",
+     "mot": [
+      "le roi (qui agit)",
+      "la maison",
+      "il a construit"
+     ],
+     "fr": "Le roi a construit la maison.",
+     "dit": "lougalé é moudou",
+     "source": "composé"
+    },
+    {
+     "su": "dub-sar-re dub in-sar",
+     "mot": [
+      "le scribe (qui agit)",
+      "la tablette",
+      "il a écrit"
+     ],
+     "fr": "Le scribe a écrit la tablette.",
+     "dit": "doubsarré doub innsar",
+     "source": "composé"
+    },
+    {
+     "su": "lugal-e bad3 gal mu-un-du3",
+     "mot": [
+      "le roi (qui agit)",
+      "rempart",
+      "grand",
+      "il a construit"
+     ],
+     "fr": "Le roi a construit un grand rempart.",
+     "dit": "lougalé bad gal mouounndou",
+     "source": "composé"
+    },
+    {
+     "su": "lugal-e-ne e2 in-du3-eš",
+     "mot": [
+      "les rois (qui agissent)",
+      "la maison",
+      "ils ont construit"
+     ],
+     "fr": "Les rois ont construit la maison.",
+     "dit": "lougaléné é inndouéch",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que marque -e dans lugal-e ?",
+     "choix": [
+      "celui qui agit",
+      "la chose faite",
+      "le pluriel"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire dub in-sar ?",
+     "choix": [
+      "la tablette est allée",
+      "il a écrit la tablette",
+      "je suis une tablette"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Dans lugal i3-ŋen, pourquoi lugal n'a pas -e ?",
+     "choix": [
+      "c'est un pluriel",
+      "c'est une question",
+      "aller ne porte sur aucune chose"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "Le roi a construit la maison.",
+     "morceaux": [
+      "lugal-e",
+      "e2",
+      "mu-du3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Le scribe a écrit la tablette.",
+     "morceaux": [
+      "dub-sar-re",
+      "dub",
+      "in-sar"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il a construit la maison",
+     "su": "e2 mu-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "le scribe a écrit la tablette",
+     "su": "dub-sar-re dub in-sar"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-e e2 in-du3",
+     "dit": "lougalé é inndou",
+     "fr": "le roi a construit la maison"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-e bad3 mu-du3",
+     "dit": "lougalé bad moudou",
+     "fr": "le roi a construit le rempart"
+    }
+   ]
+  },
+  {
+   "id": "4-3",
+   "titre": "Fini ou pas fini ?",
+   "explication": [
+    "Le verbe sumérien distingue surtout deux aspects. L'action terminée s'appelle hamtu (parfait). L'action en cours ou à venir s'appelle marû (imparfait).",
+    "Souvent, on ajoute -e après la racine pour l'imparfait. lugal-e e2 mu-du3-e : « le roi construit la maison ».",
+    "À l'imparfait, avec une chose faite, la fin du verbe dit qui agit : -en (je, tu), -e (il, elle), -en-de3-en (nous), -en-ze2-en (vous), -e-ne (ils).",
+    "Certains verbes changent de forme. « Aller » : ŋen (terminé), du (pas fini). « Dire » : dug4 (terminé), e (pas fini).",
+    "D'autres s'écrivent avec une consonne répétée : sar-re pour « écrire », šum2-mu pour « donner »."
+   ],
+   "signes": [
+    {
+     "lu": "du",
+     "sens": "aller (action en cours)"
+    },
+    {
+     "lu": "dug4",
+     "sens": "dire (terminé)"
+    },
+    {
+     "lu": "e",
+     "sens": "dire (en cours), terminaison « il »"
+    },
+    {
+     "lu": "mu",
+     "sens": "préfixe, aussi dans šum2-mu"
+    },
+    {
+     "lu": "re",
+     "sens": "sert à écrire sar-re"
+    },
+    {
+     "lu": "ne",
+     "sens": "sert à écrire « ils »"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "du",
+     "fr": "aller (en cours)",
+     "dit": "dou"
+    },
+    {
+     "su": "i3-du",
+     "fr": "il va",
+     "dit": "idou"
+    },
+    {
+     "su": "dug4",
+     "fr": "dire (terminé)",
+     "dit": "doug"
+    },
+    {
+     "su": "mu-du3-e",
+     "fr": "il construit",
+     "dit": "moudoué"
+    },
+    {
+     "su": "mu-du3-en",
+     "fr": "je construis, tu construis",
+     "dit": "moudouénne"
+    },
+    {
+     "su": "in-sar-re",
+     "fr": "il écrit",
+     "dit": "innsarré"
+    },
+    {
+     "su": "in-šum2-mu",
+     "fr": "il donne",
+     "dit": "innchoummou"
+    },
+    {
+     "su": "inim",
+     "fr": "parole",
+     "dit": "inimme"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-e e2 mu-du3-e",
+     "mot": [
+      "le roi (qui agit)",
+      "la maison",
+      "il construit"
+     ],
+     "fr": "Le roi construit la maison.",
+     "dit": "lougalé é moudoué",
+     "source": "composé"
+    },
+    {
+     "su": "dub-sar-re dub in-sar-re",
+     "mot": [
+      "le scribe (qui agit)",
+      "la tablette",
+      "il écrit"
+     ],
+     "fr": "Le scribe écrit la tablette.",
+     "dit": "doubsarré doub innsarré",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e e2 mu-du3-en",
+     "mot": [
+      "moi",
+      "la maison",
+      "je construis"
+     ],
+     "fr": "Moi, je construis la maison.",
+     "dit": "ngaé é moudouénne",
+     "source": "composé"
+    },
+    {
+     "su": "lugal uru-še3 i3-du",
+     "mot": [
+      "le roi",
+      "vers la ville",
+      "il va"
+     ],
+     "fr": "Le roi va à la ville.",
+     "dit": "lougal ourouché idou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Quelle phrase veut dire « il construit » (pas fini) ?",
+     "choix": [
+      "mu-du3-e",
+      "mu-du3",
+      "in-du3-eš"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Quelle est la forme « en cours » de ŋen (aller) ?",
+     "choix": [
+      "du3",
+      "du",
+      "dug4"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire i3-ŋen ?",
+     "choix": [
+      "il va",
+      "je vais",
+      "il est allé"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire mu-du3-en à l'imparfait ?",
+     "choix": [
+      "je construis ou tu construis",
+      "ils construisent",
+      "il a construit"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Le scribe écrit la tablette.",
+     "morceaux": [
+      "dub-sar-re",
+      "dub",
+      "in-sar-re"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Le roi va à la ville.",
+     "morceaux": [
+      "lugal",
+      "uru-še3",
+      "i3-du"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il va",
+     "su": "i3-du"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il construit la maison",
+     "su": "e2 mu-du3-e"
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋa2-e e2 mu-du3-en",
+     "dit": "ngaé é moudouénne",
+     "fr": "moi, je construis la maison"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-e e2 mu-du3-e",
+     "dit": "lougalé é moudoué",
+     "fr": "le roi construit la maison"
+    }
+   ]
+  },
+  {
+   "id": "4-4",
+   "titre": "Le préfixe ba-",
+   "explication": [
+    "Le préfixe ba- met en avant la chose touchée par l'action. On le traduit souvent par « être » : e2 ba-du3, « la maison a été construite ».",
+    "Dans ce cas, on ne dit pas qui a agi. Il n'y a donc pas de mot en -e.",
+    "Les années portaient un nom, tiré d'un grand événement. Exemple : mu si-mu-ru-um{ki} ba-ḫul, « année où Simurrum fut détruite ».",
+    "{ki} est un signe muet. Il indique qu'il s'agit d'un lieu. Ici, mu veut dire « année ».",
+    "Retenez les trois préfixes : mu-, i3- et ba-. Leur sens dépend aussi du verbe et de la phrase."
+   ],
+   "signes": [
+    {
+     "lu": "ba",
+     "sens": "préfixe : la chose touchée"
+    },
+    {
+     "lu": "ḫul",
+     "sens": "détruire"
+    },
+    {
+     "lu": "ki",
+     "sens": "lieu, terre"
+    },
+    {
+     "lu": "mu",
+     "sens": "année, nom"
+    },
+    {
+     "lu": "gu7",
+     "sens": "manger"
+    },
+    {
+     "lu": "naŋ",
+     "sens": "boire"
+    },
+    {
+     "lu": "tud",
+     "sens": "naître, mettre au monde"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "ba-du3",
+     "fr": "il fut construit",
+     "dit": "badou"
+    },
+    {
+     "su": "ḫul",
+     "fr": "détruire",
+     "dit": "khoul"
+    },
+    {
+     "su": "mu",
+     "fr": "année",
+     "dit": "mou"
+    },
+    {
+     "su": "gu7",
+     "fr": "manger",
+     "dit": "gou"
+    },
+    {
+     "su": "naŋ",
+     "fr": "boire",
+     "dit": "nang"
+    },
+    {
+     "su": "tud",
+     "fr": "naître",
+     "dit": "toud"
+    },
+    {
+     "su": "ninda",
+     "fr": "pain",
+     "dit": "ninnda"
+    },
+    {
+     "su": "kaš",
+     "fr": "bière",
+     "dit": "kach"
+    },
+    {
+     "su": "a",
+     "fr": "eau",
+     "dit": "a"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "e2 ba-du3",
+     "mot": [
+      "la maison",
+      "fut construite"
+     ],
+     "fr": "La maison a été construite.",
+     "dit": "é badou",
+     "source": "composé"
+    },
+    {
+     "su": "mu si-mu-ru-um{ki} ba-ḫul",
+     "mot": [
+      "année",
+      "Simurrum",
+      "fut détruite"
+     ],
+     "fr": "Année où Simurrum fut détruite. (nom d'année du temps du roi Shulgi)",
+     "dit": "mou simourououmme bakhoul",
+     "source": "attesté"
+    },
+    {
+     "su": "dumu ba-tud",
+     "mot": [
+      "un enfant",
+      "est né"
+     ],
+     "fr": "Un enfant est né.",
+     "dit": "doumou batoud",
+     "source": "composé"
+    },
+    {
+     "su": "lu2-e ninda in-gu7",
+     "mot": [
+      "l'homme (qui agit)",
+      "le pain",
+      "il a mangé"
+     ],
+     "fr": "L'homme a mangé le pain.",
+     "dit": "loué ninnda inngou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire e2 ba-du3 ?",
+     "choix": [
+      "la maison a été construite",
+      "la maison construit",
+      "je construis la maison"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Dans un nom d'année, que veut dire mu ?",
+     "choix": [
+      "roi",
+      "année",
+      "ville"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "À quoi sert {ki} ?",
+     "choix": [
+      "à dire « je »",
+      "à marquer le pluriel",
+      "à signaler un lieu"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kaš in-naŋ ?",
+     "choix": [
+      "il a bu la bière",
+      "il a mangé le pain",
+      "la bière fut détruite"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "La ville fut détruite.",
+     "morceaux": [
+      "uru",
+      "ba-ḫul"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "L'homme a mangé le pain.",
+     "morceaux": [
+      "lu2-e",
+      "ninda",
+      "in-gu7"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "la maison a été construite",
+     "su": "e2 ba-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la ville fut détruite",
+     "su": "uru ba-ḫul"
+    },
+    {
+     "type": "ecouter",
+     "su": "dumu ba-tud",
+     "dit": "doumou batoud",
+     "fr": "un enfant est né"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu si-mu-ru-um{ki} ba-ḫul",
+     "dit": "mou simourououmme bakhoul",
+     "fr": "année où Simurrum fut détruite"
+    }
+   ]
+  }
+ ]
+}

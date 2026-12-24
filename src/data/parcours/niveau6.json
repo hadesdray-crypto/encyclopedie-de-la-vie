@@ -1,0 +1,808 @@
+{
+ "niveau": 6,
+ "titre": "Ordres, non, souhaits et questions",
+ "lecons": [
+  {
+   "id": "6-1",
+   "titre": "Donner un ordre",
+   "explication": [
+    "Pour donner un ordre (l'impératif), le sumérien met la racine du verbe en premier.",
+    "Ce qui se trouvait avant la racine passe après elle.",
+    "Souvent, on ajoute simplement -a : du3-a, « construis ! ». ŋen-na veut dire « va ! ».",
+    "On peut ajouter d'autres morceaux : šum2-ma-ab, « donne-le-moi ! ». Ici, -ma- veut dire « à moi ».",
+    "Pour appeler quelqu'un, on dit ŋa2-nu : « viens ! » ou « allons ! »."
+   ],
+   "signes": [
+    {
+     "lu": "du3",
+     "sens": "construire"
+    },
+    {
+     "lu": "ŋen",
+     "sens": "aller"
+    },
+    {
+     "lu": "dug4",
+     "sens": "dire"
+    },
+    {
+     "lu": "ga",
+     "sens": "partie finale -ga"
+    },
+    {
+     "lu": "ab",
+     "sens": "partie -ab (le, cela)"
+    },
+    {
+     "lu": "ŋa2",
+     "sens": "moi ; partie de ŋa2-nu (viens)"
+    },
+    {
+     "lu": "nu",
+     "sens": "non, ne… pas"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "du3-a",
+     "fr": "construis !",
+     "dit": "doua"
+    },
+    {
+     "su": "ŋen-na",
+     "fr": "va !",
+     "dit": "nguèna"
+    },
+    {
+     "su": "tuš-a",
+     "fr": "assieds-toi !",
+     "dit": "toucha"
+    },
+    {
+     "su": "dug4-ga",
+     "fr": "dis !",
+     "dit": "douga"
+    },
+    {
+     "su": "šum2-ma-ab",
+     "fr": "donne-le-moi !",
+     "dit": "choummab"
+    },
+    {
+     "su": "ŋa2-nu",
+     "fr": "viens !",
+     "dit": "nganou"
+    },
+    {
+     "su": "a",
+     "fr": "eau",
+     "dit": "a"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "e2 du3-a",
+     "mot": [
+      "la maison",
+      "construis !"
+     ],
+     "fr": "Construis la maison !",
+     "dit": "é doua",
+     "source": "composé"
+    },
+    {
+     "su": "ninda šum2-ma-ab",
+     "mot": [
+      "le pain",
+      "donne-le-moi !"
+     ],
+     "fr": "Donne-moi le pain !",
+     "dit": "ninnda choummab",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-nu tuš-a",
+     "mot": [
+      "viens !",
+      "assieds-toi !"
+     ],
+     "fr": "Viens, assieds-toi !",
+     "dit": "nganou toucha",
+     "source": "composé"
+    },
+    {
+     "su": "e2-še3 ŋen-na",
+     "mot": [
+      "à la maison",
+      "va !"
+     ],
+     "fr": "Va à la maison !",
+     "dit": "échè nguèna",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Dans un ordre, la racine du verbe est :",
+     "choix": [
+      "au début",
+      "au milieu",
+      "absente"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "ŋen-na veut dire :",
+     "choix": [
+      "va !",
+      "viens !",
+      "donne !"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "šum2-ma-ab veut dire :",
+     "choix": [
+      "donne-le-moi !",
+      "donne-le-lui !",
+      "ne donne pas !"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on « construis ! » ?",
+     "choix": [
+      "du3-a",
+      "mu-du3",
+      "nu-du3"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Donne-moi le pain !",
+     "morceaux": [
+      "ninda",
+      "šum2-ma-ab"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Va à la maison !",
+     "morceaux": [
+      "e2-še3",
+      "ŋen-na"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "construis !",
+     "su": "du3-a"
+    },
+    {
+     "type": "ecrire",
+     "fr": "va !",
+     "su": "ŋen-na"
+    },
+    {
+     "type": "ecrire",
+     "fr": "viens !",
+     "su": "ŋa2-nu"
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋa2-nu tuš-a",
+     "dit": "nganou toucha",
+     "fr": "Viens, assieds-toi !"
+    },
+    {
+     "type": "ecouter",
+     "su": "dug4-ga",
+     "dit": "douga",
+     "fr": "Dis !"
+    }
+   ]
+  },
+  {
+   "id": "6-2",
+   "titre": "Dire non : nu-",
+   "explication": [
+    "Pour dire « ne… pas », on place nu- tout au début du verbe.",
+    "mu-un-du3, « il l'a construit ». nu-mu-un-du3, « il ne l'a pas construit ».",
+    "nu-zu veut dire « il ne sait pas ». nu-ŋal2 veut dire « il n'y a pas ».",
+    "Avec la copule : nu-me-en, « je ne suis pas » ou « tu n'es pas ».",
+    "nu- change parfois de forme. Devant ba-, il devient la- : la-ba-. Retenez surtout nu-."
+   ],
+   "signes": [
+    {
+     "lu": "zu",
+     "sens": "savoir ; ton, ta"
+    },
+    {
+     "lu": "ŋal2",
+     "sens": "être là, exister"
+    },
+    {
+     "lu": "un",
+     "sens": "partie -un- dans le verbe"
+    },
+    {
+     "lu": "me",
+     "sens": "être ; pouvoir divin"
+    },
+    {
+     "lu": "kug",
+     "sens": "argent, métal pur"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "nu-zu",
+     "fr": "il ne sait pas",
+     "dit": "nouzou"
+    },
+    {
+     "su": "nu-ŋal2",
+     "fr": "il n'y a pas",
+     "dit": "nounngal"
+    },
+    {
+     "su": "nu-mu-un-du3",
+     "fr": "il ne l'a pas construit",
+     "dit": "noumounedou"
+    },
+    {
+     "su": "nu-me-en",
+     "fr": "je ne suis pas",
+     "dit": "nouménène"
+    },
+    {
+     "su": "ŋal2",
+     "fr": "être là",
+     "dit": "ngal"
+    },
+    {
+     "su": "zu",
+     "fr": "savoir",
+     "dit": "zou"
+    },
+    {
+     "su": "ŋa2-e",
+     "fr": "moi",
+     "dit": "ngaé"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-e e2 nu-mu-un-du3",
+     "mot": [
+      "le roi",
+      "la maison",
+      "il ne l'a pas construite"
+     ],
+     "fr": "Le roi n'a pas construit la maison.",
+     "dit": "lougalé é noumounedou",
+     "source": "composé"
+    },
+    {
+     "su": "ninda nu-ŋal2",
+     "mot": [
+      "du pain",
+      "il n'y en a pas"
+     ],
+     "fr": "Il n'y a pas de pain.",
+     "dit": "ninnda nounngal",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e lugal nu-me-en",
+     "mot": [
+      "moi",
+      "roi",
+      "je ne suis pas"
+     ],
+     "fr": "Moi, je ne suis pas roi.",
+     "dit": "ngaé lougal nouménène",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire nu- ?",
+     "choix": [
+      "ne… pas",
+      "avec",
+      "pour lui"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "nu-ŋal2 veut dire :",
+     "choix": [
+      "il y a",
+      "il n'y a pas",
+      "il est parti"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Où place-t-on nu- ?",
+     "choix": [
+      "au début du verbe",
+      "après la racine",
+      "après le nom"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "ŋa2-e veut dire :",
+     "choix": [
+      "toi",
+      "moi",
+      "lui"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "Il n'y a pas de pain.",
+     "morceaux": [
+      "ninda",
+      "nu-ŋal2"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Le roi n'a pas construit la maison.",
+     "morceaux": [
+      "lugal-e",
+      "e2",
+      "nu-mu-un-du3"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il ne sait pas",
+     "su": "nu-zu"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il n'y a pas",
+     "su": "nu-ŋal2"
+    },
+    {
+     "type": "ecouter",
+     "su": "nu-zu",
+     "dit": "nouzou",
+     "fr": "Il ne sait pas."
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋa2-e lugal nu-me-en",
+     "dit": "ngaé lougal nouménène",
+     "fr": "Je ne suis pas roi."
+    }
+   ]
+  },
+  {
+   "id": "6-3",
+   "titre": "Souhaiter : ḫe2-",
+   "explication": [
+    "ḫe2- placé au début du verbe exprime un souhait : « que… ».",
+    "ḫe2-ti veut dire « qu'il vive ! ». ḫe2-ŋal2 veut dire « qu'il y ait ! ».",
+    "ḫe2-ŋal2 est aussi devenu un nom : « l'abondance ».",
+    "ḫe2-am3 veut dire « qu'il en soit ainsi ».",
+    "Beaucoup de textes littéraires finissent par za3-mi2, « louange ». Exemple : {d}nisaba za3-mi2, « louange à Nisaba », la déesse de l'écriture."
+   ],
+   "signes": [
+    {
+     "lu": "ḫe2",
+     "sens": "partie ḫe2- (que… !)"
+    },
+    {
+     "lu": "ti",
+     "sens": "vivre ; vie"
+    },
+    {
+     "lu": "am3",
+     "sens": "c'est, il est"
+    },
+    {
+     "lu": "za3",
+     "sens": "côté ; partie de za3-mi2 (louange)"
+    },
+    {
+     "lu": "mi2",
+     "sens": "partie de za3-mi2"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "ḫe2-ti",
+     "fr": "qu'il vive !",
+     "dit": "khéti"
+    },
+    {
+     "su": "ḫe2-ŋal2",
+     "fr": "qu'il y ait ! ; l'abondance",
+     "dit": "khénngal"
+    },
+    {
+     "su": "ḫe2-am3",
+     "fr": "qu'il en soit ainsi",
+     "dit": "khéame"
+    },
+    {
+     "su": "ḫe2-en-na-šum2",
+     "fr": "qu'il le lui donne",
+     "dit": "khéènnachoum"
+    },
+    {
+     "su": "za3-mi2",
+     "fr": "louange",
+     "dit": "zami"
+    },
+    {
+     "su": "ti",
+     "fr": "vivre",
+     "dit": "ti"
+    },
+    {
+     "su": "silim",
+     "fr": "être en bonne santé",
+     "dit": "silim"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal ḫe2-ti",
+     "mot": [
+      "le roi",
+      "qu'il vive"
+     ],
+     "fr": "Que le roi vive !",
+     "dit": "lougal khéti",
+     "source": "composé"
+    },
+    {
+     "su": "kalam-ma ninda ḫe2-ŋal2",
+     "mot": [
+      "dans le Pays",
+      "du pain",
+      "qu'il y en ait"
+     ],
+     "fr": "Qu'il y ait du pain dans le Pays !",
+     "dit": "kalama ninnda khénngal",
+     "source": "composé"
+    },
+    {
+     "su": "{d}nisaba za3-mi2",
+     "mot": [
+      "Nisaba",
+      "louange"
+     ],
+     "fr": "Louange à Nisaba !",
+     "dit": "nissaba zami",
+     "source": "attesté"
+    },
+    {
+     "su": "silim-ma ḫe2-me-en",
+     "mot": [
+      "en bonne santé",
+      "que tu sois"
+     ],
+     "fr": "Porte-toi bien !",
+     "dit": "silima khéménène",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire ḫe2- ?",
+     "choix": [
+      "un souhait : « que… »",
+      "une question",
+      "le passé"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "ḫe2-am3 veut dire :",
+     "choix": [
+      "qu'il en soit ainsi",
+      "ce n'est pas vrai",
+      "où est-il ?"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "za3-mi2 veut dire :",
+     "choix": [
+      "louange",
+      "maison",
+      "rempart"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Nisaba est la déesse :",
+     "choix": [
+      "de l'écriture",
+      "de la mer",
+      "de la guerre"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Que le roi vive !",
+     "morceaux": [
+      "lugal",
+      "ḫe2-ti"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Louange à Nisaba !",
+     "morceaux": [
+      "{d}nisaba",
+      "za3-mi2"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "qu'il vive !",
+     "su": "ḫe2-ti"
+    },
+    {
+     "type": "ecrire",
+     "fr": "qu'il y ait !",
+     "su": "ḫe2-ŋal2"
+    },
+    {
+     "type": "ecouter",
+     "su": "silim-ma ḫe2-me-en",
+     "dit": "silima khéménène",
+     "fr": "Porte-toi bien !"
+    },
+    {
+     "type": "ecouter",
+     "su": "ḫe2-am3",
+     "dit": "khéame",
+     "fr": "Qu'il en soit ainsi."
+    }
+   ]
+  },
+  {
+   "id": "6-4",
+   "titre": "Poser des questions et dialoguer",
+   "explication": [
+    "a-ba veut dire « qui ? ». a-na veut dire « quoi ? ».",
+    "me-a veut dire « où ? ». me-še3 veut dire « vers où ? ».",
+    "a-na-aš veut dire « pourquoi ? ». en-na-me-še3 veut dire « jusqu'à quand ? ».",
+    "Pour « toi », on dit za-e. Pour « moi », ŋa2-e.",
+    "Petit dialogue : me-še3 i3-du-un ? (où vas-tu ?) Réponse : e2-še3 i3-du-un (je vais à la maison). La même forme sert pour « je » et « tu » : le contexte le dit."
+   ],
+   "signes": [
+    {
+     "lu": "ba",
+     "sens": "partie de a-ba (qui)"
+    },
+    {
+     "lu": "aš",
+     "sens": "partie de a-na-aš (pourquoi)"
+    },
+    {
+     "lu": "za",
+     "sens": "partie de za-e (toi)"
+    },
+    {
+     "lu": "še3",
+     "sens": "vers"
+    },
+    {
+     "lu": "i3",
+     "sens": "préfixe i3- du verbe"
+    },
+    {
+     "lu": "du",
+     "sens": "aller"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "a-ba",
+     "fr": "qui ?",
+     "dit": "aba"
+    },
+    {
+     "su": "a-na",
+     "fr": "quoi ?",
+     "dit": "ana"
+    },
+    {
+     "su": "me-a",
+     "fr": "où ?",
+     "dit": "méa"
+    },
+    {
+     "su": "me-še3",
+     "fr": "vers où ?",
+     "dit": "méchè"
+    },
+    {
+     "su": "a-na-aš",
+     "fr": "pourquoi ?",
+     "dit": "anaach"
+    },
+    {
+     "su": "en-na-me-še3",
+     "fr": "jusqu'à quand ?",
+     "dit": "ènnaméchè"
+    },
+    {
+     "su": "za-e",
+     "fr": "toi",
+     "dit": "zaé"
+    },
+    {
+     "su": "i3-du-un",
+     "fr": "je vais, tu vas",
+     "dit": "idoune"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "za-e a-ba me-en",
+     "mot": [
+      "toi",
+      "qui",
+      "tu es"
+     ],
+     "fr": "Qui es-tu ?",
+     "dit": "zaé aba ménène",
+     "source": "composé"
+    },
+    {
+     "su": "ŋa2-e dub-sar me-en",
+     "mot": [
+      "moi",
+      "scribe",
+      "je suis"
+     ],
+     "fr": "Je suis scribe.",
+     "dit": "ngaé doubsar ménène",
+     "source": "composé"
+    },
+    {
+     "su": "me-še3 i3-du-un",
+     "mot": [
+      "vers où",
+      "tu vas"
+     ],
+     "fr": "Où vas-tu ?",
+     "dit": "méchè idoune",
+     "source": "composé"
+    },
+    {
+     "su": "e2-dub-ba-a-še3 i3-du-un",
+     "mot": [
+      "vers l'école",
+      "je vais"
+     ],
+     "fr": "Je vais à l'école.",
+     "dit": "édoubbaachè idoune",
+     "source": "composé"
+    },
+    {
+     "su": "a-na-am3",
+     "mot": [
+      "quoi c'est"
+     ],
+     "fr": "Qu'est-ce que c'est ?",
+     "dit": "anaame",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "a-ba veut dire :",
+     "choix": [
+      "qui ?",
+      "quoi ?",
+      "où ?"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "a-na veut dire :",
+     "choix": [
+      "qui ?",
+      "quoi ?",
+      "pourquoi pas"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "en-na-me-še3 veut dire :",
+     "choix": [
+      "jusqu'à quand ?",
+      "avec qui ?",
+      "d'où ?"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "On vous demande « me-še3 i3-du-un ? ». Que répondre ?",
+     "choix": [
+      "e2-še3 i3-du-un",
+      "a-ba me-en",
+      "ḫe2-am3"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Qui es-tu ?",
+     "morceaux": [
+      "za-e",
+      "a-ba",
+      "me-en"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Je suis scribe.",
+     "morceaux": [
+      "ŋa2-e",
+      "dub-sar",
+      "me-en"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "qui ?",
+     "su": "a-ba"
+    },
+    {
+     "type": "ecrire",
+     "fr": "quoi ?",
+     "su": "a-na"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Où vas-tu ?",
+     "su": "me-še3 i3-du-un"
+    },
+    {
+     "type": "ecouter",
+     "su": "me-še3 i3-du-un",
+     "dit": "méchè idoune",
+     "fr": "Où vas-tu ?"
+    },
+    {
+     "type": "ecouter",
+     "su": "za-e a-ba me-en",
+     "dit": "zaé aba ménène",
+     "fr": "Qui es-tu ?"
+    }
+   ]
+  }
+ ]
+}

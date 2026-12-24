@@ -1,0 +1,839 @@
+{
+ "niveau": 2,
+ "titre": "Le groupe du nom",
+ "lecons": [
+  {
+   "id": "2-1",
+   "titre": "Le nom puis l'adjectif",
+   "explication": [
+    "En sumérien, l'adjectif se place après le nom. On dit « maison grande » : e2 gal.",
+    "L'adjectif ne change pas. Il n'a ni masculin ni féminin.",
+    "gal veut dire grand, maḫ éminent, kug pur ou sacré, zi vrai ou juste.",
+    "Le groupe entier forme un bloc. Les terminaisons se collent à la fin du bloc, et non après chaque mot.",
+    "kalam veut dire « le Pays » : c'est ainsi que les Sumériens nommaient leur propre terre."
+   ],
+   "signes": [
+    {
+     "lu": "gal",
+     "sens": "grand"
+    },
+    {
+     "lu": "maḫ",
+     "sens": "éminent, sublime"
+    },
+    {
+     "lu": "kug",
+     "sens": "pur, sacré"
+    },
+    {
+     "lu": "zi",
+     "sens": "vrai, juste"
+    },
+    {
+     "lu": "nin",
+     "sens": "dame, reine"
+    },
+    {
+     "lu": "en",
+     "sens": "seigneur"
+    },
+    {
+     "lu": "kalam",
+     "sens": "le Pays (Sumer)"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "gal",
+     "fr": "grand",
+     "dit": "gal"
+    },
+    {
+     "su": "maḫ",
+     "fr": "éminent",
+     "dit": "makh"
+    },
+    {
+     "su": "kug",
+     "fr": "pur, sacré",
+     "dit": "koug"
+    },
+    {
+     "su": "zi",
+     "fr": "vrai, juste",
+     "dit": "zi"
+    },
+    {
+     "su": "nin",
+     "fr": "dame, reine",
+     "dit": "nine"
+    },
+    {
+     "su": "en",
+     "fr": "seigneur",
+     "dit": "ène"
+    },
+    {
+     "su": "kalam",
+     "fr": "le Pays",
+     "dit": "kalam"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "kur gal",
+     "mot": [
+      "montagne",
+      "grande"
+     ],
+     "fr": "la grande montagne (surnom du dieu Enlil)",
+     "dit": "kour gal",
+     "source": "attesté"
+    },
+    {
+     "su": "uru kug",
+     "mot": [
+      "ville",
+      "sacrée"
+     ],
+     "fr": "la ville sacrée",
+     "dit": "ourou koug",
+     "source": "composé"
+    },
+    {
+     "su": "e2 maḫ",
+     "mot": [
+      "maison",
+      "éminente"
+     ],
+     "fr": "le temple éminent",
+     "dit": "é makh",
+     "source": "composé"
+    },
+    {
+     "su": "lugal zi",
+     "mot": [
+      "roi",
+      "juste"
+     ],
+     "fr": "le roi juste",
+     "dit": "lougal zi",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Où se place l'adjectif ?",
+     "choix": [
+      "après le nom",
+      "avant le nom",
+      "à la fin du texte"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire gal ?",
+     "choix": [
+      "juste",
+      "grand",
+      "petit"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kug ?",
+     "choix": [
+      "dame",
+      "pur, sacré",
+      "grand"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kalam ?",
+     "choix": [
+      "le Pays",
+      "la montagne",
+      "la ville"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "la grande montagne",
+     "morceaux": [
+      "kur",
+      "gal"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "le roi juste",
+     "morceaux": [
+      "lugal",
+      "zi"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "la grande maison",
+     "su": "e2 gal"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la dame éminente",
+     "su": "nin maḫ"
+    },
+    {
+     "type": "ecrire",
+     "fr": "la ville sacrée",
+     "su": "uru kug"
+    },
+    {
+     "type": "ecouter",
+     "su": "kur gal",
+     "dit": "kour gal",
+     "fr": "la grande montagne"
+    }
+   ]
+  },
+  {
+   "id": "2-2",
+   "titre": "Mon, ton, son",
+   "explication": [
+    "« Mon », « ton », « son » ne sont pas des mots séparés. Ce sont des terminaisons collées au nom.",
+    "-ŋu10 : mon. -zu : ton. -a-ni : son, pour une personne. -bi : son, pour une chose ou un animal.",
+    "-me : notre. -zu-ne-ne : votre. -a-ne-ne : leur, pour des personnes.",
+    "Pas de différence entre « son » à lui et « son » à elle : ama-ni peut être sa mère à lui ou à elle. Après une voyelle, le a de -a-ni disparaît souvent.",
+    "La terminaison vient après l'adjectif : e2 gal-zu, « ta grande maison »."
+   ],
+   "signes": [
+    {
+     "lu": "ŋu10",
+     "sens": "mon"
+    },
+    {
+     "lu": "zu",
+     "sens": "ton"
+    },
+    {
+     "lu": "ni",
+     "sens": "(dans -a-ni) son, sa"
+    },
+    {
+     "lu": "bi",
+     "sens": "son, sa (chose)"
+    },
+    {
+     "lu": "me",
+     "sens": "notre"
+    },
+    {
+     "lu": "ne",
+     "sens": "(dans -a-ne-ne) leur"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "lugal-ŋu10",
+     "fr": "mon roi",
+     "dit": "lougal ngou"
+    },
+    {
+     "su": "ama-zu",
+     "fr": "ta mère",
+     "dit": "ama zou"
+    },
+    {
+     "su": "lugal-a-ni",
+     "fr": "son roi",
+     "dit": "lougal ani"
+    },
+    {
+     "su": "uru-bi",
+     "fr": "sa ville (d'une chose)",
+     "dit": "ourou bi"
+    },
+    {
+     "su": "lugal-me",
+     "fr": "notre roi",
+     "dit": "lougal mé"
+    },
+    {
+     "su": "e2-zu-ne-ne",
+     "fr": "votre maison",
+     "dit": "é zou né né"
+    },
+    {
+     "su": "e2-a-ne-ne",
+     "fr": "leur maison",
+     "dit": "é a né né"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-ŋu10",
+     "mot": [
+      "mon roi"
+     ],
+     "fr": "mon roi",
+     "dit": "lougal ngou",
+     "source": "attesté"
+    },
+    {
+     "su": "nin-a-ni",
+     "mot": [
+      "sa dame"
+     ],
+     "fr": "sa dame",
+     "dit": "nine ani",
+     "source": "attesté"
+    },
+    {
+     "su": "e2-a-ni",
+     "mot": [
+      "sa maison"
+     ],
+     "fr": "sa maison, son temple",
+     "dit": "é ani",
+     "source": "attesté"
+    },
+    {
+     "su": "e2 gal-zu",
+     "mot": [
+      "maison",
+      "ta grande"
+     ],
+     "fr": "ta grande maison",
+     "dit": "é gal zou",
+     "source": "composé"
+    },
+    {
+     "su": "uru-me",
+     "mot": [
+      "notre ville"
+     ],
+     "fr": "notre ville",
+     "dit": "ourou mé",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire -ŋu10 ?",
+     "choix": [
+      "mon",
+      "ton",
+      "leur"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire ama-zu ?",
+     "choix": [
+      "leur mère",
+      "ta mère",
+      "ma mère"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quelle terminaison pour « son » (une personne) ?",
+     "choix": [
+      "-a-ni",
+      "-bi",
+      "-zu"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Quelle terminaison pour une chose ?",
+     "choix": [
+      "-a-ni",
+      "-ŋu10",
+      "-bi"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "ordre",
+     "fr": "ta grande maison",
+     "morceaux": [
+      "e2",
+      "gal-zu"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "ma ville sacrée",
+     "morceaux": [
+      "uru",
+      "kug-ŋu10"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "mon roi",
+     "su": "lugal-ŋu10"
+    },
+    {
+     "type": "ecrire",
+     "fr": "sa maison",
+     "su": "e2-a-ni"
+    },
+    {
+     "type": "ecrire",
+     "fr": "leur maison",
+     "su": "e2-a-ne-ne"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-a-ni",
+     "dit": "lougal ani",
+     "fr": "son roi"
+    },
+    {
+     "type": "ecouter",
+     "su": "ama-ŋu10",
+     "dit": "ama ngou",
+     "fr": "ma mère"
+    }
+   ]
+  },
+  {
+   "id": "2-3",
+   "titre": "Le pluriel",
+   "explication": [
+    "Pour les personnes et les dieux, on peut ajouter -e-ne : lugal-e-ne, « les rois ».",
+    "Les choses ne prennent pas -e-ne. Le pluriel reste souvent sous-entendu : udu peut vouloir dire « des moutons ».",
+    "On peut aussi répéter un mot. kur-kur : « tous les pays ». L'idée est « chacun d'eux, tous ».",
+    "On peut répéter l'adjectif : diŋir gal-gal, « les grands dieux ».",
+    "Avec un nombre, -e-ne n'est pas nécessaire : lu2 eš5, « trois hommes »."
+   ],
+   "signes": [
+    {
+     "lu": "diŋir",
+     "sens": "dieu (même signe que an)"
+    },
+    {
+     "lu": "e",
+     "sens": "terminaison, comme dans -e-ne"
+    },
+    {
+     "lu": "sipa",
+     "sens": "berger"
+    },
+    {
+     "lu": "dub",
+     "sens": "tablette"
+    },
+    {
+     "lu": "sar",
+     "sens": "écrire"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "diŋir",
+     "fr": "dieu",
+     "dit": "dinguir"
+    },
+    {
+     "su": "lugal-e-ne",
+     "fr": "les rois",
+     "dit": "lougal é né"
+    },
+    {
+     "su": "kur-kur",
+     "fr": "tous les pays",
+     "dit": "kour kour"
+    },
+    {
+     "su": "diŋir gal-gal",
+     "fr": "les grands dieux",
+     "dit": "dinguir gal gal"
+    },
+    {
+     "su": "sipa",
+     "fr": "berger",
+     "dit": "sipa"
+    },
+    {
+     "su": "dub",
+     "fr": "tablette",
+     "dit": "doub"
+    },
+    {
+     "su": "dub-sar",
+     "fr": "scribe",
+     "dit": "doub sar"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "lugal-e-ne",
+     "mot": [
+      "les rois"
+     ],
+     "fr": "les rois",
+     "dit": "lougal é né",
+     "source": "attesté"
+    },
+    {
+     "su": "diŋir gal-gal",
+     "mot": [
+      "dieux",
+      "grands"
+     ],
+     "fr": "les grands dieux",
+     "dit": "dinguir gal gal",
+     "source": "attesté"
+    },
+    {
+     "su": "kur-kur",
+     "mot": [
+      "tous les pays"
+     ],
+     "fr": "tous les pays",
+     "dit": "kour kour",
+     "source": "attesté"
+    },
+    {
+     "su": "dub-sar-e-ne",
+     "mot": [
+      "les scribes"
+     ],
+     "fr": "les scribes",
+     "dit": "doub sar é né",
+     "source": "composé"
+    },
+    {
+     "su": "sipa zi",
+     "mot": [
+      "berger",
+      "fidèle"
+     ],
+     "fr": "le berger fidèle",
+     "dit": "sipa zi",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Qui peut prendre -e-ne ?",
+     "choix": [
+      "les personnes et les dieux",
+      "les objets",
+      "les animaux"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kur-kur ?",
+     "choix": [
+      "une petite montagne",
+      "deux rois",
+      "tous les pays"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire dub-sar ?",
+     "choix": [
+      "berger",
+      "roi",
+      "scribe"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on « les grands dieux » ?",
+     "choix": [
+      "diŋir-bi",
+      "diŋir gal-gal",
+      "gal diŋir-diŋir"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "les grands dieux",
+     "morceaux": [
+      "diŋir",
+      "gal-gal"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "mon berger fidèle",
+     "morceaux": [
+      "sipa",
+      "zi-ŋu10"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "les rois",
+     "su": "lugal-e-ne"
+    },
+    {
+     "type": "ecrire",
+     "fr": "tous les pays",
+     "su": "kur-kur"
+    },
+    {
+     "type": "ecrire",
+     "fr": "le scribe",
+     "su": "dub-sar"
+    },
+    {
+     "type": "ecouter",
+     "su": "diŋir gal-gal",
+     "dit": "dinguir gal gal",
+     "fr": "les grands dieux"
+    }
+   ]
+  },
+  {
+   "id": "2-4",
+   "titre": "Les terminaisons de rôle",
+   "explication": [
+    "Une petite terminaison dit le rôle du groupe dans la phrase. On l'appelle un « cas ». Elle se place à la toute fin du groupe.",
+    "Sans terminaison : celui qui subit l'action, ou le sujet d'un verbe sans objet. -e : celui qui agit, par exemple lugal-e.",
+    "-ak veut dire « de ». Le k ne se voit pas en fin de groupe : e2 lugal-ak s'écrit e2 lugal-la. On peut enchaîner plusieurs « de » : c'est la chaîne génitive.",
+    "-ra : à, pour (une personne). -a : dans. -da : avec. -ta : depuis, hors de.",
+    "-še3 : vers. -gin7 : comme.",
+    "L'écriture redouble souvent la dernière consonne : kalam + a(k) s'écrit kalam-ma."
+   ],
+   "signes": [
+    {
+     "lu": "ra",
+     "sens": "à, pour"
+    },
+    {
+     "lu": "la",
+     "sens": "(écrit -a après l)"
+    },
+    {
+     "lu": "ma",
+     "sens": "(écrit -a après m)"
+    },
+    {
+     "lu": "da",
+     "sens": "avec"
+    },
+    {
+     "lu": "ta",
+     "sens": "depuis"
+    },
+    {
+     "lu": "še3",
+     "sens": "vers"
+    },
+    {
+     "lu": "gin7",
+     "sens": "comme"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "lugal-ra",
+     "fr": "pour le roi",
+     "dit": "lougal ra"
+    },
+    {
+     "su": "e2-a",
+     "fr": "dans la maison",
+     "dit": "é a"
+    },
+    {
+     "su": "ama-da",
+     "fr": "avec la mère",
+     "dit": "ama da"
+    },
+    {
+     "su": "uru-ta",
+     "fr": "depuis la ville",
+     "dit": "ourou ta"
+    },
+    {
+     "su": "e2-še3",
+     "fr": "vers la maison",
+     "dit": "é ché"
+    },
+    {
+     "su": "ud-gin7",
+     "fr": "comme le jour",
+     "dit": "oud guine"
+    },
+    {
+     "su": "e2 lugal-la",
+     "fr": "la maison du roi",
+     "dit": "é lougala"
+    },
+    {
+     "su": "lugal kalam-ma",
+     "fr": "le roi du Pays",
+     "dit": "lougal kalama"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "e2 lugal-la",
+     "mot": [
+      "maison",
+      "du roi"
+     ],
+     "fr": "la maison du roi (le palais)",
+     "dit": "é lougala",
+     "source": "attesté"
+    },
+    {
+     "su": "lugal kalam-ma",
+     "mot": [
+      "roi",
+      "du Pays"
+     ],
+     "fr": "le roi du Pays",
+     "dit": "lougal kalama",
+     "source": "attesté"
+    },
+    {
+     "su": "ud-gin7",
+     "mot": [
+      "comme le jour"
+     ],
+     "fr": "comme le jour",
+     "dit": "oud guine",
+     "source": "attesté"
+    },
+    {
+     "su": "uru-ta",
+     "mot": [
+      "depuis la ville"
+     ],
+     "fr": "depuis la ville",
+     "dit": "ourou ta",
+     "source": "composé"
+    },
+    {
+     "su": "dumu lugal-la-ra",
+     "mot": [
+      "fils",
+      "pour (celui) du roi"
+     ],
+     "fr": "pour le fils du roi",
+     "dit": "doumou lougala ra",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire -ta ?",
+     "choix": [
+      "avec",
+      "depuis",
+      "vers"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quelle terminaison veut dire « avec » ?",
+     "choix": [
+      "-da",
+      "-ra",
+      "-gin7"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire e2-še3 ?",
+     "choix": [
+      "comme une maison",
+      "vers la maison",
+      "dans la maison"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que marque -e dans lugal-e ?",
+     "choix": [
+      "le pluriel",
+      "le roi est celui qui agit",
+      "la maison du roi"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Pourquoi écrit-on lugal-la ?",
+     "choix": [
+      "cela veut dire « mon roi »",
+      "le a de -ak suit un l, et le k ne se voit pas",
+      "c'est un pluriel"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "la maison du roi",
+     "morceaux": [
+      "e2",
+      "lugal-la"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "le roi du Pays",
+     "morceaux": [
+      "lugal",
+      "kalam-ma"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "pour le roi",
+     "su": "lugal-ra"
+    },
+    {
+     "type": "ecrire",
+     "fr": "dans la maison",
+     "su": "e2-a"
+    },
+    {
+     "type": "ecrire",
+     "fr": "comme le jour",
+     "su": "ud-gin7"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal kalam-ma",
+     "dit": "lougal kalama",
+     "fr": "le roi du Pays"
+    },
+    {
+     "type": "ecouter",
+     "su": "uru-ta",
+     "dit": "ourou ta",
+     "fr": "depuis la ville"
+    }
+   ]
+  }
+ ]
+}

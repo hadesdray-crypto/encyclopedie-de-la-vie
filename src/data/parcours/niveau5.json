@@ -1,0 +1,802 @@
+{
+ "niveau": 5,
+ "titre": "Le verbe II : pour qui, avec qui, vers où",
+ "lecons": [
+  {
+   "id": "5-1",
+   "titre": "À lui, à elle : -na-",
+   "explication": [
+    "Le verbe sumérien peut dire pour qui on agit. Il le dit avec un petit morceau placé avant la racine (la partie qui porte le sens).",
+    "-na- veut dire « à lui », « à elle » ou « pour lui, pour elle ». Il s'agit toujours d'une personne ou d'un dieu.",
+    "Il suit souvent mu- : mu-na-du3, « il a construit pour lui ». Le nom de la personne porte alors le datif -ra. Après une voyelle, -ra s'écrit souvent -r.",
+    "La formule la plus célèbre des rois est e2-a-ni mu-na-du3 : « il lui a construit son temple ».",
+    "Pour dire « il a donné à lui », on trouve mu-na-an-šum2. Le petit n avant la racine désigne celui qui agit. Les scribes ne l'écrivent pas toujours."
+   ],
+   "signes": [
+    {
+     "lu": "na",
+     "sens": "partie de -na- (à lui) ; pierre"
+    },
+    {
+     "lu": "ni",
+     "sens": "partie de -a-ni (son)"
+    },
+    {
+     "lu": "šum2",
+     "sens": "donner"
+    },
+    {
+     "lu": "ru",
+     "sens": "partie de a ru (offrir à un dieu)"
+    },
+    {
+     "lu": "nin",
+     "sens": "dame, maîtresse"
+    },
+    {
+     "lu": "ra",
+     "sens": "marque du datif (à)"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "mu-na-du3",
+     "fr": "il a construit pour lui",
+     "dit": "mounadou"
+    },
+    {
+     "su": "mu-na-an-šum2",
+     "fr": "il le lui a donné",
+     "dit": "mounaanchoum"
+    },
+    {
+     "su": "e2-a-ni",
+     "fr": "sa maison, son temple",
+     "dit": "éani"
+    },
+    {
+     "su": "nin-a-ni",
+     "fr": "sa dame",
+     "dit": "ninani"
+    },
+    {
+     "su": "lugal-a-ni",
+     "fr": "son roi, son maître",
+     "dit": "lougalani"
+    },
+    {
+     "su": "a mu-na-ru",
+     "fr": "il le lui a offert",
+     "dit": "a mounarou"
+    },
+    {
+     "su": "šum2",
+     "fr": "donner",
+     "dit": "choum"
+    },
+    {
+     "su": "nam-ti",
+     "fr": "la vie",
+     "dit": "namti"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "e2-a-ni mu-na-du3",
+     "mot": [
+      "son temple",
+      "il lui a construit"
+     ],
+     "fr": "Il lui a construit son temple.",
+     "dit": "éani mounadou",
+     "source": "attesté"
+    },
+    {
+     "su": "nin-a-ni a mu-na-ru",
+     "mot": [
+      "à sa dame",
+      "en offrande",
+      "il l'a versé"
+     ],
+     "fr": "Il l'a offert à sa dame.",
+     "dit": "ninani a mounarou",
+     "source": "attesté"
+    },
+    {
+     "su": "lugal-ra kug-babbar mu-na-an-šum2",
+     "mot": [
+      "au roi",
+      "l'argent",
+      "il lui a donné"
+     ],
+     "fr": "Il a donné l'argent au roi.",
+     "dit": "lougalra koug babar mounaanchoum",
+     "source": "composé"
+    },
+    {
+     "su": "nam-ti-la-ni-še3 a mu-na-ru",
+     "mot": [
+      "pour sa vie",
+      "en offrande",
+      "il l'a versé"
+     ],
+     "fr": "Il le lui a offert pour sa vie.",
+     "dit": "namtilanichè a mounarou",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire -na- dans le verbe ?",
+     "choix": [
+      "à lui, à elle",
+      "avec eux",
+      "ne… pas",
+      "dans"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "e2-a-ni veut dire :",
+     "choix": [
+      "ma maison",
+      "sa maison",
+      "leur maison"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quel cas porte la personne qui reçoit ?",
+     "choix": [
+      "le datif -ra",
+      "l'ablatif -ta",
+      "l'équatif -gin7"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "a mu-na-ru s'emploie pour :",
+     "choix": [
+      "offrir un objet à un dieu",
+      "boire de l'eau",
+      "partir en voyage"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Il lui a construit son temple.",
+     "morceaux": [
+      "e2-a-ni",
+      "mu-na-du3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Il a donné l'argent au roi.",
+     "morceaux": [
+      "lugal-ra",
+      "kug",
+      "mu-na-an-šum2"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "son temple",
+     "su": "e2-a-ni"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il a construit pour lui",
+     "su": "mu-na-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Il lui a construit son temple.",
+     "su": "e2-a-ni mu-na-du3"
+    },
+    {
+     "type": "ecouter",
+     "su": "e2-a-ni mu-na-du3",
+     "dit": "éani mounadou",
+     "fr": "Il lui a construit son temple."
+    },
+    {
+     "type": "ecouter",
+     "su": "nin-a-ni",
+     "dit": "ninani",
+     "fr": "sa dame"
+    }
+   ]
+  },
+  {
+   "id": "5-2",
+   "titre": "À eux, à moi, à toi",
+   "explication": [
+    "-ne- veut dire « à eux » ou « pour eux ». Il s'agit de personnes ou de dieux.",
+    "Comparez : mu-na-du3, « il a construit pour lui » ; mu-ne-du3, « il a construit pour eux ».",
+    "Pour « à moi », le verbe commence par ma- : ma-an-šum2, « il me l'a donné ».",
+    "Pour « à toi », on emploie mu-ra- : mu-ra-an-šum2, « il te l'a donné ».",
+    "Le nom au pluriel prend -ene, puis le datif : diŋir-re-ne-ra, « aux dieux »."
+   ],
+   "signes": [
+    {
+     "lu": "ne",
+     "sens": "partie de -ne- (à eux)"
+    },
+    {
+     "lu": "ma",
+     "sens": "partie de ma- (à moi)"
+    },
+    {
+     "lu": "an",
+     "sens": "ciel ; partie -an- dans le verbe"
+    },
+    {
+     "lu": "diŋir",
+     "sens": "dieu"
+    },
+    {
+     "lu": "mu",
+     "sens": "préfixe du verbe ; nom ; année"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "mu-ne-du3",
+     "fr": "il a construit pour eux",
+     "dit": "mounédou"
+    },
+    {
+     "su": "mu-ne-an-šum2",
+     "fr": "il le leur a donné",
+     "dit": "mounéanchoum"
+    },
+    {
+     "su": "ma-an-šum2",
+     "fr": "il me l'a donné",
+     "dit": "maanchoum"
+    },
+    {
+     "su": "mu-ra-an-šum2",
+     "fr": "il te l'a donné",
+     "dit": "mouraanchoum"
+    },
+    {
+     "su": "diŋir-re-ne",
+     "fr": "les dieux",
+     "dit": "dinguirréné"
+    },
+    {
+     "su": "ninda",
+     "fr": "pain",
+     "dit": "ninnda"
+    },
+    {
+     "su": "kaš",
+     "fr": "bière",
+     "dit": "kach"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "diŋir-re-ne-ra e2 mu-ne-du3",
+     "mot": [
+      "aux dieux",
+      "un temple",
+      "il leur a construit"
+     ],
+     "fr": "Il a construit un temple pour les dieux.",
+     "dit": "dinguirrénéra é mounédou",
+     "source": "composé"
+    },
+    {
+     "su": "lugal-e ninda ma-an-šum2",
+     "mot": [
+      "le roi",
+      "du pain",
+      "il m'a donné"
+     ],
+     "fr": "Le roi m'a donné du pain.",
+     "dit": "lougalé ninnda maanchoum",
+     "source": "composé"
+    },
+    {
+     "su": "ama-ŋu10 kaš mu-ra-an-šum2",
+     "mot": [
+      "ma mère",
+      "de la bière",
+      "elle t'a donné"
+     ],
+     "fr": "Ma mère t'a donné de la bière.",
+     "dit": "amangou kach mouraanchoum",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire -ne- dans le verbe ?",
+     "choix": [
+      "à eux",
+      "à moi",
+      "à toi"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "ma-an-šum2 veut dire :",
+     "choix": [
+      "il me l'a donné",
+      "il te l'a donné",
+      "il leur a donné"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Comment dit-on « il a construit pour eux » ?",
+     "choix": [
+      "mu-na-du3",
+      "mu-ne-du3",
+      "mu-ra-du3"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "diŋir-re-ne veut dire :",
+     "choix": [
+      "le dieu",
+      "les dieux",
+      "la déesse"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "Le roi m'a donné du pain.",
+     "morceaux": [
+      "lugal-e",
+      "ninda",
+      "ma-an-šum2"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Il a construit un temple pour les dieux.",
+     "morceaux": [
+      "diŋir-re-ne-ra",
+      "e2",
+      "mu-ne-du3"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il a construit pour eux",
+     "su": "mu-ne-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il me l'a donné",
+     "su": "ma-an-šum2"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal-e ninda ma-an-šum2",
+     "dit": "lougalé ninnda maanchoum",
+     "fr": "Le roi m'a donné du pain."
+    },
+    {
+     "type": "ecouter",
+     "su": "diŋir-re-ne",
+     "dit": "dinguirréné",
+     "fr": "les dieux"
+    }
+   ]
+  },
+  {
+   "id": "5-3",
+   "titre": "Avec et vers : -da- et -ši-",
+   "explication": [
+    "-da- dans le verbe veut dire « avec ». C'est le même morceau que le comitatif -da collé au nom.",
+    "Le verbe reprend souvent ce que le nom annonce : lugal-da … i3-da-tuš, « il s'est assis avec le roi ». Ici, in-da- veut dire « avec lui, avec elle ».",
+    "-ši- veut dire « vers ». Il répond au terminatif -še3 collé au nom.",
+    "Une expression très courante est igi … bar, « regarder » (mot à mot : ouvrir l'œil).",
+    "igi mu-ši-in-bar veut dire « il (ou elle) a regardé vers lui (ou vers elle) »."
+   ],
+   "signes": [
+    {
+     "lu": "da",
+     "sens": "partie de -da- (avec)"
+    },
+    {
+     "lu": "ši",
+     "sens": "partie de -ši- (vers)"
+    },
+    {
+     "lu": "igi",
+     "sens": "œil"
+    },
+    {
+     "lu": "bar",
+     "sens": "ouvrir, dans igi bar (regarder)"
+    },
+    {
+     "lu": "tuš",
+     "sens": "s'asseoir, habiter"
+    },
+    {
+     "lu": "ŋen",
+     "sens": "aller"
+    },
+    {
+     "lu": "in",
+     "sens": "partie in- au début du verbe"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "i3-da-tuš",
+     "fr": "il s'est assis avec lui",
+     "dit": "inedatouch"
+    },
+    {
+     "su": "igi",
+     "fr": "œil",
+     "dit": "igui"
+    },
+    {
+     "su": "igi mu-ši-in-bar",
+     "fr": "il a regardé vers lui",
+     "dit": "igui mouchiinebar"
+    },
+    {
+     "su": "i3-ši-ŋen",
+     "fr": "il est allé vers lui",
+     "dit": "inechinguène"
+    },
+    {
+     "su": "tuš",
+     "fr": "s'asseoir, habiter",
+     "dit": "touch"
+    },
+    {
+     "su": "ŋen",
+     "fr": "aller",
+     "dit": "nguène"
+    },
+    {
+     "su": "dumu",
+     "fr": "enfant",
+     "dit": "doumou"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "dumu ama-da i3-da-tuš",
+     "mot": [
+      "l'enfant",
+      "avec la mère",
+      "il s'est assis avec elle"
+     ],
+     "fr": "L'enfant s'est assis avec sa mère.",
+     "dit": "doumou amada inedatouch",
+     "source": "composé"
+    },
+    {
+     "su": "igi mu-ši-in-bar",
+     "mot": [
+      "l'œil",
+      "il a ouvert vers lui"
+     ],
+     "fr": "Il a regardé vers lui.",
+     "dit": "igui mouchiinebar",
+     "source": "attesté"
+    },
+    {
+     "su": "lu2 lugal-še3 i3-ši-ŋen",
+     "mot": [
+      "l'homme",
+      "vers le roi",
+      "il est allé vers lui"
+     ],
+     "fr": "L'homme est allé vers le roi.",
+     "dit": "lou lougalchè inechinguène",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire -da- ?",
+     "choix": [
+      "avec",
+      "vers",
+      "sans",
+      "dans"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire -ši- ?",
+     "choix": [
+      "avec",
+      "vers",
+      "depuis"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "igi … bar veut dire :",
+     "choix": [
+      "dormir",
+      "regarder",
+      "construire"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Quel cas du nom va avec -ši- ?",
+     "choix": [
+      "le terminatif -še3",
+      "le génitif -ak",
+      "l'ergatif -e"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "L'enfant s'est assis avec sa mère.",
+     "morceaux": [
+      "dumu",
+      "ama-da",
+      "i3-da-tuš"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "L'homme est allé vers le roi.",
+     "morceaux": [
+      "lu2",
+      "lugal-še3",
+      "i3-ši-ŋen"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "il s'est assis avec lui",
+     "su": "i3-da-tuš"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il est allé vers lui",
+     "su": "i3-ši-ŋen"
+    },
+    {
+     "type": "ecouter",
+     "su": "igi mu-ši-in-bar",
+     "dit": "igui mouchiinebar",
+     "fr": "Il a regardé vers lui."
+    },
+    {
+     "type": "ecouter",
+     "su": "i3-da-tuš",
+     "dit": "inedatouch",
+     "fr": "Il s'est assis avec lui."
+    }
+   ]
+  },
+  {
+   "id": "5-4",
+   "titre": "Dans, là : -ni-, et les grandes formules",
+   "explication": [
+    "-ni- dans le verbe veut dire « là » ou « dedans ». Il répond au locatif -a collé au nom.",
+    "Exemple : uru-a e2 mu-ni-du3, « dans la ville, il y a construit un temple ».",
+    "Attention : -a-ni collé à un nom veut dire « son ». -ni- dans le verbe veut dire « là ». La place change le sens.",
+    "Les inscriptions royales suivent un ordre fixe : le dieu, puis « son roi » ou « sa dame », puis le roi qui agit, puis l'objet, puis le verbe.",
+    "Dans les récits, gu3 mu-na-de2-e veut dire « il lui dit » (mot à mot : il verse la voix vers lui)."
+   ],
+   "signes": [
+    {
+     "lu": "uru",
+     "sens": "ville"
+    },
+    {
+     "lu": "bad3",
+     "sens": "rempart"
+    },
+    {
+     "lu": "gu3",
+     "sens": "voix"
+    },
+    {
+     "lu": "de2",
+     "sens": "verser"
+    },
+    {
+     "lu": "e",
+     "sens": "partie finale -e du verbe"
+    },
+    {
+     "lu": "a",
+     "sens": "eau ; marque du locatif (dans)"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "mu-ni-du3",
+     "fr": "il a construit là",
+     "dit": "mounidou"
+    },
+    {
+     "su": "uru-a",
+     "fr": "dans la ville",
+     "dit": "ouroua"
+    },
+    {
+     "su": "bad3",
+     "fr": "rempart",
+     "dit": "bad"
+    },
+    {
+     "su": "bad3-bi",
+     "fr": "son rempart (d'une chose)",
+     "dit": "badbi"
+    },
+    {
+     "su": "gu3 mu-na-de2-e",
+     "fr": "il lui dit",
+     "dit": "gou mounadéé"
+    },
+    {
+     "su": "ur-saŋ",
+     "fr": "héros",
+     "dit": "oursang"
+    },
+    {
+     "su": "kal-ga",
+     "fr": "fort, puissant",
+     "dit": "kalga"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "uru-a e2 mu-ni-du3",
+     "mot": [
+      "dans la ville",
+      "un temple",
+      "il y a construit"
+     ],
+     "fr": "Il a construit un temple dans la ville.",
+     "dit": "ouroua é mounidou",
+     "source": "composé"
+    },
+    {
+     "su": "bad3-bi mu-na-du3",
+     "mot": [
+      "son rempart",
+      "il lui a construit"
+     ],
+     "fr": "Il lui a construit son rempart.",
+     "dit": "badbi mounadou",
+     "source": "attesté"
+    },
+    {
+     "su": "gu3 mu-na-de2-e",
+     "mot": [
+      "la voix",
+      "il la verse vers lui"
+     ],
+     "fr": "Il lui dit.",
+     "dit": "gou mounadéé",
+     "source": "attesté"
+    },
+    {
+     "su": "{d}nin-ŋir2-su lugal-a-ni",
+     "mot": [
+      "(au dieu) Ningirsu",
+      "son maître"
+     ],
+     "fr": "Pour Ningirsu, son maître.",
+     "dit": "ninnguirsou lougalani",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Dans le verbe, -ni- veut dire :",
+     "choix": [
+      "son",
+      "là, dedans",
+      "ne… pas"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "gu3 mu-na-de2-e veut dire :",
+     "choix": [
+      "il lui dit",
+      "il lui construit",
+      "il lui donne"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "bad3 veut dire :",
+     "choix": [
+      "rempart",
+      "rivière",
+      "champ"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Dans une inscription, que trouve-t-on souvent à la fin ?",
+     "choix": [
+      "le verbe",
+      "le nom du dieu",
+      "le mot « roi »"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Il a construit un temple dans la ville.",
+     "morceaux": [
+      "uru-a",
+      "e2",
+      "mu-ni-du3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Il lui a construit son rempart.",
+     "morceaux": [
+      "bad3-bi",
+      "mu-na-du3"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "dans la ville",
+     "su": "uru-a"
+    },
+    {
+     "type": "ecrire",
+     "fr": "il a construit là",
+     "su": "mu-ni-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Il lui dit.",
+     "su": "gu3 mu-na-de2-e"
+    },
+    {
+     "type": "ecouter",
+     "su": "bad3-bi mu-na-du3",
+     "dit": "badbi mounadou",
+     "fr": "Il lui a construit son rempart."
+    },
+    {
+     "type": "ecouter",
+     "su": "gu3 mu-na-de2-e",
+     "dit": "gou mounadéé",
+     "fr": "Il lui dit."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,765 @@
+{
+ "niveau": 8,
+ "titre": "Lire de vrais textes",
+ "lecons": [
+  {
+   "id": "8-1",
+   "titre": "Les inscriptions des rois",
+   "explication": [
+    "Les rois faisaient écrire des inscriptions sur des briques, des statues et des clous d'argile.",
+    "L'ordre est souvent le même : le dieu, « son roi » ou « sa dame », le nom du souverain, son titre, puis ce qu'il a construit.",
+    "Ur-Nammu était roi d'Ur vers 2100 avant notre ère. Gudea dirigeait la ville de Lagash à peu près à la même époque.",
+    "Dans lugal uri5{ki}-ma-ke4, on lit « roi d'Ur » suivi de -e : tout le groupe est celui qui agit. Le génitif et l'ergatif se collent en -ke4.",
+    "Le verbe mu-na-du3 veut dire « il a construit pour lui » (ou pour elle)."
+   ],
+   "signes": [
+    {
+     "lu": "nita",
+     "sens": "homme, mâle"
+    },
+    {
+     "lu": "kal",
+     "sens": "fort, puissant"
+    },
+    {
+     "lu": "bad3",
+     "sens": "rempart"
+    },
+    {
+     "lu": "ur",
+     "sens": "chien ; guerrier (dans des noms)"
+    },
+    {
+     "lu": "de2",
+     "sens": "verser"
+    },
+    {
+     "lu": "ŋir2",
+     "sens": "couteau, poignard"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "ur-{d}namma",
+     "fr": "Ur-Nammu (roi d'Ur)",
+     "dit": "ournamma"
+    },
+    {
+     "su": "gu3-de2-a",
+     "fr": "Gudea (prince de Lagash)",
+     "dit": "goudéa"
+    },
+    {
+     "su": "ensi2",
+     "fr": "gouverneur, prince",
+     "dit": "énnsi"
+    },
+    {
+     "su": "nita kal-ga",
+     "fr": "homme fort",
+     "dit": "nita kalga"
+    },
+    {
+     "su": "ur-saŋ",
+     "fr": "héros",
+     "dit": "oursang"
+    },
+    {
+     "su": "bad3",
+     "fr": "rempart",
+     "dit": "bad"
+    },
+    {
+     "su": "ki-en-gi ki-uri",
+     "fr": "Sumer et Akkad",
+     "dit": "kiènegui kiouri"
+    },
+    {
+     "su": "nin",
+     "fr": "dame, reine",
+     "dit": "nine"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "{d}nanna lugal-a-ni",
+     "mot": [
+      "le dieu Nanna",
+      "son roi"
+     ],
+     "fr": "pour Nanna, son roi",
+     "dit": "nanna lougalani",
+     "source": "attesté"
+    },
+    {
+     "su": "ur-{d}namma lugal uri5{ki}-ma-ke4",
+     "mot": [
+      "Ur-Nammu",
+      "roi",
+      "d'Ur (qui agit)"
+     ],
+     "fr": "Ur-Nammu, roi d'Ur,",
+     "dit": "ournamma lougal ourimakè",
+     "source": "attesté"
+    },
+    {
+     "su": "e2-a-ni mu-na-du3",
+     "mot": [
+      "sa maison",
+      "il a construit pour lui"
+     ],
+     "fr": "il a construit son temple.",
+     "dit": "éani mounadou",
+     "source": "attesté"
+    },
+    {
+     "su": "lugal ki-en-gi ki-uri",
+     "mot": [
+      "roi",
+      "de Sumer",
+      "et d'Akkad"
+     ],
+     "fr": "roi de Sumer et d'Akkad",
+     "dit": "lougal kiènegui kiouri",
+     "source": "attesté"
+    },
+    {
+     "su": "bad3 uri5{ki}-ma mu-na-du3",
+     "mot": [
+      "le rempart",
+      "d'Ur",
+      "il a construit pour lui"
+     ],
+     "fr": "Il a construit pour lui le rempart d'Ur.",
+     "dit": "bad ourima mounadou",
+     "source": "attesté"
+    },
+    {
+     "su": "gu3-de2-a ensi2 lagaš{ki}-ke4",
+     "mot": [
+      "Gudea",
+      "prince",
+      "de Lagash (qui agit)"
+     ],
+     "fr": "Gudea, prince de Lagash,",
+     "dit": "goudéa énnsi lagachkè",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire e2-a-ni mu-na-du3 ?",
+     "choix": [
+      "il a construit son temple pour lui",
+      "il a détruit sa maison",
+      "sa maison est grande"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Qui était Gudea ?",
+     "choix": [
+      "un prince de Lagash",
+      "un dieu du Soleil",
+      "un scribe d'Uruk"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire lugal ki-en-gi ki-uri ?",
+     "choix": [
+      "roi d'Ur et d'Uruk",
+      "roi de Sumer et d'Akkad",
+      "roi du ciel et de la terre"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "ordre",
+     "fr": "Ur-Nammu, roi d'Ur, a construit son temple.",
+     "morceaux": [
+      "ur-{d}namma",
+      "lugal",
+      "uri5{ki}-ma-ke4",
+      "e2-a-ni",
+      "mu-na-du3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "pour Nanna, son roi",
+     "morceaux": [
+      "{d}nanna",
+      "lugal-a-ni"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "son temple, il l'a construit pour lui",
+     "su": "e2-a-ni mu-na-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "son roi",
+     "su": "lugal-a-ni"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal uri5{ki}-ma",
+     "dit": "lougal ourima",
+     "fr": "le roi d'Ur"
+    },
+    {
+     "type": "ecouter",
+     "su": "gu3-de2-a ensi2 lagaš{ki}-ke4",
+     "dit": "goudéa énnsi lagachkè",
+     "fr": "Gudea, prince de Lagash,"
+    }
+   ]
+  },
+  {
+   "id": "8-2",
+   "titre": "Les noms d'années",
+   "explication": [
+    "Les Sumériens ne numérotaient pas les années. Chaque année recevait un nom tiré d'un grand événement.",
+    "Ce nom commence par mu, « année ». Puis vient l'événement : un nouveau roi, une ville détruite, un objet sacré fabriqué.",
+    "ba-ḫul veut dire « a été détruite ». mu-ḫul, avec un roi marqué par -e, veut dire « il a détruit ».",
+    "ba-dim2 veut dire « a été fabriqué ».",
+    "Ces noms servaient à dater les contrats et les comptes. Ils nous aident aujourd'hui à retrouver l'ordre des événements."
+   ],
+   "signes": [
+    {
+     "lu": "ḫul",
+     "sens": "détruire ; mauvais"
+    },
+    {
+     "lu": "dim2",
+     "sens": "fabriquer"
+    },
+    {
+     "lu": "gu",
+     "sens": "son « gou » ; fil"
+    },
+    {
+     "lu": "za",
+     "sens": "son « za »"
+    },
+    {
+     "lu": "amar",
+     "sens": "veau, petit"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "mu",
+     "fr": "année ; nom",
+     "dit": "mou"
+    },
+    {
+     "su": "ḫul",
+     "fr": "détruire",
+     "dit": "khoul"
+    },
+    {
+     "su": "dim2",
+     "fr": "fabriquer",
+     "dit": "dime"
+    },
+    {
+     "su": "{ŋiš}gu-za",
+     "fr": "trône, siège",
+     "dit": "gouza"
+    },
+    {
+     "su": "{d}amar-{d}suen",
+     "fr": "Amar-Suen (roi d'Ur)",
+     "dit": "amarsouène"
+    },
+    {
+     "su": "an-ša-an{ki}",
+     "fr": "la ville d'Anshan",
+     "dit": "annchane"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "mu {d}amar-{d}suen lugal",
+     "mot": [
+      "année",
+      "Amar-Suen",
+      "roi"
+     ],
+     "fr": "année où Amar-Suen est devenu roi",
+     "dit": "mou amarsouène lougal",
+     "source": "attesté"
+    },
+    {
+     "su": "mu an-ša-an{ki} ba-ḫul",
+     "mot": [
+      "année",
+      "Anshan",
+      "a été détruite"
+     ],
+     "fr": "année où Anshan a été détruite",
+     "dit": "mou annchane bakhoul",
+     "source": "attesté"
+    },
+    {
+     "su": "mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-ḫul",
+     "mot": [
+      "année",
+      "Amar-Suen",
+      "le roi (qui agit)",
+      "Urbilum",
+      "il a détruit"
+     ],
+     "fr": "année où le roi Amar-Suen a détruit Urbilum",
+     "dit": "mou amarsouène lougalé ourbiloume moukhoul",
+     "source": "attesté"
+    },
+    {
+     "su": "mu si-mu-ru-um{ki} ba-ḫul",
+     "mot": [
+      "année",
+      "Simurrum",
+      "a été détruite"
+     ],
+     "fr": "année où Simurrum a été détruite",
+     "dit": "mou simouroume bakhoul",
+     "source": "attesté"
+    },
+    {
+     "su": "mu e2 ba-du3",
+     "mot": [
+      "année",
+      "le temple",
+      "a été construit"
+     ],
+     "fr": "année où le temple a été construit",
+     "dit": "mou é badou",
+     "source": "composé"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Comment les Sumériens désignaient-ils une année ?",
+     "choix": [
+      "par un événement",
+      "par un numéro depuis l'an 1",
+      "par le nom d'une étoile"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire ba-ḫul ?",
+     "choix": [
+      "a été construit",
+      "a été détruit",
+      "a été écrit"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Par quel mot commence un nom d'année ?",
+     "choix": [
+      "mu",
+      "ud",
+      "iti"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "année où Anshan a été détruite",
+     "morceaux": [
+      "mu",
+      "an-ša-an{ki}",
+      "ba-ḫul"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "année où Amar-Suen est devenu roi",
+     "morceaux": [
+      "mu",
+      "{d}amar-{d}suen",
+      "lugal"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "année où le temple a été construit",
+     "su": "mu e2 ba-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "trône",
+     "su": "{ŋiš}gu-za"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu an-ša-an{ki} ba-ḫul",
+     "dit": "mou annchane bakhoul",
+     "fr": "année où Anshan a été détruite"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu {d}amar-{d}suen lugal",
+     "dit": "mou amarsouène lougal",
+     "fr": "année où Amar-Suen est devenu roi"
+    }
+   ]
+  },
+  {
+   "id": "8-3",
+   "titre": "Gilgamesh : les trois premiers vers",
+   "explication": [
+    "Voici le début du poème « Gilgamesh, Enkidu et le monde d'en bas ». Tu vas le lire en sumérien.",
+    "Chaque vers suit le même moule : un mot de temps, re-a, puis le même mot avec « lointain », puis re-a.",
+    "re-a veut dire ici « en ce… -là ». ud re-a signifie « en ce jour-là », et en français : « en ces jours-là ».",
+    "Les trois mots de temps montent comme un refrain : ud (jour), ŋi6 (nuit), mu (année). C'est la façon sumérienne de dire « il y a très longtemps ».",
+    "Attention : le signe re est le même que le signe ri. Le signe ra2 est le même que du, « aller »."
+   ],
+   "signes": [
+    {
+     "lu": "re",
+     "sens": "ce…-là (même signe que ri)"
+    },
+    {
+     "lu": "su3",
+     "sens": "lointain"
+    },
+    {
+     "lu": "ra2",
+     "sens": "son « ra » (même signe que du)"
+    },
+    {
+     "lu": "ŋi6",
+     "sens": "nuit"
+    },
+    {
+     "lu": "ba9",
+     "sens": "reculé, avec ra2"
+    }
+   ],
+   "vocabulaire": [
+    {
+     "su": "ud",
+     "fr": "jour",
+     "dit": "oud"
+    },
+    {
+     "su": "ŋi6",
+     "fr": "nuit",
+     "dit": "ngui"
+    },
+    {
+     "su": "mu",
+     "fr": "année",
+     "dit": "mou"
+    },
+    {
+     "su": "re-a",
+     "fr": "en ce…-là",
+     "dit": "réa"
+    },
+    {
+     "su": "su3-ra2",
+     "fr": "lointain",
+     "dit": "soura"
+    },
+    {
+     "su": "ba9-ra2",
+     "fr": "reculé",
+     "dit": "bara"
+    }
+   ],
+   "exemples": [
+    {
+     "su": "ud re-a ud su3-ra2 re-a",
+     "mot": [
+      "jour",
+      "en ce…-là",
+      "jour",
+      "lointain",
+      "en ce…-là"
+     ],
+     "fr": "En ces jours-là, en ces jours lointains,",
+     "dit": "oud réa oud soura réa",
+     "source": "attesté"
+    },
+    {
+     "su": "ŋi6 re-a ŋi6 ba9-ra2 re-a",
+     "mot": [
+      "nuit",
+      "en ce…-là",
+      "nuit",
+      "reculée",
+      "en ce…-là"
+     ],
+     "fr": "en ces nuits-là, en ces nuits reculées,",
+     "dit": "ngui réa ngui bara réa",
+     "source": "attesté"
+    },
+    {
+     "su": "mu re-a mu su3-ra2 re-a",
+     "mot": [
+      "année",
+      "en ce…-là",
+      "année",
+      "lointaine",
+      "en ce…-là"
+     ],
+     "fr": "en ces années-là, en ces années lointaines,",
+     "dit": "mou réa mou soura réa",
+     "source": "attesté"
+    }
+   ],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire ŋi6 ?",
+     "choix": [
+      "jour",
+      "nuit",
+      "année"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire su3-ra2 ?",
+     "choix": [
+      "lointain",
+      "brillant",
+      "royal"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Quel est l'ordre des mots de temps dans le poème ?",
+     "choix": [
+      "jour, nuit, année",
+      "nuit, jour, année",
+      "année, jour, nuit"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "En ces jours-là, en ces jours lointains,",
+     "morceaux": [
+      "ud",
+      "re-a",
+      "ud",
+      "su3-ra2",
+      "re-a"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "en ces nuits-là, en ces nuits reculées,",
+     "morceaux": [
+      "ŋi6",
+      "re-a",
+      "ŋi6",
+      "ba9-ra2",
+      "re-a"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "en ce jour-là",
+     "su": "ud re-a"
+    },
+    {
+     "type": "ecrire",
+     "fr": "jour lointain",
+     "su": "ud su3-ra2"
+    },
+    {
+     "type": "ecouter",
+     "su": "ud re-a ud su3-ra2 re-a",
+     "dit": "oud réa oud soura réa",
+     "fr": "En ces jours-là, en ces jours lointains,"
+    },
+    {
+     "type": "ecouter",
+     "su": "ŋi6 re-a ŋi6 ba9-ra2 re-a",
+     "dit": "ngui réa ngui bara réa",
+     "fr": "en ces nuits-là, en ces nuits reculées,"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu re-a mu su3-ra2 re-a",
+     "dit": "mou réa mou soura réa",
+     "fr": "en ces années-là, en ces années lointaines,"
+    }
+   ]
+  },
+  {
+   "id": "8-4",
+   "titre": "Examen final",
+   "explication": [
+    "Voici l'examen final. Il mélange tout le parcours : lire, écrire, écouter et dire.",
+    "Prends ton temps. Lis chaque mot à voix haute avant de répondre.",
+    "Si tu te trompes, recommence : les apprentis scribes recopiaient eux aussi leurs exercices."
+   ],
+   "signes": [],
+   "vocabulaire": [],
+   "exemples": [],
+   "exercices": [
+    {
+     "type": "choix",
+     "q": "Que veut dire lugal-e e2 mu-du3 ?",
+     "choix": [
+      "Le roi a construit la maison.",
+      "La maison du roi est grande.",
+      "Le roi est dans la maison."
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire e2-zu ?",
+     "choix": [
+      "ma maison",
+      "ta maison",
+      "sa maison"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire kur-ta ?",
+     "choix": [
+      "vers la montagne",
+      "dans la montagne",
+      "depuis la montagne"
+     ],
+     "bonne": 2
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire lugal-me-en ?",
+     "choix": [
+      "je suis roi (ou tu es roi)",
+      "ils sont rois",
+      "le roi n'est pas là"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "choix",
+     "q": "Combien vaut le signe u, le chevron ?",
+     "choix": [
+      "1",
+      "10",
+      "60"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Lequel est un déterminatif de lieu ?",
+     "choix": [
+      "{d}",
+      "{ki}",
+      "{ŋiš}"
+     ],
+     "bonne": 1
+    },
+    {
+     "type": "choix",
+     "q": "Que veut dire a-ba ?",
+     "choix": [
+      "qui",
+      "où",
+      "quand"
+     ],
+     "bonne": 0
+    },
+    {
+     "type": "ordre",
+     "fr": "Le scribe a écrit la tablette.",
+     "morceaux": [
+      "dub-sar-e",
+      "dub",
+      "in-sar"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "Ur-Nammu, roi d'Ur, a construit son temple.",
+     "morceaux": [
+      "ur-{d}namma",
+      "lugal",
+      "uri5{ki}-ma-ke4",
+      "e2-a-ni",
+      "mu-na-du3"
+     ]
+    },
+    {
+     "type": "ordre",
+     "fr": "année où Simurrum a été détruite",
+     "morceaux": [
+      "mu",
+      "si-mu-ru-um{ki}",
+      "ba-ḫul"
+     ]
+    },
+    {
+     "type": "ecrire",
+     "fr": "le roi du Pays",
+     "su": "lugal kalam-ma"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Je suis scribe.",
+     "su": "dub-sar-me-en"
+    },
+    {
+     "type": "ecrire",
+     "fr": "Il a construit son temple pour lui.",
+     "su": "e2-a-ni mu-na-du3"
+    },
+    {
+     "type": "ecrire",
+     "fr": "mon nom",
+     "su": "mu-ŋu10"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu-zu a-na-am3",
+     "dit": "mouzou anaame",
+     "fr": "Quel est ton nom ?"
+    },
+    {
+     "type": "ecouter",
+     "su": "lugal ki-en-gi ki-uri",
+     "dit": "lougal kiènegui kiouri",
+     "fr": "roi de Sumer et d'Akkad"
+    },
+    {
+     "type": "ecouter",
+     "su": "ud re-a ud su3-ra2 re-a",
+     "dit": "oud réa oud soura réa",
+     "fr": "En ces jours-là, en ces jours lointains,"
+    },
+    {
+     "type": "ecouter",
+     "su": "mu re-a mu su3-ra2 re-a",
+     "dit": "mou réa mou soura réa",
+     "fr": "en ces années-là, en ces années lointaines,"
+    }
+   ]
+  }
+ ]
+}
