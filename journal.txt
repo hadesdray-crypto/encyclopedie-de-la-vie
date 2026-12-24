@@ -1,0 +1,12 @@
+etcsri: OK https://oracc.museum.upenn.edu/json/etcsri.zip
+etcsri: 1456 textes, 16949 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
+epsd2/royal: OK https://oracc.museum.upenn.edu/json/epsd2-royal.zip
+epsd2/royal: 1867 textes, 27122 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
+dcclt: OK https://oracc.museum.upenn.edu/json/dcclt.zip
+dcclt: 4170 textes, 162484 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
+epsd2/praxis: OK https://oracc.museum.upenn.edu/json/epsd2-praxis.zip
+epsd2/praxis: 244 textes, 8212 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
+epsd2/earlylit: OK https://oracc.museum.upenn.edu/json/epsd2-earlylit.zip
+epsd2/earlylit: 37 textes, 2061 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
+rimanum: OK https://oracc.museum.upenn.edu/json/rimanum.zip
+rimanum: 338 textes, 4194 lignes ; licence lue : {"license": "This data is released under the CC0 license"}
