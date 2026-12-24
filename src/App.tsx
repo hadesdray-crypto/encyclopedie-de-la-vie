@@ -4,6 +4,7 @@ import { TabletteArgile } from "./Argile";
 import { Apprendre } from "./Apprendre";
 import { Bibliotheque, TabletteBiblio } from "./Bibliotheque";
 import { Traducteur } from "./Traducteur";
+import { GlobeEcran } from "./GlobeEcran";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, useReglages } from "./lib/reglages";
@@ -21,7 +22,7 @@ const FONDS = [
   { id: "fond-babel", nom: "Babel" }, { id: "fond-gizeh", nom: "Gizeh" }, { id: "fond-pierre", nom: "Pierre gravée" },
 ];
 const TITRES: Record<string, string> = {
-  carte: "La carte", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
+  carte: "Le globe", carte2d: "La carte du Proche-Orient", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
   jouer: "Jouer", bibliotheque: "La bibliothèque", traducteur: "Le traducteur", btab: "Tablette", apprendre: "Apprendre le sumérien", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
 };
 
@@ -104,7 +105,8 @@ export function App() {
       )}
       <main ref={zone} className={ecran.e === "accueil" ? "zone accueil-zone" : "zone"}>
         {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide); }} />}
-        {ecran.e === "carte" && <Carte aller={aller} />}
+        {ecran.e === "carte" && <GlobeEcran />}
+        {ecran.e === "carte2d" && <Carte aller={aller} />}
         {ecran.e === "frise" && <Frise aller={aller} />}
         {ecran.e === "epoque" && <FicheEpoque id={ecran.p!} aller={aller} />}
         {ecran.e === "site" && <FicheSite id={ecran.p!} aller={aller} />}
@@ -206,7 +208,7 @@ function Accueil({ aller, onAide }: { aller: (e: string, p?: string) => void; on
       <button className="large pierre" onClick={() => aller("carte")}>
         <img src="img/carte.svg" alt="" className="fond-large" style={{ top: -90 }} />
         <span className="voile-large" />
-        <b>La carte</b><span>Villes et sites, de -13 000 à -539</span>
+        <b>Le globe</b><span>La Terre en 3D et les sites archéologiques du monde</span>
       </button>
       <div className="ronds">
         {[["tablettes", "Tablettes", "medaillon-tablettes"], ["carte", "Cités", "medaillon-cites"], ["frise", "Frise", "medaillon-frise"], ["pourquoi", "Bière ou pain ?", "medaillon-vrais-mots"]].map(([e, l, img]) => (

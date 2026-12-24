@@ -199,7 +199,8 @@ export const QUESTIONS: Question[] = [
 // Le guide : Še, le grain d'orge de Sumer (še = « orge » en sumérien).
 export const AIDE: Record<string, string> = {
   accueil: "Je suis Še, un grain d'orge de Sumer. Ici, choisis où aller : la frise du temps, la carte, les tablettes, les jeux.",
-  carte: "Fais glisser la barre du temps : les villes apparaissent à leur époque. Touche une ville pour lire sa fiche.",
+  carte: "Fais tourner la Terre avec le doigt, zoome avec deux doigts. Touche un site pour y aller : sa fiche, l'époque, la vue du ciel et ce qu'on trouve sur Internet.",
+  carte2d: "Fais glisser la barre du temps : les villes apparaissent à leur époque. Touche une ville pour lire sa fiche.",
   frise: "Toutes les époques, de la toute première à Babylone. Touche une époque pour l'ouvrir.",
   epoque: "La fiche d'une époque, avec une vraie photo, ce qu'il faut savoir et les lieux à voir sur la carte.",
   traducteur: "Écris du sumérien en lettres ou en signes : je donne chaque mot, sa grammaire et une phrase. Ou écris en français pour avoir le sumérien.",

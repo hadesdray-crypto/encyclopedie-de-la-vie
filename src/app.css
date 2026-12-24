@@ -241,3 +241,18 @@ div.brique{pointer-events:none}
 .ligne-biblio .mot .lu{font-size:12px}.ligne-biblio .mot .sens{font-size:12px}
 .ligne-biblio .translit{font-style:italic;font-weight:700;font-size:13px}
 @media (max-width:380px){.vue-double{grid-template-columns:40% 1fr}}
+
+.globe-page{padding-top:0}
+.globe-boite{position:relative;margin:0 -14px}
+.globe-toile{display:block;width:100%;height:58vh;min-height:320px;touch-action:none;user-select:none}
+.globe-boutons{position:absolute;right:10px;top:10px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.globe-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,240,210,.35);background:rgba(255,240,210,.14);color:#fff;font-size:20px;font-weight:800;backdrop-filter:blur(4px)}
+.globe-credit{position:absolute;right:8px;bottom:4px;max-width:50%;font-size:9px;color:rgba(255,255,255,.6);text-align:right;margin:0;pointer-events:none}
+.epoque-encart p{margin:4px 0;font-size:14px}
+.fiche-globe{padding:10px 12px;margin:10px 0}
+.ligne-titre{display:flex;align-items:center;justify-content:space-between;gap:8px}.ligne-titre h2{margin:0}
+.onglets4{grid-template-columns:repeat(4,1fr)}
+.ciel{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--bord)}.ciel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#2A1C10}
+.mire{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #ffde7a;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.wiki img{float:right;width:40%;max-width:180px;border-radius:10px;margin:0 0 6px 8px}
+.wiki p{line-height:1.45}
