@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Entree } from "./Entree";
-import { AIDE, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
+import { TabletteArgile } from "./Argile";
+import { Apprendre } from "./Apprendre";
+import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, useReglages } from "./lib/reglages";
 import { parler, taire } from "./lib/voix";
@@ -18,7 +20,7 @@ const FONDS = [
 ];
 const TITRES: Record<string, string> = {
   carte: "La carte", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
-  jouer: "Jouer", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
+  jouer: "Jouer", apprendre: "Apprendre le sumérien", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
 };
 
 // --- petits morceaux réutilisés ---
@@ -110,6 +112,7 @@ export function App() {
         {ecran.e === "monde" && <Monde />}
         {ecran.e === "pourquoi" && <Pourquoi />}
         {ecran.e === "jouer" && <Jouer />}
+        {ecran.e === "apprendre" && <Apprendre />}
         {ecran.e === "cartes" && <Cartes aller={aller} />}
         {ecran.e === "arbre" && <Arbre aller={aller} />}
         {ecran.e === "aventure" && <Aventure aller={aller} />}
@@ -186,6 +189,10 @@ function Accueil({ aller, onAide }: { aller: (e: string, p?: string) => void; on
         <button className="carte-btn pierre" style={{ background: "#A8572E", color: "#FBF1DE" }} onClick={() => aller("jouer")}><b>Jouer</b><span>Questions et cartes à gagner</span></button>
         <button className="carte-btn pierre" style={{ background: "#1F4E9C", color: "#F4EAD5" }} onClick={() => aller("cartes")}><b>Mes cartes</b><span>{r.cartes.length} carte{r.cartes.length > 1 ? "s" : ""} gagnée{r.cartes.length > 1 ? "s" : ""}</span></button>
       </div>
+      <button className="large pierre apprendre-btn" onClick={() => aller("apprendre")}>
+        <span className="cu-fond">𒀭𒆠𒈗𒂍𒁾</span>
+        <b>Apprendre le sumérien</b><span>Lire, écrire le cunéiforme et le prononcer</span>
+      </button>
       <button className="large pierre" onClick={() => aller("monde")}>
         <img src="img/monde.svg" alt="" className="fond-large" />
         <span className="voile-large" />
@@ -337,9 +344,18 @@ function FicheTablette({ id, aller }: { id: string; aller: (e: string, p?: strin
   const t = TABLETTES.find((x) => x.id === id)!;
   const r = useReglages();
   const fav = r.favoris.includes(t.id);
+  const lignes = t.lignes ? LIGNES[t.lignes] : null;
+  const [voir, setVoir] = useState<"argile" | "photo">(lignes ? "argile" : "photo");
+  const signes = useMemo(() => lignes ? lignes.map((l) => l.mots.flatMap((m) => m.signes.map((x) => x.c))) : [], [lignes]);
   return (
     <div className="page">
-      <Photo id={t.photo} grande />
+      {lignes && (
+        <div className="ligne-boutons">
+          <button className={"puce grande-puce" + (voir === "argile" ? " actif" : "")} onClick={() => setVoir("argile")}>Tablette reconstituée</button>
+          <button className={"puce grande-puce" + (voir === "photo" ? " actif" : "")} onClick={() => setVoir("photo")}>Vraie photo</button>
+        </div>
+      )}
+      {voir === "argile" && lignes ? <><TabletteArgile lignes={signes} graine={t.id.length * 7} titre={t.titre} /><p className="sous">Reconstitution : les vrais signes de ce texte, imprimés dans une argile dessinée. Pas une photo.</p></> : <Photo id={t.photo} grande />}
       <h2>{t.titre}</h2>
       <table className="infos"><tbody>
         <tr><th>Date</th><td>{t.date}</td></tr><tr><th>Trouvée à</th><td>{t.lieu}</td></tr>
@@ -357,40 +373,52 @@ function FicheTablette({ id, aller }: { id: string; aller: (e: string, p?: strin
   );
 }
 
+const MODES = [["signes", "Signes"], ["mot", "Mot à mot"], ["litteral", "Littéral"], ["analyse", "Analyse"]] as const;
 function Lecture({ id }: { id: string }) {
   const t = TABLETTES.find((x) => x.id === id)!;
   const lignes = LIGNES[t.lignes!];
+  const r = useReglages();
+  const mode = (r.lecture as (typeof MODES)[number][0]) || "mot";
   const [vue, setVue] = useState(0);
   const l = lignes[vue];
-  const tout = lignes.map((x) => x.fr).join(" ");
+  const analyse = ANALYSES[t.lignes!]?.[l.n];
   return (
     <div className="page">
       <h2 className="petit-titre">{t.titre}</h2>
+      <div className="ligne-boutons modes">{MODES.map(([m, lab]) => <button key={m} className={"puce grande-puce" + (mode === m ? " actif" : "")} onClick={() => changer({ lecture: m })}>{lab}</button>)}</div>
       <div className="ligne-boutons petits">{lignes.map((x, i) => <button key={i} className={"puce" + (vue === i ? " actif" : "")} onClick={() => setVue(i)}>{x.n}</button>)}</div>
       <div className="lecture pierre-fond">
         <div className="etage-titre">Ligne {l.n}</div>
         <div className="signes-ligne">{l.mots.flatMap((m) => m.signes.map((s) => s.c)).join(" ")}</div>
-        <div className="mots">
-          {l.mots.map((m, i) => (
-            <div key={i} className="mot">
-              <div className="signes">{m.signes.map((s, k) => <span key={k} title={s.n}>{s.c}</span>)}</div>
-              <div className="lu">{m.signes.map((s) => s.l).join("-")}</div>
-              <div className="nom-signe">{m.signes.map((s) => s.n).join(" · ")}</div>
-              <div className="sens">{m.sens}</div>
-            </div>
-          ))}
-        </div>
-        <div className="etage-titre">En français</div>
-        <p className="fr">{l.fr}</p>
+        {mode === "signes" && <>
+          <div className="etage-titre">Lecture des signes</div>
+          <p className="translit">{l.translit}</p>
+          <div className="mots">{l.mots.map((m, i) => <div key={i} className="mot"><div className="signes">{m.signes.map((s, k) => <span key={k}>{s.c}</span>)}</div><div className="lu">{m.signes.map((s) => s.l).join("-")}</div><div className="nom-signe">{m.signes.map((s) => s.n).join(" · ")}</div></div>)}</div>
+        </>}
+        {mode === "mot" && <>
+          <div className="etage-titre">Mot à mot, dans l'ordre sumérien</div>
+          <div className="mots">{l.mots.map((m, i) => <div key={i} className="mot"><div className="signes">{m.signes.map((s, k) => <span key={k}>{s.c}</span>)}</div><div className="lu">{m.t}</div><div className="sens">{m.sens || "?"}</div></div>)}</div>
+        </>}
+        {mode === "litteral" && <>
+          <div className="etage-titre">Traduction littérale</div>
+          <p className="fr">{l.fr}</p>
+          <p className="note">Les mots du texte, remis dans l'ordre français, sans rien ajouter.</p>
+        </>}
+        {mode === "analyse" && <>
+          <div className="etage-titre">Traduction littérale</div>
+          <p className="fr">{l.fr}</p>
+          <div className="etage-titre">Analyse (explication d'aujourd'hui, pas le texte)</div>
+          <p className="analyse">{analyse ?? "Pas d'explication pour cette ligne : elle se comprend telle quelle."}</p>
+        </>}
       </div>
       <div className="ligne-boutons">
         <Pierre onClick={() => setVue(Math.max(0, vue - 1))}>‹ Ligne d'avant</Pierre>
         <Pierre onClick={() => setVue(Math.min(lignes.length - 1, vue + 1))}>Ligne suivante ›</Pierre>
       </div>
-      <BoutonVoix texte={l.fr} />
+      <BoutonVoix texte={mode === "analyse" && analyse ? l.fr + " " + analyse : l.fr} />
       <h3>Tout le passage</h3>
-      <p className="gros">{tout}</p>
-      <p className="source">Lecture : {t.source}. Le « mot à mot » suit l'ordre sumérien ; la phrase française remet les mots dans notre ordre, sans rien ajouter.</p>
+      <p className="gros">{lignes.map((x) => x.fr).join(" ")}</p>
+      <p className="source">Lecture : {t.source}. Traduction faite directement depuis le sumérien, mot par mot. Un mot dont le sens n'est pas connu est écrit « ? ».</p>
     </div>
   );
 }

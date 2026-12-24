@@ -3,9 +3,9 @@
 .theme-argile{--sable:#D9A57E;--pierre:#C99472;--bord:#7E4A2C;--carte:#EFCFB2;--texte:#3A1C0E;--barre:#B98060}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#1A120C;overscroll-behavior:none}
-body{font-family:Nunito,system-ui,sans-serif;font-weight:500}
+body{font-family:Nunito,Cuneiform,system-ui,sans-serif;font-weight:500}
 button{font:inherit;color:inherit;cursor:pointer}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:.4em 0}
+h1,h2,h3{font-family:Fraunces,Cuneiform,Georgia,serif;font-weight:700;margin:.4em 0}
 .appli{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--sable);color:var(--texte);max-width:620px;margin:0 auto}
 .zone{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:170px;-webkit-overflow-scrolling:touch}
 .pierre{background:var(--pierre);border:1px solid var(--bord);border-radius:12px;box-shadow:inset 0 2px 0 rgba(255,250,235,.45),inset 0 -3px 0 rgba(90,60,30,.35),0 3px 5px rgba(70,40,15,.3);padding:10px 14px;font-weight:800}
@@ -157,3 +157,28 @@ div.brique{pointer-events:none}
 @keyframes tombe{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(720px);opacity:0}}
 @keyframes nuage{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.entree *{animation:none!important;transition:none!important}}
+
+.apprendre-btn{background:#3B2616!important;color:#F4E3C0}
+.apprendre-btn b{color:#F7D88A!important}.apprendre-btn span{color:#E9D3A8}
+.cu-fond{position:absolute!important;right:8px;top:6px;font-family:Cuneiform,'Noto Sans Cuneiform',serif;font-size:34px;opacity:.28;max-width:none!important;color:#F7D88A!important;letter-spacing:2px}
+.cu{font-family:Cuneiform,'Noto Sans Cuneiform',serif;font-size:30px;color:#6B3A1E}.theme-nuit .cu{color:#E8B27A}
+.cu.petit{font-size:24px}.cu.geant{font-size:96px;line-height:1.1}
+.grille-apprendre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tuile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;text-align:center}.tuile small{font-weight:600;font-size:12px}
+.fiche-signe{display:flex;gap:12px;align-items:center;padding:10px;margin:8px 0}.fiche-signe p{margin:4px 0}
+.lu{font-style:italic;font-size:18px}
+.tracer{width:100%;max-width:420px;display:block;margin:8px auto;border-radius:16px;border:2px solid var(--bord);touch-action:none;box-shadow:inset 0 0 20px rgba(60,35,10,.4)}
+.bleu-btn{background:var(--lapis);color:#F4EAD5}
+.carte-retourne{width:100%;min-height:240px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.5;padding:16px}
+.phrase{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;margin:8px 0;width:100%}
+.mot-a-mot{font-size:13px;opacity:.8}.fr-ph{font-family:Fraunces,serif;font-size:17px}.phrase small{opacity:.6}
+.grille-signes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.grille-signes .item{align-items:center;font-size:40px}
+.ligne-son{flex-direction:row!important;align-items:center;gap:10px!important}
+.modes{flex-wrap:wrap}
+.translit{font-style:italic;font-weight:800;font-size:16px}
+.analyse{background:rgba(31,78,156,.1);border-left:4px solid var(--lapis);padding:8px 10px;border-radius:6px;line-height:1.45}
+.argile{margin:8px 0}
+.argile-zone{width:100%;max-height:520px;border-radius:12px;background:#2A1C10;padding:10px}
+.argile-zone canvas{display:block;transition:opacity .4s}
+.argile-zoom{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.argile-zoom button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:var(--pierre);font-size:22px;font-weight:800}

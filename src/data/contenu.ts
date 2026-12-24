@@ -230,3 +230,24 @@ export const VOISINS = [
   { id: "egypte", lien: "En contact avec Uruk vers -3300 : objets et motifs échangés. Écriture née à la même époque, chacune de son côté." },
   { id: "indus", lien: "Commerce par la mer avec Sumer vers -2500 à -1900 (les Sumériens l'appelaient Meluhha)." },
 ];
+
+// Mode « Analyse » : explication, à part de la traduction. Ce n'est pas le texte : c'est ce qu'on en comprend aujourd'hui.
+export const ANALYSES: Record<string, Record<number, string>> = {
+  gilgamesh: {
+    1: "Formule d'ouverture : le scribe nous ramène au temps des origines. Répéter « jours, nuits, années » veut dire : il y a très, très longtemps.",
+    4: "Les « choses nécessaires » sont tout ce qu'il faut pour vivre : nourriture, outils, règles. Elles « deviennent visibles » : le monde se met en place.",
+    6: "Le pain fait partie de la création du monde. Pour les Sumériens, manger du pain, c'est vivre en civilisé.",
+    7: "Allumer les fours : la cuisson du pain et de l'argile, signe d'une vie organisée.",
+    8: "Dans la pensée sumérienne, le ciel (An) et la terre (Ki) étaient d'abord collés. Leur séparation ouvre la place au monde.",
+    10: "Le « nom » des humains, c'est leur place dans le monde, voulue par les dieux.",
+  },
+  enheduanna: {
+    1: "Enheduanna s'adresse à Inanna, déesse de l'amour et de la guerre. Les « me » sont les pouvoirs qui font marcher la civilisation : la royauté, l'écriture, les métiers…",
+    2: "An est le dieu du Ciel, Urash la déesse de la Terre : Inanna est aimée du monde entier.",
+    5: "Le chiffre 7 veut dire la totalité : elle a tous les pouvoirs.",
+    7: "Les pouvoirs sont décrits comme des objets qu'on porte : suspendus à la main, serrés contre la poitrine. Elle les possède vraiment.",
+  },
+  shuruppak: {
+    1: "La même ouverture que le récit de Gilgamesh : une formule que tous les scribes connaissaient, comme « il était une fois ».",
+  },
+};
