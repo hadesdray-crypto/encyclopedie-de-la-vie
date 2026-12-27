@@ -4,7 +4,7 @@ export type Conteur = {
   nom: string; titre: string; qui: string; genre: "femme" | "homme" | "enfant";
   image: string; couleur: string;
   hauteur: number; vitesse: number; // réglages de départ (le joueur peut les changer)
-  annonce: string; essai: string; intros: string[]; relances: string[]; fins: string[];
+  annonce: string; essai: string; intros: string[]; relances: string[]; fins: string[]; aie?: string[]; coucou?: string[];
 };
 export const CONTEURS: Conteur[] = [
   {
@@ -14,6 +14,8 @@ export const CONTEURS: Conteur[] = [
     essai: "Approche, voyageur ! Je suis Kubaba. J'ai servi la bière à Kish avant d'en devenir la reine. Assieds-toi, je vais te raconter.",
     intros: ["Approche, voyageur, assieds-toi près du feu.", "Ah, te revoilà ! Pose ton sac, ma bière est fraîche.", "Écoute bien, voyageur, Kubaba va te raconter."],
     relances: ["Et ce n'est pas tout…", "Écoute la suite.", "Tu suis toujours ? Alors continuons.", "Attends, le meilleur arrive."],
+    aie: ["Aïe ! Ma bière ! Tu as tout renversé !", "Hé ! On ne lance pas une reine, voyageur !", "Ouille… Heureusement que j'ai l'habitude des clients agités."],
+    coucou: ["Tu as besoin de quelque chose, voyageur ?", "Oui ? Kubaba t'écoute."],
     fins: ["Voilà ce que je sais. Reviens me voir quand tu veux !", "C'est tout pour cette fois. Ma taverne t'attend.", "Et voilà ! À la tienne, voyageur."],
   },
   {
@@ -23,6 +25,8 @@ export const CONTEURS: Conteur[] = [
     essai: "Je suis Lu-Nanna, scribe d'Ur. Soixante ans que je presse le roseau dans l'argile. Écoute, élève, et retiens.",
     intros: ["Assieds-toi, élève. Ouvre grand les oreilles.", "Le roseau est prêt. Écoute ce qui est écrit.", "Voici ce que disent les tablettes."],
     relances: ["Poursuivons.", "Retiens bien ceci.", "Passons à la ligne suivante.", "Le scribe continue."],
+    aie: ["Par Nisaba ! On ne lance pas un vieux scribe !", "Mes pauvres os… J'ai soixante ans, élève !", "Aïe ! Ma tablette a failli se briser !"],
+    coucou: ["Oui, élève ?", "Que veux-tu apprendre ?"],
     fins: ["Ainsi s'achève la tablette.", "C'est fini pour aujourd'hui. Range ton roseau.", "Voilà. Que Nisaba, déesse des scribes, te garde."],
   },
   {
@@ -32,6 +36,8 @@ export const CONTEURS: Conteur[] = [
     essai: "Coucou ! Je suis Épi, l'épi d'orge de Sumer. Avec moi, on fait du pain… ou de la bière ! On y va ?",
     intros: ["Coucou ! On y va ?", "Allez, je te raconte !", "Viens, c'est passionnant !"],
     relances: ["Et après…", "Tu sais quoi ?", "Ça continue !", "Attends, il y a encore mieux !"],
+    aie: ["Hé ! Un épi, ça ne vole pas !", "Wouaaah ! J'ai perdu trois grains !", "Encore ! Non, je rigole… Aïe !"],
+    coucou: ["Coucou ! On fait quoi ?", "Oui ? Je suis là !"],
     fins: ["Fini ! C'était bien, hein ?", "Et voilà ! On en lit une autre ?", "Terminé ! À bientôt !"],
   },
 ];
@@ -50,6 +56,7 @@ function versConteur(c: Cree): Conteur {
     hauteur: c.genre === "femme" ? 1.05 : 0.85, vitesse: 0.95, annonce: "Aujourd'hui, je vais te parler de {t}.",
     essai: `Salut ! Je suis ${c.nom || "ton personnage"}. C'est toi qui m'as créé${c.genre === "femme" ? "e" : ""} ! Je suis prêt${c.genre === "femme" ? "e" : ""} à raconter.`,
     intros: ["Bienvenue, ami !", "Me voici, prêt à raconter.", "Installe-toi bien."],
+    aie: ["Aïe ! Doucement !", "Hé ! Ça ne se fait pas !", "Ouille, ma tête…"], coucou: ["Oui ? Je suis là.", "Tu m'appelles ?"],
     relances: ["Et ensuite…", "Continuons.", "Écoute ça.", "La suite est passionnante."],
     fins: ["Voilà pour cette page !", "C'est fini. À bientôt !", "Merci de m'avoir écouté."],
   };

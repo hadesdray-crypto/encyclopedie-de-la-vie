@@ -375,3 +375,25 @@ div.brique{pointer-events:none}
 .atelier-qui{flex-wrap:wrap}.atelier-qui .conteur-carte{min-width:22%}.nouveau-perso .raconte-portrait{font-size:30px;font-weight:900;border-style:dashed!important;border-color:var(--bord)!important}
 .conteurs.compacts{flex-wrap:wrap}.conteurs.compacts .conteur-carte{min-width:22%}
 .mfig--bust{overflow:hidden}.mode-carte span{margin-top:4px}.atelier{padding-bottom:90px}
+
+/* Personnages sur l'écran */
+.marcheur{position:fixed;left:0;top:0;width:64px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.marcheur-sens{transform-origin:50% 50%}
+.marcheur.e-marche .marcheur-sens>div{animation:pas .45s ease-in-out infinite}
+@keyframes pas{50%{transform:translateY(-4px) rotate(2deg)}}
+.marcheur.e-tenu{filter:drop-shadow(0 10px 6px rgba(0,0,0,.35))}
+.marcheur.e-sonne .marcheur-sens>div{animation:sonne .5s ease-in-out infinite}
+@keyframes sonne{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.etoiles{position:absolute;left:8px;top:-8px;width:48px;height:16px;animation:tourne 0.8s linear infinite}
+.etoiles i{position:absolute;width:9px;height:9px;background:#F7D88A;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);border:none}
+.etoiles i:nth-child(1){left:0;top:4px}.etoiles i:nth-child(2){left:20px;top:0}.etoiles i:nth-child(3){left:40px;top:5px}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.menu-perso-tete{display:flex;align-items:center;gap:8px}
+.menu-perso-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px}
+.menu-perso-btn{display:flex;align-items:center;gap:8px;padding:8px;text-align:left;font-weight:800;font-size:13.5px}
+.menu-perso-btn img{width:34px;height:34px;flex:none}
+.menu-copains{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.copain{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 3px}
+.copain.choisi{outline:3px solid var(--lapis)}
+.copain-perso{display:flex;flex-direction:column;align-items:center;border:none;background:none;padding:0;font-size:12.5px}
+.copain small{font-weight:800;color:var(--lapis);font-size:11px}

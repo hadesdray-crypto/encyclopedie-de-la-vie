@@ -11,6 +11,7 @@ import { CadranVoix } from "./ChoixVoix";
 import { CONTEURS, conteurDe, tousConteurs } from "./lib/conteurs";
 import { Bonhomme } from "./perso/Bonhomme";
 import { AtelierConteurs } from "./perso/Atelier";
+import { Compagnons } from "./perso/Compagnons";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, reglages, useReglages } from "./lib/reglages";
@@ -77,6 +78,7 @@ export function App() {
   const presente = useRef(false);
   const [signaler, setSignaler] = useState(false);
   const [menuVoix, setMenuVoix] = useState(false);
+  const [menuPerso, setMenuPerso] = useState(false);
   const ecran = pile[pile.length - 1];
   const zone = useRef<HTMLDivElement>(null);
 
@@ -117,11 +119,11 @@ export function App() {
           <h1>{titre}</h1>
           <button className={"rond conteur-btn" + (raconte ? " allume" : "")} aria-label="Raconte-moi : le conteur lit la page" onClick={() => { if (raconte) taire(); setRaconte(!raconte); }}><img src={B("bouton-lecture")} alt="" /></button>
           <button className="rond voix-btn" aria-label="Régler la voix du conteur" onClick={() => setMenuVoix(true)}><img src={B("bouton-voix")} alt="" /><span>Voix</span></button>
-          <button className="rond aide" aria-label="Aide et signaler une erreur" onClick={() => { setBulle(true); parler(aide, undefined, "se"); }}>?</button>
+          <button className="rond aide" aria-label="Aide et signaler une erreur" onClick={() => { setBulle(true); parler(aide, undefined, r.compagnon ?? "se"); }}>?</button>
         </header>
       )}
       <main ref={zone} className={ecran.e === "accueil" ? "zone accueil-zone" : "zone"}>
-        {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide, undefined, "se"); }} />}
+        {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide, undefined, r.compagnon ?? "se"); }} />}
         {ecran.e === "carte" && <GlobeEcran />}
         {ecran.e === "religions" && <Religions aller={aller} />}
         {ecran.e === "atelier" && <AtelierConteurs />}
@@ -154,12 +156,10 @@ export function App() {
         ))}
       </nav>
       {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} presenter={!presente.current && (presente.current = true)} arreter={() => setRaconte(false)} reglerVoix={() => setMenuVoix(true)} menuOuvert={menuVoix} />}
-      {r.guide && !raconte && (
-        <button className="guide" aria-label="Épi, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide, undefined, "se"); else taire(); }}><Se /></button>
-      )}
+      {r.guide && <Compagnons cache={raconte || entree} ouvrirMenu={() => { taire(); setMenuPerso(true); }} />}
       {bulle && (
         <div className="bulle" role="dialog" onClick={() => { setBulle(false); taire(); }}>
-          <div className="bulle-tete"><Se taille={40} /><b>Épi, l'épi d'orge de Sumer</b></div>
+          <div className="bulle-tete"><Bonhomme qui={r.compagnon ?? "se"} taille={40} buste={(r.compagnon ?? "se") !== "se"} /><b>{conteurDe(r.compagnon ?? "se").nom}</b></div>
           <p>{aide}</p>
           <div className="ligne-boutons">
             <button className="puce" onClick={(e) => { e.stopPropagation(); setBulle(false); taire(); setRaconte(true); }}>Raconte-moi cette page</button>
@@ -180,6 +180,15 @@ export function App() {
           </div>
         </div>
       )}
+      {menuPerso && <MenuPerso fermer={() => setMenuPerso(false)} actions={{
+        raconter: () => { setMenuPerso(false); setRaconte(true); },
+        aide: () => { setMenuPerso(false); setBulle(true); parler(aide, undefined, r.compagnon ?? "se"); },
+        voix: () => { setMenuPerso(false); setMenuVoix(true); },
+        atelier: () => { setMenuPerso(false); aller("atelier"); },
+        signaler: () => { setMenuPerso(false); setSignaler(true); },
+        accueil: () => { setMenuPerso(false); racine("accueil"); },
+        reglages: () => { setMenuPerso(false); aller("reglages"); },
+      }} />}
       {menuVoix && <MenuVoix fermer={() => setMenuVoix(false)} accueil={() => { setMenuVoix(false); racine("accueil"); }} reglages={() => { setMenuVoix(false); aller("reglages"); }} atelier={() => { setMenuVoix(false); aller("atelier"); }} />}
       {signaler && <Signaler page={titre ?? "Accueil"} fermer={() => setSignaler(false)} />}
       {entree && <Entree onFin={() => { setEntree(false); changer({ entreeVue: true }); }} />}
@@ -682,7 +691,7 @@ function Reglages({ aller, revoir }: { aller: (e: string) => void; revoir: () =>
         ))}
       </div>
       <h3>Épi, le guide</h3>
-      <label className="coche"><input type="checkbox" checked={r.guide} onChange={(e) => changer({ guide: e.target.checked })} /> Afficher Épi, l'épi d'orge</label>
+      <label className="coche"><input type="checkbox" checked={r.guide && !r.compagnonCache} onChange={(e) => changer({ guide: e.target.checked, compagnonCache: !e.target.checked })} /> Afficher Épi, l'épi d'orge</label>
       <h3>Le conteur</h3>
       <p className="note">Celui qui lit les pages quand tu touches le bouton « Raconte-moi » en haut, et tous les boutons « Écouter ».</p>
       <ChoixConteur />
@@ -811,3 +820,34 @@ function MenuVoix({ fermer, accueil, reglages: tous, atelier }: { fermer: () => 
     </div>
   );
 }
+
+// --- Le menu du compagnon (toucher le personnage), comme dans Footdex ---
+function MenuPerso({ fermer, actions }: { fermer: () => void; actions: Record<"raconter" | "aide" | "voix" | "atelier" | "signaler" | "accueil" | "reglages", () => void> }) {
+  const r = useReglages();
+  const principal = r.compagnon ?? "se";
+  const copains = r.copains ?? [];
+  const c = conteurDe(principal);
+  useEffect(() => { parler(auHasardListe(c.coucou ?? ["Oui ?"]), undefined, principal); }, []);
+  const gros: [string, string, () => void][] = [["Raconte-moi cette page", "bouton-lecture", actions.raconter], ["Aide de cette page", "bouton-chercher", actions.aide], ["Habiller, créer (atelier)", "bouton-cartes", actions.atelier], ["Régler la voix", "bouton-voix", actions.voix], ["Signaler une erreur", "bouton-signaler", actions.signaler], ["Accueil", "bouton-accueil", actions.accueil], ["Réglages", "bouton-reglages", actions.reglages]];
+  return (
+    <div className="voile voile-bas" onClick={fermer}>
+      <div className="feuille pierre-fond" role="dialog" aria-label={`Le menu de ${c.nom}`} onClick={(e) => e.stopPropagation()}>
+        <div className="feuille-tete"><span className="menu-perso-tete"><Bonhomme qui={principal} taille={principal === "se" ? 36 : 54} buste={principal !== "se"} /><h2>{c.nom}</h2></span><button className="puce" onClick={fermer}>Fermer</button></div>
+        <div className="feuille-corps">
+          <div className="menu-perso-grille">{gros.map(([t, img, f]) => <button key={t} className="pierre menu-perso-btn" onClick={f}><img src={B(img)} alt="" /><span>{t}</span></button>)}</div>
+          <div className="etage-titre">Qui est avec toi sur l'écran ?</div>
+          <p className="note">Touche un personnage pour en faire ton compagnon (celui qui ouvre ce menu). « Se promène » : il vient aussi sur l'écran (4 au plus).</p>
+          <div className="menu-copains">{tousConteurs().map((x) => (
+            <div key={x.id} className={"copain pierre" + (x.id === principal ? " choisi" : "")}>
+              <button className="copain-perso" onClick={() => { changer({ compagnon: x.id, copains: copains.filter((k) => k !== x.id) }); parler(auHasardListe(x.coucou ?? ["Me voilà !"]), undefined, x.id); }}><Bonhomme qui={x.id} taille={x.id === "se" ? 30 : 46} buste={x.id !== "se"} /><b>{x.nom}</b></button>
+              {x.id === principal ? <small>Compagnon</small> : <button className={"puce" + (copains.includes(x.id) ? " actif" : "")} onClick={() => changer({ copains: copains.includes(x.id) ? copains.filter((k) => k !== x.id) : [...copains, x.id].slice(-3) })}>{copains.includes(x.id) ? "Se promène" : "Faire venir"}</button>}
+            </div>))}</div>
+          <label className="coche"><input type="checkbox" checked={r.promenade !== false} onChange={(e) => changer({ promenade: e.target.checked })} /> Ils se promènent tout seuls</label>
+          <label className="coche"><input type="checkbox" checked={!!r.compagnonCache} onChange={(e) => { changer({ compagnonCache: e.target.checked }); if (e.target.checked) fermer(); }} /> Les cacher (les remettre : Réglages)</label>
+          <p className="note">Astuce : reste appuyé sur un personnage pour le déplacer ; lance-le d'un coup de doigt… il n'aimera pas ça !</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+const auHasardListe = (l: string[]) => l[Math.floor(Math.random() * l.length)];
