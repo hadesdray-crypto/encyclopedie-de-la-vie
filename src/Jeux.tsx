@@ -129,7 +129,7 @@ export function Reponds() {
   return (
     <>
       <h2>Réponds en sumérien</h2>
-      <div className="phrase pierre-fond"><b className="lu">« {d.dit} »</b><span className="fr-ph">{rep ? d.fr : "…"}</span><button className="pierre" onClick={() => parler(DIT[d.dit])}>🔊 Réécouter</button></div>
+      <div className="phrase pierre-fond"><b className="lu">« {d.dit} »</b><span className="fr-ph">{rep ? d.fr : "…"}</span><button className="pierre" onClick={() => parler(DIT[d.dit])}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Réécouter</button></div>
       <div className="liste">{choix.map((c) => <button key={c} disabled={!!rep} className={"item pierre" + (rep && c === d.bonne ? " bon" : rep === c ? " faux" : "")} onClick={() => { setRep(c); if (c === d.bonne) { son("bon"); setScore(score + 1); } else son("faux"); }}>{c}</button>)}</div>
       {rep && <button className="large-bouton pierre bleu" onClick={() => { setN(n + 1); setRep(null); }}>Suivant ›</button>}
     </>

@@ -20,10 +20,10 @@ export function Apprendre() {
       <div className="page">
         <p className="gros">Apprends à lire, écrire et prononcer le sumérien, la langue des tablettes.</p>
         <button className="large-bouton pierre bleu parcours-btn" onClick={() => setVue("parcours")}><span className="cu">𒁾𒊬</span><b>Le parcours du scribe</b><small>8 niveaux · {(r.parcours ?? []).length} leçon(s) faite(s) · du zéro jusqu'à lire, écrire et parler</small></button>
-        <button className="large-bouton pierre quotidien-btn" onClick={() => setVue("quotidien")}><b>👋 Parler tout de suite</b><small>Bonjour, au revoir, oui, non, merci, ton nom, pourquoi…</small></button>
+        <button className="large-bouton pierre quotidien-btn" onClick={() => setVue("quotidien")}><b>Parler tout de suite</b><small>Bonjour, au revoir, oui, non, merci, ton nom, pourquoi…</small></button>
         <h3>Jeux</h3>
         <div className="grille-apprendre">
-          {[["memoire", "🃏", "Mémoire", "Retrouve les paires"], ["chrono", "⏳", "Chrono", "60 secondes, le plus de signes"], ["reponds", "💬", "Réponds", "Une petite conversation"]].map(([v, c, t, s2]) => (
+          {[["memoire", "𒄑𒄑", "Mémoire", "Retrouve les paires"], ["chrono", "𒌓", "Chrono", "60 secondes, le plus de signes"], ["reponds", "𒅗", "Réponds", "Une petite conversation"]].map(([v, c, t, s2]) => (
             <button key={v} className="tuile pierre" onClick={() => setVue(v as typeof vue)}><span className="emo">{c}</span><b>{t}</b><small>{s2}</small></button>
           ))}
         </div>
@@ -67,7 +67,7 @@ function FicheSigne({ s }: { s: Signe }) {
     <div className="fiche-signe pierre-fond">
       <div className="cu geant">{s.c}</div>
       <div><b className="lu">{s.lu}</b><small> · signe {s.nom}</small><p>{s.sens}</p>
-        <button className="voix pierre" onClick={() => parler(s.dit.split(",")[0])}>🔊 Écouter</button></div>
+        <button className="voix pierre" onClick={() => parler(s.dit.split(",")[0])}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Écouter</button></div>
     </div>
   );
 }
@@ -164,7 +164,7 @@ function Cartes() {
       <p className="note">Touche la carte pour la retourner. {i % paquet.length + 1} / {paquet.length}</p>
       <div className="ligne-boutons">
         <button className="pierre" onClick={() => { setI(i + 1); setVu(false); }}>Je ne savais pas</button>
-        <button className="pierre bleu-btn" onClick={() => { if (!su) changer({ signesSus: [...(r.signesSus ?? []), s.nom] }); setI(i + 1); setVu(false); }}>Je savais ✓</button>
+        <button className="pierre bleu-btn" onClick={() => { if (!su) changer({ signesSus: [...(r.signesSus ?? []), s.nom] }); setI(i + 1); setVu(false); }}>Je savais</button>
       </div>
     </>
   );

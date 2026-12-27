@@ -51,7 +51,7 @@ export function Parcours({ onDiplome }: { onDiplome: () => void }) {
             {n.lecons.map((l, i) => {
               const ok = faites.includes(l.id);
               const ouverte = ok || l.id === prochaine?.id || (i === 0 && n.niveau === 1) || faites.includes(TOUTES[TOUTES.findIndex((x) => x.id === l.id) - 1]?.id ?? "");
-              return <button key={l.id} disabled={!ouverte} className={"item pierre" + (ok ? " fait" : "")} onClick={() => setLecon(l)}>{ok ? "✓ " : ouverte ? "" : "🔒 "}{l.id} · {l.titre}</button>;
+              return <button key={l.id} disabled={!ouverte} className={"item pierre" + (ok ? " fait" : "")} onClick={() => setLecon(l)}>{ok ? "Réussie · " : ouverte ? "" : "Fermée · "}{l.id} · {l.titre}</button>;
             })}
           </div>
         </div>
@@ -81,7 +81,7 @@ function LeconVue({ l, fin, quitter }: { l: Lecon; fin: () => void; quitter: () 
         {l.signes.map((s) => (
           <button key={s.lu} className="fiche-signe pierre-fond" onClick={() => parler(dire(s.lu))}>
             <span className="cu geant">{s.g.map((x) => x.c).join("")}</span>
-            <span><b className="lu">{s.lu}</b><br />{s.sens}<br /><small>🔊 toucher pour écouter</small></span>
+            <span><b className="lu">{s.lu}</b><br />{s.sens}<br /><small>toucher pour écouter</small></span>
           </button>
         ))}
         <button className="large-bouton pierre bleu" onClick={suivant}>Les mots ›</button></>}
@@ -95,7 +95,7 @@ function LeconVue({ l, fin, quitter }: { l: Lecon; fin: () => void; quitter: () 
           <button key={x.su} className="phrase pierre-fond" onClick={() => parler(x.dit)}>
             <Gl g={x.g} /><b className="lu">{x.su}</b>
             <span className="mots-ex">{x.su.split(" ").map((w, i) => <span key={i}><i>{w}</i><small>{x.mot[i] ?? "?"}</small></span>)}</span>
-            <span className="fr-ph">{x.fr}</span><small>{x.source === "attesté" ? "Phrase attestée (écrite par un scribe)" : "Phrase composée selon la grammaire"} · 🔊</small>
+            <span className="fr-ph">{x.fr}</span><small>{x.source === "attesté" ? "Phrase attestée (écrite par un scribe)" : "Phrase composée selon la grammaire"} · toucher pour écouter</small>
           </button>
         ))}
         <button className="large-bouton pierre bleu" onClick={suivant}>Les exercices ›</button></>}
@@ -128,7 +128,7 @@ function Exercice({ x, lecon, suite }: { x: Ex; lecon: Lecon; suite: (premierCou
     <>
       <h3>Écoute, puis répète à voix haute</h3>
       <div className="phrase pierre-fond"><Gl g={x.g} grand /><b className="lu">{x.su}</b><span className="fr-ph">{x.fr}</span><small>se dit : {x.dit}</small></div>
-      <div className="ligne-boutons"><button className="pierre" onClick={() => parler(x.dit)}>🔊 Écouter</button><button className="pierre" onClick={() => parler(x.dit.split(" ").join(", "))}>🐢 Lentement</button></div>
+      <div className="ligne-boutons"><button className="pierre" onClick={() => parler(x.dit)}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Écouter</button><button className="pierre" onClick={() => parler(x.dit.split(" ").join(", "))}>Lentement</button></div>
       <button className="large-bouton pierre bleu" onClick={() => { son("bon"); suite(true); }}>Je l'ai dit ›</button>
     </>
   );

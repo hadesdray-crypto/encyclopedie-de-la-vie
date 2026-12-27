@@ -101,7 +101,7 @@ export function TabletteBiblio({ id }: { id: string }) {
             <div className="encart">
               <div className="etage-titre">{verifiee ? "Traduction vérifiée" : "Traduction automatique de l'appli"}</div>
               <p className="fr texte-trad">{toutLeTexte}</p>
-              <button className="voix pierre" onClick={() => parler(toutLeTexte.replace(/\[[^\]]*\]/g, ""))}>🔊 Écouter</button>
+              <button className="voix pierre" onClick={() => parler(toutLeTexte.replace(/\[[^\]]*\]/g, ""))}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Écouter</button>
               {!verifiee && <p className="note">Faite par l'appli, sans Internet. Le mot à mot est exact ; la phrase est approximative.</p>}
             </div>
           )}

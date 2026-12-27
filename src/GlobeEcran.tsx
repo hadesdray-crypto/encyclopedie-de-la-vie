@@ -40,7 +40,7 @@ export function GlobeEcran() {
       </div>
       <div className="encart epoque-encart">
         <div className="etage-titre">La Terre vers {an(annee)}</div>
-        <p>🌡️ {c.climat}</p><p>🌊 {c.mer}</p><p>👥 {c.monde}</p>
+        <p>Climat : {c.climat}</p><p>Mer : {c.mer}</p><p>Monde : {c.monde}</p>
       </div>
       {!s && (
         <>
@@ -51,7 +51,7 @@ export function GlobeEcran() {
       )}
       {s && (
         <div className="fiche-globe pierre-fond">
-          <div className="ligne-titre"><h2>{s.nom}</h2><button className="puce" onClick={() => { setChoisi(null); setVers({ lon: 30, lat: 25, zoom: 1, n: Date.now() }); }}>✕ Fermer</button></div>
+          <div className="ligne-titre"><h2>{s.nom}</h2><button className="puce" onClick={() => { setChoisi(null); setVers({ lon: 30, lat: 25, zoom: 1, n: Date.now() }); }}>Fermer</button></div>
           <p className="sous">{s.pays} · {s.civ} · {an(s.debut)} → {an(s.fin)}{s.unesco ? " · patrimoine mondial UNESCO" : ""}</p>
           <div className="onglets onglets4">
             {([["site", "Le site"], ["epoque", "À l'époque"], ["ciel", "Vu du ciel"], ["web", "Sur Internet"]] as const).map(([o, l]) => <button key={o} className={"onglet" + (onglet === o ? " actif" : "")} onClick={() => setOnglet(o)}>{l}</button>)}
@@ -59,9 +59,9 @@ export function GlobeEcran() {
           {onglet === "site" && <>
             {s.photo && CREDITS[s.photo] && <figure className="photo"><img src={`img/photos/${s.photo}.webp`} alt={CREDITS[s.photo].legende} /><figcaption>{CREDITS[s.photo].legende}<br /><small>Photo : {CREDITS[s.photo].auteur} — {CREDITS[s.photo].licence}</small></figcaption></figure>}
             <p className="gros">{s.texte}</p>
-            {s.pop && <p>👥 Habitants : {s.pop}</p>}
+            {s.pop && <p>Habitants : {s.pop}</p>}
             <p className="note">Position : {s.lat.toFixed(3)}°, {s.lon.toFixed(3)}°</p>
-            <button className="voix pierre" onClick={() => parler(`${s.nom}, ${s.pays}. ${s.texte} ${s.pop ? "Habitants : " + s.pop : ""}`)}>🔊 Écouter</button>
+            <button className="voix pierre" onClick={() => parler(`${s.nom}, ${s.pays}. ${s.texte} ${s.pop ? "Habitants : " + s.pop : ""}`)}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Écouter</button>
           </>}
           {onglet === "epoque" && <Epoque s={s} />}
           {onglet === "ciel" && <Ciel s={s} />}
@@ -81,9 +81,9 @@ function Epoque({ s }: { s: SiteMonde }) {
   return (
     <>
       <div className="etage-titre">Au début ({an(s.debut)})</div>
-      <p>🌡️ {c1.climat}</p><p>🌊 {c1.mer}</p><p>👥 Monde : {c1.monde}</p>
-      {c2 !== c1 && <><div className="etage-titre">Vers {an(milieu)}</div><p>🌡️ {c2.climat}</p><p>👥 Monde : {c2.monde}</p></>}
-      {s.pop && <p>🏘️ Ici : {s.pop}</p>}
+      <p>Climat : {c1.climat}</p><p>Mer : {c1.mer}</p><p>Monde : {c1.monde}</p>
+      {c2 !== c1 && <><div className="etage-titre">Vers {an(milieu)}</div><p>Climat : {c2.climat}</p><p>Monde : {c2.monde}</p></>}
+      {s.pop && <p>Habitants Ici : {s.pop}</p>}
       {ailleurs.length > 0 && <><div className="etage-titre">Pendant ce temps dans le monde</div><ul>{ailleurs.map((a) => <li key={a.lieu + a.annee}><b>{a.lieu}</b> ({an(a.annee)}) : {a.quoi}</li>)}</ul></>}
       {voisins.length > 0 && <><div className="etage-titre">Autres sites vivants à la même époque</div><p>{voisins.map((v) => v.nom).join(", ")}</p></>}
     </>
@@ -131,11 +131,11 @@ function Internet({ s }: { s: SiteMonde }) {
         </div>
       )}
       <div className="liste">
-        <button className="item pierre" onClick={() => ouvrir(`https://fr.m.wikipedia.org/wiki/${encodeURIComponent(s.wiki)}`)}><b>📖 Article Wikipédia complet ↗</b></button>
-        <button className="item pierre" onClick={() => ouvrir(`https://commons.wikimedia.org/w/index.php?search=${nomCommons}&title=Special:MediaSearch&type=image`)}><b>🖼️ Toutes les photos libres (Wikimedia Commons) ↗</b></button>
-        <button className="item pierre" onClick={() => ouvrir(`https://sketchfab.com/search?q=${nomCommons}&type=models`)}><b>🧊 Modèles 3D du site (Sketchfab) ↗</b></button>
-        <button className="item pierre" onClick={() => ouvrir(`https://www.google.com/maps/@${s.lat},${s.lon},800m/data=!3m1!1e3`)}><b>🛰️ Carte satellite interactive ↗</b></button>
-        {s.unesco && <button className="item pierre" onClick={() => ouvrir(`https://whc.unesco.org/fr/list/?search=${nomCommons}`)}><b>🏛️ Fiche UNESCO ↗</b></button>}
+        <button className="item pierre" onClick={() => ouvrir(`https://fr.m.wikipedia.org/wiki/${encodeURIComponent(s.wiki)}`)}><b>Article Wikipédia complet ↗</b></button>
+        <button className="item pierre" onClick={() => ouvrir(`https://commons.wikimedia.org/w/index.php?search=${nomCommons}&title=Special:MediaSearch&type=image`)}><b>Toutes les photos libres (Wikimedia Commons) ↗</b></button>
+        <button className="item pierre" onClick={() => ouvrir(`https://sketchfab.com/search?q=${nomCommons}&type=models`)}><b>Modèles 3D du site (Sketchfab) ↗</b></button>
+        <button className="item pierre" onClick={() => ouvrir(`https://www.google.com/maps/@${s.lat},${s.lon},800m/data=!3m1!1e3`)}><b>Carte satellite interactive ↗</b></button>
+        {s.unesco && <button className="item pierre" onClick={() => ouvrir(`https://whc.unesco.org/fr/list/?search=${nomCommons}`)}><b>Fiche UNESCO ↗</b></button>}
       </div>
     </>
   );

@@ -6,9 +6,12 @@ import { Bibliotheque, TabletteBiblio } from "./Bibliotheque";
 import { Traducteur } from "./Traducteur";
 import { GlobeEcran } from "./GlobeEcran";
 import { Religions } from "./Religions";
+import { Raconte } from "./Raconte";
+import { CadranVoix } from "./ChoixVoix";
+import { CONTEURS, conteurDe } from "./lib/conteurs";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
-import { changer, useReglages } from "./lib/reglages";
+import { changer, reglages, useReglages } from "./lib/reglages";
 import { parler, taire } from "./lib/voix";
 import { son } from "./lib/sons";
 import { EST_APK, VERSION, fermer, lancer, redemarrer, useMaj, verifier } from "./lib/maj";
@@ -63,6 +66,8 @@ export function App() {
   const [pile, setPile] = useState<Ecran[]>([{ e: "accueil" }]);
   const [bulle, setBulle] = useState(false);
   const [quitter, setQuitter] = useState(false);
+  const [raconte, setRaconte] = useState(false);
+  const [signaler, setSignaler] = useState(false);
   const ecran = pile[pile.length - 1];
   const zone = useRef<HTMLDivElement>(null);
 
@@ -101,11 +106,12 @@ export function App() {
         <header className="entete">
           <button className="rond" aria-label="Retour" onClick={retour}><img src={B("bouton-retour")} alt="" /></button>
           <h1>{titre}</h1>
-          <button className="rond aide" aria-label="Aide" onClick={() => { setBulle(true); parler(aide); }}>?</button>
+          <button className={"rond conteur-btn" + (raconte ? " allume" : "")} aria-label="Raconte-moi : le conteur lit la page" onClick={() => { if (raconte) taire(); setRaconte(!raconte); }}><img src={B("bouton-lecture")} alt="" /></button>
+          <button className="rond aide" aria-label="Aide et signaler une erreur" onClick={() => { setBulle(true); parler(aide, undefined, "se"); }}>?</button>
         </header>
       )}
       <main ref={zone} className={ecran.e === "accueil" ? "zone accueil-zone" : "zone"}>
-        {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide); }} />}
+        {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide, undefined, "se"); }} />}
         {ecran.e === "carte" && <GlobeEcran />}
         {ecran.e === "religions" && <Religions aller={aller} />}
         {ecran.e === "carte2d" && <Carte aller={aller} />}
@@ -136,14 +142,19 @@ export function App() {
           </button>
         ))}
       </nav>
-      {r.guide && (
-        <button className="guide" aria-label="Še, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide); else taire(); }}><Se /></button>
+      {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} portrait={(id) => id === "se" ? <Se taille={40} /> : <img src={conteurDe(id).image} alt="" />} arreter={() => setRaconte(false)} />}
+      {r.guide && !raconte && (
+        <button className="guide" aria-label="Še, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide, undefined, "se"); else taire(); }}><Se /></button>
       )}
       {bulle && (
         <div className="bulle" role="dialog" onClick={() => { setBulle(false); taire(); }}>
           <div className="bulle-tete"><Se taille={40} /><b>Še, grain d'orge de Sumer</b></div>
           <p>{aide}</p>
-          <small>Touche pour fermer</small>
+          <div className="ligne-boutons">
+            <button className="puce" onClick={(e) => { e.stopPropagation(); setBulle(false); taire(); setRaconte(true); }}>Raconte-moi cette page</button>
+            <button className="puce" onClick={(e) => { e.stopPropagation(); setBulle(false); taire(); setSignaler(true); }}>Signaler une erreur ici</button>
+          </div>
+          <small>Touche ailleurs pour fermer</small>
         </div>
       )}
       <FenetreMaj />
@@ -158,6 +169,7 @@ export function App() {
           </div>
         </div>
       )}
+      {signaler && <Signaler page={titre ?? "Accueil"} fermer={() => setSignaler(false)} />}
       {entree && <Entree onFin={() => { setEntree(false); changer({ entreeVue: true }); }} />}
     </div>
   );
@@ -203,7 +215,7 @@ function Accueil({ aller, onAide }: { aller: (e: string, p?: string) => void; on
         <b>Apprendre le sumérien</b><span>Lire, écrire le cunéiforme et le prononcer</span>
       </button>
       <button className="large pierre religions-btn" onClick={() => aller("religions")}>
-        <span className="cu-fond">✡ ✝ ☪ 𒀭</span>
+        <span className="cu-fond">𒀭 𒀭 𒀭</span>
         <b>Les religions</b><span>Les 3 grandes religions et les récits sumériens qui leur ressemblent</span>
       </button>
       <button className="large pierre" onClick={() => aller("monde")}>
@@ -659,11 +671,21 @@ function Reglages({ aller, revoir }: { aller: (e: string) => void; revoir: () =>
       </div>
       <h3>Še, le guide</h3>
       <label className="coche"><input type="checkbox" checked={r.guide} onChange={(e) => changer({ guide: e.target.checked })} /> Afficher Še, le grain d'orge</label>
-      <h3>La voix</h3>
-      {([["vitesse", "Vitesse", 0.5, 1.6], ["aigus", "Aigus", 0.5, 1.8], ["volume", "Volume", 0.1, 1]] as const).map(([k, l, mi, ma]) => (
-        <label key={k} className="curseur">{l}<input type="range" min={mi} max={ma} step={0.05} value={r[k]} onChange={(e) => changer({ [k]: Number(e.target.value) })} /></label>
-      ))}
-      <Pierre onClick={() => parler("Bonjour, je suis Še, le grain d'orge de Sumer.")}>Essayer la voix</Pierre>
+      <h3>Le conteur</h3>
+      <p className="note">Celui qui lit les pages quand tu touches le bouton « Raconte-moi » en haut, et tous les boutons « Écouter ».</p>
+      <div className="conteurs">
+        {CONTEURS.filter((c) => c.id !== "se").concat(CONTEURS.filter((c) => c.id === "se")).map((c) => (
+          <button key={c.id} className={"conteur-carte pierre" + ((r.conteur ?? "kubaba") === c.id ? " choisi" : "")} style={{ borderColor: c.couleur }} onClick={() => { changer({ conteur: c.id }); parler(c.essai, undefined, c.id); }}>
+            <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{c.id === "se" ? <Se taille={40} /> : <img src={c.image} alt="" />}</span>
+            <span><b>{c.nom}</b>, {c.titre}<br /><small>{c.qui}</small></span>
+          </button>
+        ))}
+      </div>
+      <h3>La voix de {conteurDe(r.conteur).nom}</h3>
+      <CadranVoix id={r.conteur ?? "kubaba"} />
+      <h3>La voix de Še (le guide)</h3>
+      {(r.conteur ?? "kubaba") !== "se" ? <CadranVoix id="se" /> : <p className="note">Še est déjà le conteur : sa voix se règle juste au-dessus.</p>}
+      <label className="curseur">Volume<input type="range" min={0.1} max={1} step={0.05} value={r.volume} onChange={(e) => changer({ volume: Number(e.target.value) })} /></label>
       <h3>L'entrée secrète</h3>
       <label className="coche"><input type="checkbox" checked={r.entree} onChange={(e) => changer({ entree: e.target.checked })} /> Le mur à chaque ouverture</label>
       <Pierre onClick={revoir}>Revoir l'entrée maintenant</Pierre>
@@ -673,6 +695,10 @@ function Reglages({ aller, revoir }: { aller: (e: string) => void; revoir: () =>
         <button className="voix pierre" onClick={() => verifier()}><img src={B("bouton-mise-a-jour")} alt="" />Vérifier maintenant</button>
         {m.nouvelle && m.phase === "rien" && <Pierre couleur="#1F4E9C" onClick={() => lancer()}>Mettre à jour</Pierre>}
       </div>
+      <h3>Signalements</h3>
+      <p className="note">{(r.signalements ?? []).length ? `${(r.signalements ?? []).length} signalement(s) gardé(s) sur ce téléphone.` : "Aucun signalement pour l'instant."} Pour signaler une erreur : touche « ? » en haut d'une page, puis « Signaler une erreur ici ».</p>
+      {(r.signalements ?? []).map((x, k) => <p key={k} className="note">• {x.date} — {x.page} : {x.texte}</p>)}
+      {(r.signalements ?? []).length > 0 && <button className="puce" onClick={() => changer({ signalements: [] })}>Effacer les signalements</button>}
       <h3>À propos</h3>
       <button className="item pierre" onClick={() => aller("sources")}><b>Sources et licences des photos ›</b></button>
     </div>
@@ -707,6 +733,32 @@ function FenetreMaj() {
         {m.phase === "pret" && <><h2>C'est prêt</h2><p>L'appli va redémarrer avec la nouvelle version.</p><Pierre couleur="#1F4E9C" onClick={redemarrer}>Redémarrer</Pierre></>}
         {m.phase === "erreur" && <><h2>Le téléchargement a échoué</h2><p>{m.detail}</p><div className="ligne-boutons"><Pierre onClick={fermer}>Fermer</Pierre><Pierre couleur="#1F4E9C" onClick={lancer}>Réessayer</Pierre></div></>}
         {m.phase === "termine" && <><h2>Mise à jour terminée</h2><p>Tu as la version 1.{VERSION}.</p><Pierre onClick={fermer}>Super</Pierre></>}
+      </div>
+    </div>
+  );
+}
+
+// --- Signaler une erreur (petit bouton « ? » de chaque page) ---
+// Adresse d'envoi à compléter plus tard : tant qu'elle est vide, le signalement est gardé sur le téléphone.
+const ADRESSE_SIGNALEMENT = "";
+function Signaler({ page, fermer }: { page: string; fermer: () => void }) {
+  const [texte, setTexte] = useState("");
+  const [fait, setFait] = useState(false);
+  const garder = () => {
+    const date = new Date().toLocaleDateString("fr-FR");
+    changer({ signalements: [...(reglages().signalements ?? []), { page, texte: texte.trim(), date }] });
+    if (ADRESSE_SIGNALEMENT) window.open(`mailto:${ADRESSE_SIGNALEMENT}?subject=${encodeURIComponent("Civilisations — erreur : " + page)}&body=${encodeURIComponent(texte)}`);
+    setFait(true);
+  };
+  return (
+    <div className="voile" onClick={fermer}>
+      <div className="fenetre pierre-fond" onClick={(e) => e.stopPropagation()}>
+        <h2>Signaler une erreur</h2>
+        {fait ? <><p>Merci ! Ton signalement sur « {page} » est gardé.</p><div className="ligne-boutons"><Pierre onClick={fermer}>Fermer</Pierre></div></> : <>
+          <p className="note">Page : {page}. Écris ce qui ne va pas (un fait faux, une faute, un bouton qui ne marche pas…).</p>
+          <textarea className="champ-saisie zone-signal" autoFocus value={texte} onChange={(e) => setTexte(e.target.value)} placeholder="Ce qui ne va pas…" />
+          <div className="ligne-boutons"><Pierre onClick={fermer}>Annuler</Pierre><Pierre couleur="#1F4E9C" onClick={() => texte.trim() && garder()}>Garder le signalement</Pierre></div>
+        </>}
       </div>
     </div>
   );

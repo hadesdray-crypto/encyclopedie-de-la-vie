@@ -216,7 +216,7 @@ export const AIDE: Record<string, string> = {
   cartes: "Ta collection. Les cartes grises se gagnent en jouant.",
   arbre: "D'où vient chaque civilisation, et qui vient après qui.",
   aventure: "Suis la route du lapis-lazuli, des mines d'Afghanistan jusqu'à Ur.",
-  reglages: "Change le fond, les couleurs, la voix, et cherche les mises à jour.",
+  reglages: "Choisis le fond, les couleurs, et ton conteur : Kubaba la cabaretière, Lu-Nanna le vieux scribe ou moi, Še. Fais défiler les molettes pour entendre les voix, règle graves, aigus et vitesse, puis garde la voix. Tu y trouves aussi les mises à jour et tes signalements.",
   sources: "D'où viennent les textes, les dates et les photos, et leurs licences.",
   recherche: "Écris un nom : une ville, une époque, une tablette.",
 };

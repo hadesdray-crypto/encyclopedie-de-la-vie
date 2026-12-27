@@ -41,7 +41,7 @@ export function Traducteur() {
           <button className="large-bouton pierre bleu" onClick={traduire}>Traduire</button>
           {res && <>
             <div className="texte-entier pierre-fond"><div className="etage-titre">Phrase automatique (approximative)</div><p className="fr">{res.phrase || "—"}</p>
-              <button className="voix pierre" onClick={() => parler(res.phrase)}>🔊 Écouter</button></div>
+              <button className="voix pierre" onClick={() => parler(res.phrase)}><img className="ic" src="img/boutons/bouton-voix.webp" alt="" />Écouter</button></div>
             <div className="etage-titre">Mot à mot</div>
             {res.mots.map((m, i) => (
               <div key={i} className="point pierre-fond">

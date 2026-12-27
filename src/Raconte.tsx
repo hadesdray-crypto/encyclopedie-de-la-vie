@@ -1,0 +1,71 @@
+// Le mode « Raconte-moi » : le conteur choisi lit toute la page, morceau par morceau, en surlignant ce qu'il lit.
+// Le mode reste allumé quand on change de page : il reprend la lecture sur la nouvelle page.
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { auHasard, conteurDe } from "./lib/conteurs";
+import { useReglages } from "./lib/reglages";
+import { parler, taire } from "./lib/voix";
+
+type Morceau = { t: string; el?: HTMLElement };
+const CUNEIFORME = /[\u{12000}-\u{1254F}]/gu;
+
+function morceaux(zone: HTMLElement, titre: string, id: string): Morceau[] {
+  const c = conteurDe(id);
+  // [data-recit] : un bloc fermé (carte repliée…) qui donne lui-même le texte à raconter.
+  const sel = ".page h2, .page h3, .page p, .page li, .page .analyse, .page .etage-titre, .page .fr-ph, .page [data-recit]";
+  let els = [...zone.querySelectorAll<HTMLElement>(sel)].filter((e) => (e.dataset.recit || !e.closest("button, [data-recit]")) && !e.closest(".raconte, .bulle, .voile, nav, input, textarea") && e.offsetParent !== null);
+  els = els.filter((e) => !els.some((o) => o !== e && o.contains(e)));
+  const out: Morceau[] = [{ t: `${auHasard(c.intros)} ${titre}.` }];
+  let premierTitre = true;
+  for (const el of els) {
+    const t = (el.dataset.recit || el.innerText).replace(CUNEIFORME, "").replace(/[›‹↗▼▲·]/g, " ").replace(/\s+/g, " ").trim();
+    if (!/[a-zà-ÿ]{2}/i.test(t)) continue;
+    if (/^H[23]$/.test(el.tagName)) { if (!premierTitre && Math.random() < 0.6) out.push({ t: auHasard(c.relances) }); premierTitre = false; }
+    out.push({ t, el });
+  }
+  out.push({ t: auHasard(c.fins) });
+  return out;
+}
+
+export function Raconte({ zone, titre, portrait, arreter }: { zone: RefObject<HTMLElement | null>; titre: string; portrait: (id: string) => ReactNode; arreter: () => void }) {
+  const r = useReglages();
+  const id = r.conteur ?? "kubaba";
+  const c = conteurDe(id);
+  const [liste, setListe] = useState<Morceau[]>([]);
+  const [i, setI] = useState(0);
+  const [pause, setPause] = useState(false);
+  const actuel = useRef<HTMLElement | null>(null);
+
+  // On attend que la page soit affichée, puis on prépare la lecture.
+  useEffect(() => {
+    const t = setTimeout(() => { if (zone.current) { setListe(morceaux(zone.current, titre, id)); setI(0); setPause(false); } }, 450);
+    return () => { clearTimeout(t); taire(); actuel.current?.classList.remove("lu-actuel"); };
+  }, [titre, id]);
+
+  useEffect(() => {
+    if (!liste.length || pause) return;
+    const m = liste[i];
+    actuel.current?.classList.remove("lu-actuel");
+    actuel.current = m?.el ?? null;
+    if (m?.el) { m.el.classList.add("lu-actuel"); m.el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    if (!m) { actuel.current = null; return; }
+    parler(m.t, () => setI((k) => k + 1), id);
+  }, [liste, i, pause]);
+
+  const fini = liste.length > 0 && i >= liste.length;
+  const aller = (k: number) => { taire(); setPause(false); setI(Math.max(0, Math.min(liste.length - 1, k))); };
+  return (
+    <div className="raconte pierre-fond" role="region" aria-label="Le conteur raconte">
+      <div className="raconte-tete">
+        <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{portrait(id)}</span>
+        <div className="raconte-texte"><b>{c.nom} raconte</b><span>{fini ? "C'est fini pour cette page." : liste[i]?.t ?? "…"}</span></div>
+      </div>
+      <div className="raconte-boutons">
+        <button className="puce" onClick={() => aller(i - 1)} disabled={i <= 0}>‹ Avant</button>
+        {fini ? <button className="puce actif" onClick={() => aller(0)}>Relire</button>
+          : <button className="puce actif" onClick={() => { if (pause) setPause(false); else { taire(); setPause(true); } }}>{pause ? "Reprendre" : "Pause"}</button>}
+        <button className="puce" onClick={() => aller(i + 1)} disabled={fini || i >= liste.length - 1}>Après ›</button>
+        <button className="puce" onClick={() => { taire(); arreter(); }}>Arrêter</button>
+      </div>
+    </div>
+  );
+}
