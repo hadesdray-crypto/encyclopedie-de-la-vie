@@ -45,17 +45,22 @@ function Pierre({ children, onClick, couleur, className = "" }: { children: Reac
   return <button className={"pierre " + className} style={couleur ? { background: couleur } : undefined} onClick={onClick}>{children}</button>;
 }
 
-// --- Še, le grain d'orge guide ---
+// --- Épi, l'épi d'orge guide ---
 function Se({ taille = 58 }: { taille?: number }) {
+  // Épi d'orge : l'orge donnait à la fois le pain et la bière à Sumer.
   return (
     <svg viewBox="0 0 60 60" width={taille} height={taille} aria-hidden="true">
-      <path d="M30 4 C 33 0, 36 0, 35 6" stroke="#B88A3A" strokeWidth="2" fill="none" />
-      <ellipse cx="30" cy="33" rx="17" ry="24" fill="#E3B45C" stroke="#9A6B25" strokeWidth="2" />
-      <path d="M30 12 C 26 25, 26 42, 30 55" stroke="#C3923F" strokeWidth="2" fill="none" />
-      <circle cx="23" cy="30" r="3.2" fill="#3B2616" /><circle cx="37" cy="30" r="3.2" fill="#3B2616" />
-      <circle cx="24" cy="29" r="1" fill="#fff" /><circle cx="38" cy="29" r="1" fill="#fff" />
-      <path d="M24 39 Q30 44 36 39" stroke="#3B2616" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      <circle cx="19" cy="37" r="2.6" fill="#E58C6A" opacity=".6" /><circle cx="41" cy="37" r="2.6" fill="#E58C6A" opacity=".6" />
+      <g stroke="#B88A3A" strokeWidth="1.3" strokeLinecap="round" fill="none">
+        <path d="M22 12 L12 0" /><path d="M27 9 L24 0" /><path d="M33 9 L36 0" /><path d="M38 12 L48 0" /><path d="M21 20 L7 9" /><path d="M39 20 L53 9" />
+      </g>
+      <path d="M30 50 C 30 54, 29 57, 28 60" stroke="#8C9A3A" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <path d="M29.5 54 C 36 52, 40 55, 42 59 C 37 58, 33 57, 29.5 54 Z" fill="#9DAA45" />
+      <ellipse cx="24" cy="14" rx="6.5" ry="4.6" transform="rotate(-38 24 14)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="36" cy="14" rx="6.5" ry="4.6" transform="rotate(38 36 14)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="24" cy="22" rx="6.5" ry="4.6" transform="rotate(-38 24 22)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="36" cy="22" rx="6.5" ry="4.6" transform="rotate(38 36 22)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="24" cy="30" rx="6.5" ry="4.6" transform="rotate(-38 24 30)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="36" cy="30" rx="6.5" ry="4.6" transform="rotate(38 36 30)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="24" cy="38" rx="6.5" ry="4.6" transform="rotate(-38 24 38)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="36" cy="38" rx="6.5" ry="4.6" transform="rotate(38 36 38)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="24" cy="46" rx="6.5" ry="4.6" transform="rotate(-38 24 46)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" /><ellipse cx="36" cy="46" rx="6.5" ry="4.6" transform="rotate(38 36 46)" fill="#E8BC62" stroke="#9A6B25" strokeWidth="1.4" />
+      <ellipse cx="30" cy="30" rx="9.5" ry="15" fill="#F0CB78" stroke="#9A6B25" strokeWidth="1.4" />
+      <circle cx="26.3" cy="27.5" r="2.4" fill="#3B2616" /><circle cx="33.7" cy="27.5" r="2.4" fill="#3B2616" />
+      <circle cx="27" cy="26.8" r=".8" fill="#fff" /><circle cx="34.4" cy="26.8" r=".8" fill="#fff" />
+      <path d="M26 33.5 Q30 37.5 34 33.5" stroke="#3B2616" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+      <circle cx="23.5" cy="32" r="1.9" fill="#E58C6A" opacity=".6" /><circle cx="36.5" cy="32" r="1.9" fill="#E58C6A" opacity=".6" />
     </svg>
   );
 }
@@ -68,6 +73,7 @@ export function App() {
   const [quitter, setQuitter] = useState(false);
   const [raconte, setRaconte] = useState(false);
   const [signaler, setSignaler] = useState(false);
+  const [menuVoix, setMenuVoix] = useState(false);
   const ecran = pile[pile.length - 1];
   const zone = useRef<HTMLDivElement>(null);
 
@@ -107,6 +113,7 @@ export function App() {
           <button className="rond" aria-label="Retour" onClick={retour}><img src={B("bouton-retour")} alt="" /></button>
           <h1>{titre}</h1>
           <button className={"rond conteur-btn" + (raconte ? " allume" : "")} aria-label="Raconte-moi : le conteur lit la page" onClick={() => { if (raconte) taire(); setRaconte(!raconte); }}><img src={B("bouton-lecture")} alt="" /></button>
+          <button className="rond voix-btn" aria-label="Régler la voix du conteur" onClick={() => setMenuVoix(true)}><img src={B("bouton-voix")} alt="" /><span>Voix</span></button>
           <button className="rond aide" aria-label="Aide et signaler une erreur" onClick={() => { setBulle(true); parler(aide, undefined, "se"); }}>?</button>
         </header>
       )}
@@ -142,13 +149,13 @@ export function App() {
           </button>
         ))}
       </nav>
-      {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} portrait={(id) => id === "se" ? <Se taille={40} /> : <img src={conteurDe(id).image} alt="" />} arreter={() => setRaconte(false)} />}
+      {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} portrait={(id) => id === "se" ? <Se taille={40} /> : <img src={conteurDe(id).image} alt="" />} arreter={() => setRaconte(false)} reglerVoix={() => setMenuVoix(true)} menuOuvert={menuVoix} />}
       {r.guide && !raconte && (
-        <button className="guide" aria-label="Še, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide, undefined, "se"); else taire(); }}><Se /></button>
+        <button className="guide" aria-label="Épi, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide, undefined, "se"); else taire(); }}><Se /></button>
       )}
       {bulle && (
         <div className="bulle" role="dialog" onClick={() => { setBulle(false); taire(); }}>
-          <div className="bulle-tete"><Se taille={40} /><b>Še, grain d'orge de Sumer</b></div>
+          <div className="bulle-tete"><Se taille={40} /><b>Épi, l'épi d'orge de Sumer</b></div>
           <p>{aide}</p>
           <div className="ligne-boutons">
             <button className="puce" onClick={(e) => { e.stopPropagation(); setBulle(false); taire(); setRaconte(true); }}>Raconte-moi cette page</button>
@@ -169,6 +176,7 @@ export function App() {
           </div>
         </div>
       )}
+      {menuVoix && <MenuVoix fermer={() => setMenuVoix(false)} accueil={() => { setMenuVoix(false); racine("accueil"); }} reglages={() => { setMenuVoix(false); aller("reglages"); }} />}
       {signaler && <Signaler page={titre ?? "Accueil"} fermer={() => setSignaler(false)} />}
       {entree && <Entree onFin={() => { setEntree(false); changer({ entreeVue: true }); }} />}
     </div>
@@ -318,7 +326,7 @@ function Frise({ aller }: { aller: (e: string, p?: string) => void }) {
       <p className="note">Depuis le tout début : les premiers villages, bien avant Sumer.</p>
       <div className="frise">
         {liste.map((e) => (
-          <button key={e.id} className="epoque pierre" onClick={() => aller("epoque", e.id)}>
+          <button key={e.id} className="epoque pierre" data-recit={`${e.nom}, de ${an(e.debut)} à ${an(e.fin)}. ${e.resume}`} onClick={() => aller("epoque", e.id)}>
             <img src={`img/epoques/${e.image}.webp`} alt="" />
             <div><small>{an(e.debut)} → {an(e.fin)}</small><b>{e.nom}</b><span>{e.resume}</span></div>
           </button>
@@ -669,22 +677,16 @@ function Reglages({ aller, revoir }: { aller: (e: string) => void; revoir: () =>
           <button key={t} className={"puce grande-puce" + (r.theme === t ? " actif" : "")} onClick={() => changer({ theme: t })}>{l}</button>
         ))}
       </div>
-      <h3>Še, le guide</h3>
-      <label className="coche"><input type="checkbox" checked={r.guide} onChange={(e) => changer({ guide: e.target.checked })} /> Afficher Še, le grain d'orge</label>
+      <h3>Épi, le guide</h3>
+      <label className="coche"><input type="checkbox" checked={r.guide} onChange={(e) => changer({ guide: e.target.checked })} /> Afficher Épi, l'épi d'orge</label>
       <h3>Le conteur</h3>
       <p className="note">Celui qui lit les pages quand tu touches le bouton « Raconte-moi » en haut, et tous les boutons « Écouter ».</p>
-      <div className="conteurs">
-        {CONTEURS.filter((c) => c.id !== "se").concat(CONTEURS.filter((c) => c.id === "se")).map((c) => (
-          <button key={c.id} className={"conteur-carte pierre" + ((r.conteur ?? "kubaba") === c.id ? " choisi" : "")} style={{ borderColor: c.couleur }} onClick={() => { changer({ conteur: c.id }); parler(c.essai, undefined, c.id); }}>
-            <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{c.id === "se" ? <Se taille={40} /> : <img src={c.image} alt="" />}</span>
-            <span><b>{c.nom}</b>, {c.titre}<br /><small>{c.qui}</small></span>
-          </button>
-        ))}
-      </div>
+      <ChoixConteur />
       <h3>La voix de {conteurDe(r.conteur).nom}</h3>
+      <p className="note">Tu peux aussi régler la voix depuis n'importe quelle page : touche le petit bouton « Voix » en haut.</p>
       <CadranVoix id={r.conteur ?? "kubaba"} />
-      <h3>La voix de Še (le guide)</h3>
-      {(r.conteur ?? "kubaba") !== "se" ? <CadranVoix id="se" /> : <p className="note">Še est déjà le conteur : sa voix se règle juste au-dessus.</p>}
+      <h3>La voix d'Épi (le guide)</h3>
+      {(r.conteur ?? "kubaba") !== "se" ? <CadranVoix id="se" /> : <p className="note">Épi est déjà le conteur : sa voix se règle juste au-dessus.</p>}
       <label className="curseur">Volume<input type="range" min={0.1} max={1} step={0.05} value={r.volume} onChange={(e) => changer({ volume: Number(e.target.value) })} /></label>
       <h3>L'entrée secrète</h3>
       <label className="coche"><input type="checkbox" checked={r.entree} onChange={(e) => changer({ entree: e.target.checked })} /> Le mur à chaque ouverture</label>
@@ -759,6 +761,46 @@ function Signaler({ page, fermer }: { page: string; fermer: () => void }) {
           <textarea className="champ-saisie zone-signal" autoFocus value={texte} onChange={(e) => setTexte(e.target.value)} placeholder="Ce qui ne va pas…" />
           <div className="ligne-boutons"><Pierre onClick={fermer}>Annuler</Pierre><Pierre couleur="#1F4E9C" onClick={() => texte.trim() && garder()}>Garder le signalement</Pierre></div>
         </>}
+      </div>
+    </div>
+  );
+}
+
+// --- Choix du conteur (réglages et menu « Voix ») ---
+function ChoixConteur({ compact }: { compact?: boolean }) {
+  const r = useReglages();
+  return (
+    <div className={"conteurs" + (compact ? " compacts" : "")}>
+      {CONTEURS.filter((c) => c.id !== "se").concat(CONTEURS.filter((c) => c.id === "se")).map((c) => (
+        <button key={c.id} className={"conteur-carte pierre" + ((r.conteur ?? "kubaba") === c.id ? " choisi" : "")} style={{ borderColor: c.couleur }} onClick={() => { changer({ conteur: c.id }); parler(c.essai, undefined, c.id); }}>
+          <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{c.id === "se" ? <Se taille={40} /> : <img src={c.image} alt="" />}</span>
+          {compact ? <span><b>{c.nom}</b><small>{c.titre}</small></span> : <span><b>{c.nom}</b>, {c.titre}<br /><small>{c.qui}</small></span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// --- Menu « Voix » : s'ouvre depuis n'importe quelle page, sans la quitter ---
+function MenuVoix({ fermer, accueil, reglages: tous }: { fermer: () => void; accueil: () => void; reglages: () => void }) {
+  const r = useReglages();
+  const c = conteurDe(r.conteur);
+  return (
+    <div className="voile voile-bas" onClick={fermer}>
+      <div className="feuille pierre-fond" role="dialog" aria-label="Réglages de la voix" onClick={(e) => e.stopPropagation()}>
+        <div className="feuille-tete"><h2>Régler la voix</h2><button className="puce" onClick={fermer}>Fermer</button></div>
+        <div className="feuille-corps">
+          <div className="etage-titre">1. Qui raconte ?</div>
+          <ChoixConteur compact />
+          <div className="etage-titre">2. La voix de {c.nom}</div>
+          <CadranVoix id={r.conteur ?? "kubaba"} />
+          <label className="curseur">Volume<input type="range" min={0.1} max={1} step={0.05} value={r.volume} onChange={(e) => changer({ volume: Number(e.target.value) })} /></label>
+        </div>
+        <div className="feuille-pied">
+          <Pierre onClick={accueil}><img className="ic" src={B("bouton-accueil")} alt="" />Accueil</Pierre>
+          <Pierre onClick={tous}><img className="ic" src={B("bouton-reglages")} alt="" />Tous les réglages</Pierre>
+          <Pierre couleur="#1F4E9C" onClick={fermer}>Retour à la page</Pierre>
+        </div>
       </div>
     </div>
   );

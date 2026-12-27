@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { auHasard, conteurDe } from "./lib/conteurs";
 import { useReglages } from "./lib/reglages";
 import { parler, taire } from "./lib/voix";
+import { dire } from "./lib/dire";
 
 type Morceau = { t: string; el?: HTMLElement };
 const CUNEIFORME = /[\u{12000}-\u{1254F}]/gu;
@@ -14,7 +15,7 @@ function morceaux(zone: HTMLElement, titre: string, id: string): Morceau[] {
   const sel = ".page h2, .page h3, .page p, .page li, .page .analyse, .page .etage-titre, .page .fr-ph, .page [data-recit]";
   let els = [...zone.querySelectorAll<HTMLElement>(sel)].filter((e) => (e.dataset.recit || !e.closest("button, [data-recit]")) && !e.closest(".raconte, .bulle, .voile, nav, input, textarea") && e.offsetParent !== null);
   els = els.filter((e) => !els.some((o) => o !== e && o.contains(e)));
-  const out: Morceau[] = [{ t: `${auHasard(c.intros)} ${titre}.` }];
+  const out: Morceau[] = [{ t: `${auHasard(c.intros)} ${c.annonce.replace("{t}", titre.charAt(0).toLowerCase() + titre.slice(1))}` }];
   let premierTitre = true;
   for (const el of els) {
     const t = (el.dataset.recit || el.innerText).replace(CUNEIFORME, "").replace(/[›‹↗▼▲·]/g, " ").replace(/\s+/g, " ").trim();
@@ -26,7 +27,7 @@ function morceaux(zone: HTMLElement, titre: string, id: string): Morceau[] {
   return out;
 }
 
-export function Raconte({ zone, titre, portrait, arreter }: { zone: RefObject<HTMLElement | null>; titre: string; portrait: (id: string) => ReactNode; arreter: () => void }) {
+export function Raconte({ zone, titre, portrait, arreter, reglerVoix, menuOuvert }: { zone: RefObject<HTMLElement | null>; titre: string; portrait: (id: string) => ReactNode; arreter: () => void; reglerVoix: () => void; menuOuvert: boolean }) {
   const r = useReglages();
   const id = r.conteur ?? "kubaba";
   const c = conteurDe(id);
@@ -39,7 +40,13 @@ export function Raconte({ zone, titre, portrait, arreter }: { zone: RefObject<HT
   useEffect(() => {
     const t = setTimeout(() => { if (zone.current) { setListe(morceaux(zone.current, titre, id)); setI(0); setPause(false); } }, 450);
     return () => { clearTimeout(t); taire(); actuel.current?.classList.remove("lu-actuel"); };
-  }, [titre, id]);
+  }, [titre]);
+  // Pendant le menu « Voix », la lecture attend ; en revenant, elle reprend avec la nouvelle voix.
+  const enPausePourMenu = useRef(false);
+  useEffect(() => {
+    if (menuOuvert) { if (!pause) { taire(); setPause(true); enPausePourMenu.current = true; } }
+    else if (enPausePourMenu.current) { enPausePourMenu.current = false; setPause(false); }
+  }, [menuOuvert]);
 
   useEffect(() => {
     if (!liste.length || pause) return;
@@ -57,7 +64,8 @@ export function Raconte({ zone, titre, portrait, arreter }: { zone: RefObject<HT
     <div className="raconte pierre-fond" role="region" aria-label="Le conteur raconte">
       <div className="raconte-tete">
         <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{portrait(id)}</span>
-        <div className="raconte-texte"><b>{c.nom} raconte</b><span>{fini ? "C'est fini pour cette page." : liste[i]?.t ?? "…"}</span></div>
+        <div className="raconte-texte"><b>{c.nom} raconte</b><span>{fini ? "C'est fini pour cette page." : (liste[i] ? dire(liste[i].t) : "…")}</span></div>
+        <button className="raconte-voix pierre" aria-label="Régler la voix" onClick={reglerVoix}><img src="img/boutons/bouton-reglages.webp" alt="" /><span>Voix</span></button>
       </div>
       <div className="raconte-boutons">
         <button className="puce" onClick={() => aller(i - 1)} disabled={i <= 0}>‹ Avant</button>

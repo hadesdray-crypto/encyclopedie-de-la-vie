@@ -196,9 +196,9 @@ export const QUESTIONS: Question[] = [
   { q: "Où a été trouvée la tablette du Déluge de Gilgamesh ?", choix: ["Ninive", "Ur", "Mari", "Jéricho"], bonne: 0, carte: "gilgamesh" },
 ];
 
-// Le guide : Še, le grain d'orge de Sumer (še = « orge » en sumérien).
+// Le guide : Épi, l'épi d'orge de Sumer (l'orge donnait le pain et la bière).
 export const AIDE: Record<string, string> = {
-  accueil: "Je suis Še, un grain d'orge de Sumer. Ici, choisis où aller : la frise du temps, la carte, les tablettes, les jeux.",
+  accueil: "Je suis Épi, un épi d'orge de Sumer. Ici, choisis où aller : la frise du temps, la carte, les tablettes, les jeux.",
   carte: "Fais tourner la Terre avec le doigt, zoome avec deux doigts. Touche un site pour y aller : sa fiche, l'époque, la vue du ciel et ce qu'on trouve sur Internet.",
   carte2d: "Fais glisser la barre du temps : les villes apparaissent à leur époque. Touche une ville pour lire sa fiche.",
   frise: "Toutes les époques, de la toute première à Babylone. Touche une époque pour l'ouvrir.",
@@ -216,7 +216,7 @@ export const AIDE: Record<string, string> = {
   cartes: "Ta collection. Les cartes grises se gagnent en jouant.",
   arbre: "D'où vient chaque civilisation, et qui vient après qui.",
   aventure: "Suis la route du lapis-lazuli, des mines d'Afghanistan jusqu'à Ur.",
-  reglages: "Choisis le fond, les couleurs, et ton conteur : Kubaba la cabaretière, Lu-Nanna le vieux scribe ou moi, Še. Fais défiler les molettes pour entendre les voix, règle graves, aigus et vitesse, puis garde la voix. Tu y trouves aussi les mises à jour et tes signalements.",
+  reglages: "Choisis le fond, les couleurs, et ton conteur : Kubaba la cabaretière, Lu-Nanna le vieux scribe ou moi, Épi. Fais défiler les molettes pour entendre les voix, règle graves, aigus et vitesse, puis garde la voix. Tu y trouves aussi les mises à jour et tes signalements.",
   sources: "D'où viennent les textes, les dates et les photos, et leurs licences.",
   recherche: "Écris un nom : une ville, une époque, une tablette.",
 };

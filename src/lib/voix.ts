@@ -3,6 +3,7 @@
 import { appeler, moduleDisponible } from "./natif";
 import { reglages } from "./reglages";
 import { conteurDe } from "./conteurs";
+import { dire } from "./dire";
 
 export type VoixTel = { cle: string; index: number; nom: string; reseau: boolean; genre: "femme" | "homme" | "?"; titre: string };
 export type ChoixConteur = { local?: string; reseau?: string; hauteur?: number; vitesse?: number };
@@ -53,7 +54,8 @@ async function voixPour(id: string, essai?: string): Promise<VoixTel | undefined
 
 let jeton = 0;
 /** Fait parler un conteur (par défaut celui choisi dans les réglages). `essai` : une voix à écouter tout de suite. */
-export function parler(texte: string, fin?: () => void, qui?: string, essai?: { cle?: string; hauteur?: number; vitesse?: number }) {
+export function parler(brut: string, fin?: () => void, qui?: string, essai?: { cle?: string; hauteur?: number; vitesse?: number }) {
+  const texte = dire(brut);
   const moi = ++jeton;
   const r = reglages();
   const id = qui ?? r.conteur ?? "kubaba";
