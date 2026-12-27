@@ -10,7 +10,7 @@ import { Bonhomme } from "./Bonhomme";
 
 const L = 64, HT = 72; // taille du personnage à l'écran
 type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne" | "frappe" | "fuite" | "scene" | "defaite";
-type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number; force?: number; peur?: number };
+type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number; force?: number; peur?: number; sol: number };
 const corps = new Map<string, Corps>(); // partagé : un personnage lancé peut en bousculer un autre
 
 // La balle de caoutchouc de Balam : elle rebondit partout, renverse les copains et secoue les boutons.
@@ -29,6 +29,10 @@ function secouer(x: number, y: number) {
   e.classList.remove("touche-balle"); void e.offsetWidth; e.classList.add("touche-balle");
 }
 
+// Le sol de chaque personnage : là où on l'a posé (gardé sur le téléphone, en fraction de l'écran).
+const CLE_SOLS = "civ-sols";
+function lireSols(): Record<string, { x: number; y: number }> { try { return JSON.parse(localStorage.getItem(CLE_SOLS) || "{}"); } catch { return {}; } }
+function garderSol(qui: string, x: number, y: number) { try { localStorage.setItem(CLE_SOLS, JSON.stringify({ ...lireSols(), [qui]: { x: x / window.innerWidth, y: y / window.innerHeight } })); } catch { /* rien */ } }
 function zone() {
   const h = window.innerHeight, w = window.innerWidth;
   return { g: 6, d: w - L - 6, h: Math.max(130, h * 0.45), b: h - 86 - HT };
@@ -48,7 +52,7 @@ export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cach
       const h = HISTOIRES.find((x) => (rg.activees?.[x.id] ?? 0) > maintenant && corps.has(x.a) && corps.has(x.b) && !(rg.vues ?? []).includes(x.id + "@" + rg.activees?.[x.id]));
       if (!h || Math.random() < 0.5) return;
       const a = corps.get(h.a)!, b = corps.get(h.b)!, z = zone(), mx = (z.g + z.d) / 2;
-      [a, b].forEach((c, i) => { c.etat = "scene"; c.but = { x: mx + (i ? 38 : -38), y: z.b }; c.dir = i ? -1 : 1; });
+      [a, b].forEach((c, i) => { c.etat = "scene"; c.but = { x: mx + (i ? 38 : -38), y: a.sol }; c.dir = i ? -1 : 1; });
       window.dispatchEvent(new CustomEvent("civ-etat"));
       window.setTimeout(() => setScene(h), 2600);
     }, 3000);
@@ -76,7 +80,9 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
 
   useEffect(() => {
     const z = zone();
-    const c: Corps = { x: z.d - rang * 70, y: z.b, vx: 0, vy: 0, etat: "repos", jusqu: performance.now() + 3000 + rang * 1500, dir: -1, rot: 0 };
+    const pose = lireSols()[qui];
+    const sol0 = pose ? Math.min(z.b, Math.max(80, pose.y * window.innerHeight)) : z.b;
+    const c: Corps = { x: pose ? Math.min(z.d, Math.max(z.g, pose.x * window.innerWidth)) : Math.max(z.g, z.d - rang * 70), y: sol0, sol: sol0, vx: 0, vy: 0, etat: "repos", jusqu: performance.now() + 3000 + rang * 1500, dir: -1, rot: 0 };
     corps.set(qui, c);
     let raf = 0, avant = performance.now();
     const montrer = () => {
@@ -102,8 +108,8 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
             window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k }));
           }
         });
-        if (c.y >= z.b && c.vy > 0) {
-          c.y = z.b;
+        if (c.y >= c.sol && c.vy > 0) {
+          c.y = c.sol;
           if (c.vy > 700) { c.vy = -c.vy * 0.35; c.vx *= 0.6; }
           else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui);
             // grosse chute : une bosse, et le médecin arrive
@@ -126,13 +132,13 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (cible) {
           const [k, o] = cible as [string, Corps], dx = o.x - c.x, dy = o.y - c.y;
           c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
-          if (best < 30) { o.etat = "vol"; o.vx = c.dir * 260; o.vy = -520; window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k })); parler(auHasard(PEUR_MOMIE), undefined, k); changer("repos"); c.jusqu = t + 3500; }
-          else { const v = 36 * dt; c.x += (dx / best) * v; c.y += (dy / best) * v; }
+          if (Math.abs(dx) < 30 && Math.abs(dy) < 60) { o.etat = "vol"; o.vx = c.dir * 260; o.vy = -520; window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k })); parler(auHasard(PEUR_MOMIE), undefined, k); changer("repos"); c.jusqu = t + 3500; }
+          else { const v = 36 * dt; c.x += Math.sign(dx) * Math.min(Math.abs(dx), v); }
         } else if (c.etat === "marche") changer("repos");
       } else if ((c.etat === "repos" || c.etat === "marche") && qui !== "momie" && corps.has("momie") && ["repos", "marche"].includes(corps.get("momie")!.etat) && Math.hypot(corps.get("momie")!.x - c.x, corps.get("momie")!.y - c.y) < 115) {
         // tout le monde fuit la momie
         const m = corps.get("momie")!;
-        c.but = { x: m.x < c.x ? z.d - Math.random() * 40 : z.g + Math.random() * 40, y: z.h + Math.random() * (z.b - z.h) };
+        c.but = { x: m.x < c.x ? z.d - Math.random() * 40 : z.g + Math.random() * 40, y: c.sol };
         c.dir = c.but.x < c.x ? -1 : 1; changer("fuite");
         if (t - (c.peur ?? 0) > 9000 && Math.random() < 0.6) { c.peur = t; parler(auHasard(PEUR_MOMIE), undefined, qui); }
       } else if (c.etat === "sonne") {
@@ -142,7 +148,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (d < 3) { changer("repos"); c.jusqu = t + 4000 + Math.random() * 9000; }
         else { const v = 55 * dt; c.x += (dx / d) * Math.min(v, d); c.y += (dy / d) * Math.min(v, d); }
       } else if (qui === "balam" && balle.actif && (c.etat === "repos" || c.etat === "marche") && t > c.jusqu) {
-        const sol = z.b + HT - 12, bx = balle.x - L / 2, dx = bx - c.x, pres = Math.abs(dx) < 26 && balle.y > sol - 70;
+        const sol = c.sol + HT - 12, bx = balle.x - L / 2, dx = bx - c.x, pres = Math.abs(dx) < 26 && balle.y > sol - 70;
         if (pres && t - balle.dernierCoup > 700) {
           // coup de hanche !
           balle.dernierCoup = t; balle.vx = (Math.random() < 0.5 ? -1 : 1) * (450 + Math.random() * 650); balle.vy = -(900 + Math.random() * 700);
@@ -150,15 +156,15 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
           if (Math.random() < 0.12) { c.jusqu = t + 6000; window.setTimeout(() => parler(auHasard(FAITS_BALAM), undefined, "balam"), 400); }
         } else {
           c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
-          c.x += Math.sign(dx) * Math.min(Math.abs(dx), 150 * dt); c.y += (z.b - c.y) * Math.min(1, dt * 3);
+          c.x += Math.sign(dx) * Math.min(Math.abs(dx), 150 * dt); c.y += (c.sol - c.y) * Math.min(1, dt * 3);
         }
       } else if (c.etat === "frappe" as Etat) {
         if (t > c.jusqu) changer("repos");
       } else if (c.etat === "repos" && promenade && t > c.jusqu) {
-        c.but = { x: z.g + Math.random() * (z.d - z.g), y: z.h + Math.random() * (z.b - z.h) };
+        c.but = { x: z.g + Math.random() * (z.d - z.g), y: c.sol };
         c.dir = c.but.x < c.x ? -1 : 1; changer("marche");
       }
-      if (c.y > z.b && c.etat !== "tenu") c.y = z.b;
+      if (c.y > c.sol && c.etat !== "tenu" && c.etat !== "vol") c.y = c.sol;
       montrer();
       raf = requestAnimationFrame(tic);
     };
@@ -183,7 +189,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
     const dx = e.clientX - g.sx, dy = e.clientY - g.sy, now = performance.now();
     g.trace.push({ t: now, x: e.clientX, y: e.clientY }); g.trace = g.trace.filter((p) => now - p.t < 110);
     if (g.mode === "attente" && Math.hypot(dx, dy) > 12) { g.mode = "glisse"; clearTimeout(g.minuteur); }
-    if (g.mode === "tenu") { const k = c(), z = zone(); k.x = Math.min(z.d, Math.max(z.g, g.ox + dx)); k.y = Math.min(z.b + 10, Math.max(60, g.oy + dy)); }
+    if (g.mode === "tenu") { const k = c(), z = zone(); k.x = Math.min(z.d, Math.max(z.g, g.ox + dx)); k.y = Math.min(z.b, Math.max(80, g.oy + dy)); }
   };
   const haut = () => {
     const g = geste.current; if (!g.bas) return; g.bas = false; clearTimeout(g.minuteur);
@@ -196,7 +202,8 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
       k.vx = Math.max(-1800, Math.min(1800, vx)); k.vy = Math.max(-1900, Math.min(900, vy)); k.etat = "vol"; k.dir = vx < 0 ? -1 : 1;
       setVue({ etat: "vol", dir: k.dir });
     } else if (g.mode === "tenu") {
-      k.etat = "repos"; k.jusqu = performance.now() + 8000; if (k.y < zone().b) { k.etat = "vol"; k.vx = 0; k.vy = 0; }
+      // posé du doigt : il reste là, et cette hauteur devient la ligne de sol où il se promène
+      k.sol = k.y; k.etat = "repos"; k.jusqu = performance.now() + 8000; garderSol(qui, k.x, k.y);
       setVue({ etat: k.etat, dir: k.dir });
     } else if (g.mode === "attente") {
       // un toucher : le compagnon ouvre son menu ; un copain dit coucou
@@ -227,7 +234,7 @@ function Balle() {
     let raf = 0, avant = performance.now(), dernierSecoue = 0;
     const tic = (t: number) => {
       const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
-      const z = zone(), sol = z.b + HT - 12, R = 11;
+      const z = zone(), sol = (corps.get("balam")?.sol ?? z.b) + HT - 12, R = 11;
       if (!g.current.bas) {
         balle.vy += 2200 * dt; balle.x += balle.vx * dt; balle.y += balle.vy * dt;
         if (balle.x < R) { balle.x = R; balle.vx = Math.abs(balle.vx) * 0.8; }
@@ -271,7 +278,7 @@ function Medecin() {
     const blesse = (e: Event) => {
       if (occupe) return; occupe = true;
       const k = (e as CustomEvent).detail as string, z = zone();
-      const p = { x: z.d + 70, y: z.b };
+      const p = { x: z.d + 70, y: corps.get(k)?.sol ?? z.b };
       setVisible(true); setSoin(false);
       const montrer = () => { if (el.current) { el.current.style.transform = `translate(${p.x}px, ${p.y}px)`; el.current.style.zIndex = "40"; } };
       let avant = performance.now(), phase: "va" | "soigne" | "part" = "va", fin = 0;
