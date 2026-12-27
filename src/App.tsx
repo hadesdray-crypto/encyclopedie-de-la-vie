@@ -11,7 +11,8 @@ import { CadranVoix } from "./ChoixVoix";
 import { CONTEURS, conteurDe, tousConteurs } from "./lib/conteurs";
 import { Bonhomme } from "./perso/Bonhomme";
 import { AtelierConteurs } from "./perso/Atelier";
-import { Compagnons } from "./perso/Compagnons";
+import { Compagnons, Scene } from "./perso/Compagnons";
+import { DUREE_ACTIVATION, HISTOIRES } from "./perso/histoires";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, reglages, useReglages } from "./lib/reglages";
@@ -531,11 +532,21 @@ function Jouer() {
   const [rep, setRep] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [gagnee, setGagnee] = useState<string | null>(null);
+  const [secrete, setSecrete] = useState<string | null>(null);
+  // Carte secrète : rare (environ 1 bonne réponse sur 12), et assurée pour un sans-faute.
+  const gagnerSecrete = (sur: boolean) => {
+    const reste = HISTOIRES.filter((h) => !(reglages().secretes ?? []).includes(h.id));
+    if (!reste.length || (!sur && Math.random() > 1 / 12)) return;
+    const h = reste[Math.floor(Math.random() * reste.length)];
+    changer({ secretes: [...(reglages().secretes ?? []), h.id] }); setSecrete(h.titre); son("bon");
+  };
+  useEffect(() => { if (n >= serie.length && score === serie.length) gagnerSecrete(true); }, [n >= serie.length]);
   if (n >= serie.length) {
     return (
       <div className="page centre-txt">
         <Se taille={90} />
         <h2>{score} / {serie.length}</h2>
+        {secrete && <div className="carte-secrete-gagnee pierre-fond"><b>Carte secrète gagnée !</b><span>{secrete}</span><small>Va dans « Mes cartes » pour l'activer.</small></div>}
         <p className="gros">{score >= 8 ? "Digne d'un scribe d'Ur !" : score >= 5 ? "Bien joué, apprenti scribe." : "Continue : chaque partie fait gagner des cartes."}</p>
         <Pierre couleur="#A8572E" onClick={() => { setSerie(melange(QUESTIONS).slice(0, 10)); setN(0); setScore(0); setRep(null); }}>Rejouer</Pierre>
       </div>
@@ -555,6 +566,7 @@ function Jouer() {
               if (i === q.bonne) {
                 son("bon"); setScore(score + 1);
                 if (!r.cartes.includes(q.carte)) { changer({ cartes: [...r.cartes, q.carte] }); setGagnee(nomCarte(q.carte)); } else setGagnee(null);
+                setSecrete(null); gagnerSecrete(false);
               } else { son("faux"); setGagnee(null); }
             }}>{c}</button>
         ))}
@@ -563,7 +575,8 @@ function Jouer() {
         <div className="point pierre-fond">
           <b>{rep === q.bonne ? "Bonne réponse !" : `La réponse était : ${q.choix[q.bonne]}`}</b>
           {gagnee && <p>Nouvelle carte gagnée : <b>{gagnee}</b></p>}
-          <Pierre couleur="#1F4E9C" onClick={() => { setN(n + 1); setRep(null); setGagnee(null); }}>{n + 1 < serie.length ? "Question suivante ›" : "Voir le score"}</Pierre>
+          {secrete && <div className="carte-secrete-gagnee"><b>Carte secrète gagnée !</b><span>{secrete}</span><small>Va dans « Mes cartes » pour l'activer.</small></div>}
+          <Pierre couleur="#1F4E9C" onClick={() => { setN(n + 1); setRep(null); setGagnee(null); setSecrete(null); }}>{n + 1 < serie.length ? "Question suivante ›" : "Voir le score"}</Pierre>
         </div>
       )}
     </div>
@@ -582,6 +595,8 @@ function Cartes({ aller }: { aller: (e: string, p?: string) => void }) {
   }, []);
   return (
     <div className="page">
+      <CartesSecretes />
+      <h3>Les cartes des époques</h3>
       <p className="note">{r.cartes.length} / {toutes.length} cartes. Les cartes grises se gagnent dans « Jouer ».</p>
       <div className="grille-cartes">
         {toutes.map((c) => {
@@ -851,3 +866,40 @@ function MenuPerso({ fermer, actions }: { fermer: () => void; actions: Record<"r
   );
 }
 const auHasardListe = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+
+// --- Les cartes secrètes (histoires des personnages) ---
+function CartesSecretes() {
+  const r = useReglages();
+  const [revoir, setRevoir] = useState<string | null>(null);
+  const [, tic] = useState(0);
+  useEffect(() => { const t = window.setInterval(() => tic((x) => x + 1), 30000); return () => window.clearInterval(t); }, []);
+  const maintenant = Date.now();
+  const h = HISTOIRES.find((x) => x.id === revoir);
+  return (
+    <>
+      <h3>Les cartes secrètes</h3>
+      <p className="note">Très rares : on les gagne parfois en répondant juste dans « Jouer », et à coup sûr avec un sans-faute. Active une carte : pendant 30 minutes, si ses deux personnages sont sur l'écran, ils se retrouvent et te racontent leur secret.</p>
+      <div className="secretes">
+        {HISTOIRES.map((x) => {
+          const a = (r.secretes ?? []).includes(x.id);
+          const fin = r.activees?.[x.id] ?? 0, active = fin > maintenant;
+          const nomA = conteurDe(x.a).nom, nomB = conteurDe(x.b).nom;
+          return (
+            <div key={x.id} className={"secrete pierre-fond" + (a ? "" : " verrou") + (active ? " active" : "")}>
+              <div className="secrete-duo">{a ? <><Bonhomme qui={x.a} taille={x.a === "se" ? 30 : 50} buste={x.a !== "se"} /><Bonhomme qui={x.b} taille={x.b === "se" ? 30 : 50} buste={x.b !== "se"} /></> : <img src={B("bouton-cadenas")} alt="" className="secrete-cadenas" />}</div>
+              <div className="secrete-texte">
+                <b>{a ? x.titre : "Carte secrète ???"}</b>
+                {a && <small>Il faut {nomA} et {nomB} sur l'écran (menu du compagnon, « Faire venir »).</small>}
+                {a && <div className="ligne-boutons">
+                  <button className={"puce" + (active ? " actif" : "")} onClick={() => changer({ activees: { ...(r.activees ?? {}), [x.id]: Date.now() + DUREE_ACTIVATION } })}>{active ? `Active encore ${Math.ceil((fin - maintenant) / 60000)} min` : "Activer 30 minutes"}</button>
+                  {(r.vues ?? []).includes(x.id) && <button className="puce" onClick={() => setRevoir(x.id)}>Revoir la scène</button>}
+                </div>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {h && <Scene h={h} fin={() => setRevoir(null)} />}
+    </>
+  );
+}

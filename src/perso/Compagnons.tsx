@@ -1,14 +1,16 @@
 // Les personnages qui vivent sur l'écran, comme dans Footdex : ils se promènent, on les touche, on les déplace
 // (rester appuyé), on les lance d'un coup de doigt (ils volent, tombent, râlent). Toucher le compagnon ouvre son menu.
 import { useEffect, useRef, useState } from "react";
-import { auHasard, conteurDe, FAITS_BALAM, SOINS } from "../lib/conteurs";
+import { auHasard, conteurDe, FAITS_BALAM, PEUR_MOMIE, SOINS } from "../lib/conteurs";
+import { changer, reglages } from "../lib/reglages";
+import { DUREE_ACTIVATION, HISTOIRES, type Histoire } from "./histoires";
 import { useReglages } from "../lib/reglages";
 import { parler, useParleur } from "../lib/voix";
 import { Bonhomme } from "./Bonhomme";
 
 const L = 64, HT = 72; // taille du personnage à l'écran
-type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne" | "frappe";
-type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number; force?: number };
+type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne" | "frappe" | "fuite" | "scene" | "defaite";
+type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number; force?: number; peur?: number };
 const corps = new Map<string, Corps>(); // partagé : un personnage lancé peut en bousculer un autre
 
 // La balle de caoutchouc de Balam : elle rebondit partout, renverse les copains et secoue les boutons.
@@ -32,12 +34,32 @@ function zone() {
   return { g: 6, d: w - L - 6, h: Math.max(130, h * 0.45), b: h - 86 - HT };
 }
 
+export { Scene };
 export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cache: boolean }) {
   const r = useReglages();
-  if (cache || r.compagnonCache) return null;
   const principal = r.compagnon ?? "se";
   const liste = [principal, ...(r.copains ?? []).filter((c) => c !== principal)];
-  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}{liste.includes("balam") && <Balle />}{!liste.includes("asu") && <Medecin />}</>;
+  const [scene, setScene] = useState<Histoire | null>(null);
+  // Une carte secrète activée + ses deux personnages sur l'écran : ils se retrouvent et la scène se joue.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (scene) return;
+      const rg = reglages(), maintenant = Date.now();
+      const h = HISTOIRES.find((x) => (rg.activees?.[x.id] ?? 0) > maintenant && corps.has(x.a) && corps.has(x.b) && !(rg.vues ?? []).includes(x.id + "@" + rg.activees?.[x.id]));
+      if (!h || Math.random() < 0.5) return;
+      const a = corps.get(h.a)!, b = corps.get(h.b)!, z = zone(), mx = (z.g + z.d) / 2;
+      [a, b].forEach((c, i) => { c.etat = "scene"; c.but = { x: mx + (i ? 38 : -38), y: z.b }; c.dir = i ? -1 : 1; });
+      window.dispatchEvent(new CustomEvent("civ-etat"));
+      window.setTimeout(() => setScene(h), 2600);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [scene, liste.join()]);
+  if (cache || r.compagnonCache) return scene ? <Scene h={scene} fin={() => setScene(null)} /> : null;
+  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}{liste.includes("balam") && <Balle />}{!liste.includes("asu") && <Medecin />}{scene && <Scene h={scene} fin={() => {
+    const rg = reglages(); changer({ vues: [...(rg.vues ?? []), scene.id + "@" + rg.activees?.[scene.id], scene.id] });
+    [scene.a, scene.b].forEach((k) => { const c = corps.get(k); if (c) { c.etat = "repos"; c.jusqu = performance.now() + 4000; } });
+    window.dispatchEvent(new CustomEvent("civ-etat")); setScene(null);
+  }} />}</>;
 }
 
 function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string; principal: boolean; rang: number; promenade: boolean; ouvrirMenu: () => void }) {
@@ -45,6 +67,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
   const parleur = useParleur();
   const [vue, setVue] = useState<{ etat: Etat; dir: 1 | -1 }>({ etat: "repos", dir: 1 });
   const [blesse, setBlesse] = useState<"" | "bosse" | "pansement">("");
+  const [lambeaux, setLambeaux] = useState(0);
   useEffect(() => {
     const soigne = (e: Event) => { if ((e as CustomEvent).detail === qui) { setBlesse("pansement"); window.setTimeout(() => setBlesse(""), 20000); } };
     window.addEventListener("civ-soigne", soigne); return () => window.removeEventListener("civ-soigne", soigne);
@@ -84,9 +107,34 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
           if (c.vy > 700) { c.vy = -c.vy * 0.35; c.vx *= 0.6; }
           else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui);
             // grosse chute : une bosse, et le médecin arrive
-            if ((c.force ?? 0) > 1300 && qui !== "asu") { setBlesse("bosse"); window.dispatchEvent(new CustomEvent("civ-blesse", { detail: qui })); }
+            if ((c.force ?? 0) > 1300 && qui === "momie") { changer("defaite"); c.jusqu = t + 3800; setLambeaux(Date.now()); window.setTimeout(() => parler("Voilà… tout est remis en place. Mmmh.", undefined, "momie"), 3000); }
+            else if ((c.force ?? 0) > 1300 && qui !== "asu") { setBlesse("bosse"); window.dispatchEvent(new CustomEvent("civ-blesse", { detail: qui })); }
             c.force = 0; }
         }
+      } else if (c.etat === "defaite") {
+        if (t > c.jusqu) { changer("repos"); c.jusqu = t + 2000; }
+      } else if (c.etat === "scene") {
+        if (c.but) { const dx = c.but.x - c.x, dy = c.but.y - c.y, d = Math.hypot(dx, dy); if (d > 3) { const v = 90 * dt; c.x += (dx / d) * Math.min(v, d); c.y += (dy / d) * Math.min(v, d); } }
+      } else if (c.etat === "fuite" && c.but) {
+        const dx = c.but.x - c.x, dy = c.but.y - c.y, d = Math.hypot(dx, dy);
+        if (d < 4) { changer("repos"); c.jusqu = t + 3000; }
+        else { const v = 165 * dt; c.x += (dx / d) * Math.min(v, d); c.y += (dy / d) * Math.min(v, d); }
+      } else if (qui === "momie" && promenade && (c.etat === "repos" || c.etat === "marche") && t > c.jusqu) {
+        // la momie avance, les bras tendus, vers le copain le plus proche
+        let cible: [string, Corps] | null = null, best = 1e9;
+        corps.forEach((o, k) => { if (k === qui || o.etat === "vol" || o.etat === "tenu" || o.etat === "scene") return; const d = Math.hypot(o.x - c.x, o.y - c.y); if (d < best) { best = d; cible = [k, o]; } });
+        if (cible) {
+          const [k, o] = cible as [string, Corps], dx = o.x - c.x, dy = o.y - c.y;
+          c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
+          if (best < 30) { o.etat = "vol"; o.vx = c.dir * 260; o.vy = -520; window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k })); parler(auHasard(PEUR_MOMIE), undefined, k); changer("repos"); c.jusqu = t + 3500; }
+          else { const v = 36 * dt; c.x += (dx / best) * v; c.y += (dy / best) * v; }
+        } else if (c.etat === "marche") changer("repos");
+      } else if ((c.etat === "repos" || c.etat === "marche") && qui !== "momie" && corps.has("momie") && ["repos", "marche"].includes(corps.get("momie")!.etat) && Math.hypot(corps.get("momie")!.x - c.x, corps.get("momie")!.y - c.y) < 115) {
+        // tout le monde fuit la momie
+        const m = corps.get("momie")!;
+        c.but = { x: m.x < c.x ? z.d - Math.random() * 40 : z.g + Math.random() * 40, y: z.h + Math.random() * (z.b - z.h) };
+        c.dir = c.but.x < c.x ? -1 : 1; changer("fuite");
+        if (t - (c.peur ?? 0) > 9000 && Math.random() < 0.6) { c.peur = t; parler(auHasard(PEUR_MOMIE), undefined, qui); }
       } else if (c.etat === "sonne") {
         if (t > c.jusqu) { changer("repos"); c.jusqu = t + 2500; }
       } else if (c.etat === "marche" && c.but) {
@@ -116,8 +164,10 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
     };
     const bouscule = (e: Event) => { if ((e as CustomEvent).detail === qui) { c.etat = "vol"; setVue({ etat: "vol", dir: c.dir }); } };
     window.addEventListener("civ-bouscule", bouscule);
+    const maj = () => setVue({ etat: c.etat, dir: c.dir });
+    window.addEventListener("civ-etat", maj);
     montrer(); raf = requestAnimationFrame(tic);
-    return () => { cancelAnimationFrame(raf); corps.delete(qui); window.removeEventListener("civ-bouscule", bouscule); };
+    return () => { cancelAnimationFrame(raf); corps.delete(qui); window.removeEventListener("civ-bouscule", bouscule); window.removeEventListener("civ-etat", maj); };
   }, [qui, promenade]);
 
   const c = () => corps.get(qui)!;
@@ -159,10 +209,12 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
     <div ref={el} className={`marcheur e-${vue.etat}`} role="button" aria-label={principal ? `${conteurDe(qui).nom} : touche pour son menu, reste appuyé pour le déplacer, lance-le d'un coup de doigt` : conteurDe(qui).nom}
       onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut}>
       <div className="marcheur-sens" style={{ transform: `scaleX(${vue.dir})` }}>
-        <Bonhomme qui={qui} taille={qui === "se" ? 52 : L} parle={parleur === qui} joie={vue.etat === "vol" || vue.etat === "tenu"} />
+        <Bonhomme qui={qui} taille={qui === "se" ? 52 : L} parle={parleur === qui} joie={vue.etat === "vol" || vue.etat === "tenu" || vue.etat === "fuite"} className={qui === "momie" ? "bras-tendus" : ""} />
       </div>
       {vue.etat === "sonne" && <div className="etoiles"><i /><i /><i /></div>}
       {blesse && <div className={"blessure " + blesse} />}
+      {vue.etat === "defaite" && <div className="lambeaux" key={lambeaux}>{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 52 - 150}deg` }} />)}</div>}
+      {vue.etat === "scene" && <div className="point-scene">?</div>}
     </div>
   );
 }
@@ -253,6 +305,28 @@ function Medecin() {
   return (
     <div ref={el} className={"marcheur medecin" + (soin ? " e-soin" : " e-marche")} style={{ display: visible ? "block" : "none", pointerEvents: "none" }} aria-hidden="true">
       <div className="marcheur-sens" style={{ transform: `scaleX(${dir})` }}><Bonhomme qui="asu" taille={L} parle={parleur === "asu"} /></div>
+    </div>
+  );
+}
+
+/** La scène secrète : les deux personnages en grand, ils se parlent (bouche synchronisée), sans texte. */
+function Scene({ h, fin }: { h: Histoire; fin: () => void }) {
+  const parleur = useParleur();
+  const [i, setI] = useState(-1);
+  useEffect(() => { const t = window.setTimeout(() => setI(0), 700); return () => window.clearTimeout(t); }, []);
+  useEffect(() => {
+    if (i < 0) return;
+    if (i >= h.lignes.length) { const t = window.setTimeout(fin, 1200); return () => window.clearTimeout(t); }
+    const [qui, texte] = h.lignes[i];
+    parler(texte, () => window.setTimeout(() => setI((k) => k + 1), 350), qui);
+  }, [i]);
+  return (
+    <div className="scene-secrete" onClick={(e) => e.stopPropagation()}>
+      <div className="scene-titre">Histoire secrète<b>{h.titre}</b></div>
+      <div className="scene-duo">
+        {[h.a, h.b].map((k, n) => <div key={k} className={"scene-perso" + (parleur === k ? " parle" : "")} style={{ transform: `scaleX(${n ? -1 : 1})` }}><Bonhomme qui={k} taille={k === "se" ? 110 : 150} parle={parleur === k} /></div>)}
+      </div>
+      <button className="puce scene-passer" onClick={() => { fin(); }}>Passer</button>
     </div>
   );
 }

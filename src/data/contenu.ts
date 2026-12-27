@@ -214,7 +214,7 @@ export const AIDE: Record<string, string> = {
   monde: "Choisis une époque : la carte montre ce que faisaient les autres peuples connus au même moment.",
   pourquoi: "Bière ou pain ? Voici ce qui est prouvé et ce qui reste une hypothèse.",
   jouer: "Réponds juste pour gagner des cartes à collectionner.",
-  cartes: "Ta collection. Les cartes grises se gagnent en jouant.",
+  cartes: "Ta collection. Les cartes grises se gagnent en jouant. En haut, les cartes secrètes : active-en une, mets ses deux personnages sur l'écran, et ils te racontent leur secret.",
   arbre: "D'où vient chaque civilisation, et qui vient après qui.",
   aventure: "Suis la route du lapis-lazuli, des mines d'Afghanistan jusqu'à Ur.",
   reglages: "Choisis le fond, les couleurs, et ton conteur : Kubaba la cabaretière, Lu-Nanna le vieux scribe ou moi, Épi. Fais défiler les molettes pour entendre les voix, règle graves, aigus et vitesse, puis garde la voix. Tu y trouves aussi les mises à jour et tes signalements.",

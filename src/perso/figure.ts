@@ -35,6 +35,7 @@ export const TENUES: { nom: string; type: string; c1: string; c2: string; motif?
   { nom: "Pagne doré du pharaon", type: "pagne", c1: "#f6e7b0", c2: "#2b4a8c", epoque: "egypte" },
   { nom: "Châle à trèfles du roi-prêtre", type: "royal", c1: "#efe4cc", c2: "#a3342a", motif: "trefles", epoque: "indus" },
   { nom: "Pagne de coton", type: "pagne", c1: "#efe9d8", c2: "#b5703e", epoque: "indus" },
+  { nom: "Bandelettes de momie", type: "momie", c1: "#e9dfc4", c2: "#b8a77e", epoque: "egypte" },
   { nom: "Tenue de joueur de balle", type: "pagne", c1: "#8a5a2e", c2: "#e8b64a", epoque: "olmeques" },
 ];
 
@@ -46,7 +47,7 @@ export const ACCESSOIRES = [
   { id: "barbe-courte", nom: "Barbe courte" }, { id: "coiffe-ronde", nom: "Coiffe ronde (Hammurabi)" }, { id: "nemes", nom: "Némès du pharaon" },
   { id: "ousekh", nom: "Grand collier égyptien" }, { id: "khol", nom: "Yeux au khôl" }, { id: "fausse-barbe", nom: "Barbe postiche du pharaon" },
   { id: "plume", nom: "Plume dans les cheveux" }, { id: "lance", nom: "Lance de chasseur" },
-  { id: "sacoche", nom: "Sacoche de plantes (médecin)" }, { id: "ceinture-balle", nom: "Ceinture de joueur de balle" }, { id: "casque", nom: "Casque olmèque" }, { id: "genouillere", nom: "Genouillère" },
+  { id: "bandelettes-tete", nom: "Tête de momie" }, { id: "sacoche", nom: "Sacoche de plantes (médecin)" }, { id: "ceinture-balle", nom: "Ceinture de joueur de balle" }, { id: "casque", nom: "Casque olmèque" }, { id: "genouillere", nom: "Genouillère" },
 ];
 
 /** Habiller un conteur à la mode d'une époque, en un toucher. */
@@ -63,7 +64,7 @@ export const MODES: { epoque: string; nom: string; femme: Look; homme: Look }[] 
   { epoque: "babylone", nom: "Babylone", homme: { corps: 3, peau: 2, coiffure: 1, cheveux: 0, tenue: 13, acc: ["barbe", "coiffe-ronde", "bracelets", "sandales"] }, femme: { corps: 1, peau: 2, coiffure: 1, cheveux: 0, tenue: 14, acc: ["collier", "bandeau", "bracelets"] } },
   { epoque: "egypte", nom: "Égypte", homme: { corps: 5, peau: 3, coiffure: 6, cheveux: 0, tenue: 15, acc: ["ousekh", "khol", "sandales"] }, femme: { corps: 0, peau: 3, coiffure: 6, cheveux: 0, tenue: 16, acc: ["ousekh", "khol", "bracelets"] } },
   { epoque: "egypte", nom: "Pharaon", homme: { corps: 5, peau: 3, coiffure: 0, cheveux: 0, tenue: 17, acc: ["nemes", "fausse-barbe", "ousekh", "khol", "baton"] }, femme: { corps: 0, peau: 3, coiffure: 6, cheveux: 0, tenue: 16, acc: ["nemes", "ousekh", "khol"] } },
-  { epoque: "olmeques", nom: "Joueur de balle (Olmèques)", homme: { corps: 3, peau: 4, coiffure: 4, cheveux: 0, tenue: 20, acc: ["ceinture-balle", "casque", "genouillere", "collier"] }, femme: { corps: 0, peau: 4, coiffure: 2, cheveux: 0, tenue: 20, acc: ["ceinture-balle", "genouillere", "collier"] } },
+  { epoque: "olmeques", nom: "Joueur de balle (Olmèques)", homme: { corps: 3, peau: 4, coiffure: 4, cheveux: 0, tenue: 21, acc: ["ceinture-balle", "casque", "genouillere", "collier"] }, femme: { corps: 0, peau: 4, coiffure: 2, cheveux: 0, tenue: 21, acc: ["ceinture-balle", "genouillere", "collier"] } },
   { epoque: "indus", nom: "Indus", homme: { corps: 1, peau: 4, coiffure: 4, cheveux: 0, tenue: 18, acc: ["barbe-courte", "bandeau", "bracelets"] }, femme: { corps: 0, peau: 4, coiffure: 2, cheveux: 0, tenue: 19, acc: ["bracelets", "collier"] } },
 ];
 
@@ -82,6 +83,7 @@ function dessin(o: O, n: number): string {
   const a = (x: string) => o.acc.includes(x);
   const id = "f" + n, cx = 90, sw2 = o.sw * 0.8, top = 122, bot = 160, sk = o.sk;
   const TL = cx - sw2 / 2, TR = cx + sw2 / 2;
+  const momie = o.type === "momie";
   const torseNu = o.type === "kaunakes" || o.type === "pagne" || o.type === "peau";
   const torso = `M${TL} ${top + 10} Q${TL} ${top} ${TL + 10} ${top} L${TR - 10} ${top} Q${TR} ${top} ${TR} ${top + 10} L${TR + 2} ${bot - 6} Q${TR + 2} ${bot} ${TR - 6} ${bot} L${TL + 6} ${bot} Q${TL - 2} ${bot} ${TL - 2} ${bot - 6}Z`;
   const brow = o.coiffure === "gris" || o.hc === "#cfd4dc" ? "#9aa1ad" : "#2a2018";
@@ -113,13 +115,14 @@ function dessin(o: O, n: number): string {
   ${a("fausse-barbe") ? `<rect x="73" y="98" width="14" height="30" rx="3" fill="#14110d"/>${[104, 110, 116, 122].map((y) => `<path d="M74 ${y} H86" stroke="#e8b64a" stroke-width="1.6"/>`).join("")}` : ""}
   ${a("nemes") ? `<path d="M36 56 Q34 6 80 6 Q126 6 124 56 L134 104 L112 100 L114 50 Q80 36 46 50 L48 100 L26 104Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1.4"/>${[16, 26, 36].map((y) => `<path d="M40 ${y + 8} Q80 ${y - 6} 120 ${y + 8}" stroke="#2b4a8c" stroke-width="4" fill="none"/>`).join("")}${[60, 70, 80, 90].map((y) => `<path d="M30 ${y + 6} L46 ${y + 4} M114 ${y + 4} L130 ${y + 6}" stroke="#2b4a8c" stroke-width="4"/>`).join("")}<path d="M44 46 Q80 32 116 46" stroke="#2b4a8c" stroke-width="5" fill="none"/><path d="M80 10 q-5 7 0 14 q5 -7 0 -14" fill="#c0392b"/>` : ""}
   ${a("coiffe-ronde") ? `<path d="M36 48 Q36 10 80 10 Q124 10 124 48Z" fill="#7a2e2a"/><rect x="32" y="42" width="96" height="10" rx="5" fill="#e8b64a" stroke="#9a6b25" stroke-width="1"/>` : ""}
+  ${a("bandelettes-tete") ? `<path d="M38 60 Q36 14 80 14 Q124 14 122 60 Q124 96 80 100 Q36 96 38 60Z" fill="#e9dfc4"/>${[24, 34, 44, 74, 84, 92].map((y, i) => `<path d="M${40 + (i % 2) * 4} ${y} Q80 ${y + (i % 2 ? 8 : -6)} ${120 - (i % 2) * 4} ${y + 4}" stroke="#b8a77e" stroke-width="2.4" fill="none"/>`).join("")}<rect x="52" y="48" width="56" height="22" rx="8" fill="#3a2a1a"/><circle cx="68" cy="59" r="5" fill="#fff8d0"/><circle cx="92" cy="59" r="5" fill="#fff8d0"/><circle cx="69" cy="60" r="2" fill="#111"/><circle cx="93" cy="60" r="2" fill="#111"/>` : ""}
   ${a("casque") ? `<path d="M36 54 Q36 6 80 4 Q124 6 124 54 L126 80 L112 80 L114 52 Q80 38 46 52 L48 80 L34 80Z" fill="#6b4a2a" stroke="#3a2616" stroke-width="1.6"/><path d="M40 44 Q80 28 120 44" stroke="#e8b64a" stroke-width="4" fill="none"/>${[52, 66, 80, 94, 108].map((x) => `<circle cx="${x}" cy="22" r="3" fill="#8a6a3e"/>`).join("")}` : ""}
   ${a("plume") ? `<path d="M110 30 Q132 0 124 -14 Q114 6 106 28Z" fill="#6e4e2c" stroke="#3a2616" stroke-width="1"/>` : ""}
   ${a("bandeau") ? `<path d="M40 44 Q80 28 120 44 L120 51 Q80 35 40 51Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1"/><circle cx="80" cy="36" r="4" fill="#2b5aa8"/>` : ""}
   ${a("couronne") ? `<path d="M38 50 Q38 6 80 4 Q122 6 122 50Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1.6"/><path d="M38 46 Q80 32 122 46" stroke="#9a6b25" stroke-width="3" fill="none"/>${[52, 66, 80, 94, 108].map((x) => `<path d="M${x} 12 Q${x + 4} 26 ${x} 40" stroke="#c8962e" stroke-width="2" fill="none"/>`).join("")}` : ""}`;
   // Bras avec de vraies mains (doigts) ; les objets tenus suivent la main.
   const bras = (x: number, cls: string, dir: number) => `<g class="arm ${cls}" style="transform-origin:${x}px ${top + 8}px">
-    <rect x="${x - 6.5}" y="${top + 8}" width="13" height="32" rx="6.5" fill="${torseNu || o.type === "pagne" ? sk : o.c1}"/>
+    <rect x="${x - 6.5}" y="${top + 8}" width="13" height="32" rx="6.5" fill="${momie ? o.c1 : torseNu || o.type === "pagne" ? sk : o.c1}"/>${momie ? `<path d="M${x - 6} ${top + 16} l12 4 M${x - 6} ${top + 25} l12 4 M${x - 6} ${top + 34} l12 3" stroke="${o.c2}" stroke-width="1.6"/>` : ""}
     ${a("bracelets") ? `<rect x="${x - 7.5}" y="${top + 30}" width="15" height="4" rx="2" fill="#e8b64a"/>` : ""}
     <circle cx="${x + dir}" cy="${top + 42}" r="8" fill="${sk}"/>
     <ellipse cx="${x - dir * 6.5}" cy="${top + 39}" rx="2.6" ry="4.6" fill="${sk}" transform="rotate(${dir * 24} ${x - dir * 6.5} ${top + 39})"/>
@@ -133,10 +136,13 @@ function dessin(o: O, n: number): string {
   </g>`;
   const pied = (x: number) => `<ellipse cx="${x}" cy="${bot + 47}" rx="11" ry="5" fill="${sk}"/>${a("sandales") ? `<path d="M${x - 10} ${bot + 49} H${x + 10}" stroke="#7a4a24" stroke-width="3"/><path d="M${x - 5} ${bot + 43} L${x} ${bot + 47} L${x + 5} ${bot + 43}" stroke="#7a4a24" stroke-width="2" fill="none"/>` : ""}`;
   const lw = 17;
-  const jambes = o.type === "pagne" || o.type === "peau"
+  const jambes = momie
+    ? `<rect x="${cx - lw - 3}" y="${bot - 6}" width="${lw}" height="50" rx="6" fill="${o.c1}"/><rect x="${cx + 3}" y="${bot - 6}" width="${lw}" height="50" rx="6" fill="${o.c1}"/>${[6, 16, 26, 36].map((d) => `<path d="M${cx - lw - 3} ${bot + d} l${lw} 5 M${cx + 3} ${bot + d} l${lw} 5" stroke="${o.c2}" stroke-width="1.6"/>`).join("")}<path d="M${cx + lw} ${bot + 30} q10 14 4 24" stroke="${o.c1}" stroke-width="4" fill="none" class="lambeau-pend"/>`
+    : o.type === "pagne" || o.type === "peau"
     ? `<rect x="${cx - lw - 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/><rect x="${cx + 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/>${a("genouillere") ? `<rect x="${cx - lw - 4}" y="${bot + 22}" width="${lw + 2}" height="9" rx="3" fill="#6b4a2a"/>` : ""}`
     : "";
-  const jupe = o.type === "peau"
+  const jupe = momie ? ""
+    : o.type === "peau"
     ? `<path d="M${TL - 4} ${bot - 8} L${TR + 4} ${bot - 8} L${TR + 8} ${bot + 14} L${TR} ${bot + 22} L${cx + 6} ${bot + 16} L${cx - 4} ${bot + 26} L${TL - 2} ${bot + 18} L${TL - 9} ${bot + 22}Z" fill="${o.c1}" stroke="${o.c2}" stroke-width="1.6"/>${[[cx - 12, bot + 4], [cx + 10, bot + 10], [cx - 2, bot + 16]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${o.c2}" opacity=".6"/>`).join("")}`
     : o.type === "pagne"
     ? `<path d="M${TL - 4} ${bot - 8} L${TR + 4} ${bot - 8} L${TR + 8} ${bot + 20} Q${cx} ${bot + 26} ${TL - 8} ${bot + 20}Z" fill="${o.c1}" stroke="#00000030" stroke-width="1.2"/><path d="M${TL - 6} ${bot + 16} Q${cx} ${bot + 22} ${TR + 6} ${bot + 16}" stroke="${o.c2}" stroke-width="3" fill="none"/>`
@@ -148,7 +154,9 @@ function dessin(o: O, n: number): string {
        ${o.motif === "franges" ? [0, 1, 2, 3].map((i) => `<path d="M${TL - 6 - i * 3} ${bot + 6 + i * 11} H${TR + 6 + i * 3}" stroke="${o.c2}" stroke-width="2.6" stroke-dasharray="1.5 2" opacity=".9"/>`).join("") : ""}
        ${o.motif === "trefles" ? [[cx - 14, bot + 6], [cx + 10, bot + 14], [cx - 6, bot + 28], [cx + 16, bot + 34], [cx - 22, bot + 32]].map(([x, y]) => `<g fill="${o.c2}" opacity=".85"><circle cx="${x}" cy="${y - 2}" r="2.6"/><circle cx="${x - 2.4}" cy="${y + 1.6}" r="2.6"/><circle cx="${x + 2.4}" cy="${y + 1.6}" r="2.6"/></g>`).join("") : ""}
        ${o.type === "royal" || o.type === "robe" ? `<path d="M${TL - 15} ${bot + 42} Q${cx} ${bot + 48} ${TR + 15} ${bot + 42}" stroke="${o.c2}" stroke-width="4" fill="none" stroke-dasharray="${o.type === "royal" ? "2 2" : "0"}"/>` : ""}`;
-  const haut = torseNu
+  const haut = momie
+    ? `<path d="${torso}" fill="${o.c1}"/><g clip-path="url(#${id})">${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${TL - 4} ${top + 2 + i * 7} L${TR + 4} ${top + 8 + i * 7}" stroke="${o.c2}" stroke-width="1.8"/>`).join("")}</g>`
+    : torseNu
     ? `<path d="${torso}" fill="${sk}"/><path d="M${TL + 4} ${top + 4} Q${cx - 4} ${top + 16} ${TR - 2} ${bot - 6} L${TR + 2} ${bot - 6} L${TR + 2} ${top + 30} Q${cx + 8} ${top + 6} ${TL + 14} ${top - 1}Z" fill="${o.c1}" opacity="${o.type === "kaunakes" ? 0.95 : 0}"/><ellipse cx="${cx - 10}" cy="${top + 18}" rx="7" ry="3" fill="#00000014"/><ellipse cx="${cx + 10}" cy="${top + 18}" rx="7" ry="3" fill="#00000014"/>`
     : o.type === "fourreau"
     ? `<path d="${torso}" fill="${sk}"/><path d="M${TL + 2} ${top + 18} H${TR - 2} L${TR + 2} ${bot} H${TL - 2}Z" fill="${o.c1}"/><path d="M${TL + 8} ${top + 18} L${TL + 10} ${top} M${TR - 8} ${top + 18} L${TR - 10} ${top}" stroke="${o.c1}" stroke-width="5"/>`

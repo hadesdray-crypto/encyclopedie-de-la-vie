@@ -52,6 +52,17 @@ export const CONTEURS: Conteur[] = [
     coucou: ["Quelqu'un est blessé ?", "Oui ? Tout va bien ?"],
   },
   {
+    id: "momie", nom: "Nebou", titre: "la momie zombie d'Égypte", genre: "homme",
+    qui: "Une momie d'Égypte qui s'est réveillée. Elle avance les bras tendus, tout le monde s'enfuit… Si on la lance trop fort, ses bandelettes se défont !",
+    image: "", couleur: "#8a7a52", hauteur: 0.62, vitesse: 0.82, annonce: "Approche… je vais te raconter… {t}…",
+    essai: "Mmmh… Je suis Nebou… la momie… N'aie pas peur… je raconte bien.",
+    intros: ["Mmmh… Réveillé… Écoute…", "Trois mille ans de sommeil… et me voilà…", "Approche… n'aie pas peur…"],
+    relances: ["Mmmh… ensuite…", "Ce n'est pas fini…", "Écoute encore…"],
+    fins: ["Voilà… Je retourne dormir…", "Fini… Où est mon sarcophage ?", "C'est tout… Mmmh…"],
+    aie: ["Mes bandelettes ! Ne regarde pas !", "Ouuuh… Je me défais de partout !", "Hé ! Trois mille ans, et on me lance encore !"],
+    coucou: ["Mmmh… Tu m'appelles ?", "Câlin ? Non ? Dommage…"],
+  },
+  {
     id: "se", nom: "Épi", titre: "l'épi d'orge de Sumer", genre: "enfant",
     qui: "Le petit guide de l'appli. Un épi d'orge : à Sumer, la même orge servait à faire le pain et la bière. Lequel des deux a fait naître les villes ? On ne sait toujours pas ! Il parle vite et il est curieux de tout.",
     image: "", couleur: "#C8962E", hauteur: 1.35, vitesse: 1.05, annonce: "Aujourd'hui, on découvre : {t} !",
@@ -109,3 +120,5 @@ export const SOINS = [
   "En Égypte, un vieux papyrus de médecine explique déjà comment soigner les blessures.",
   "Voilà ! Et la prochaine fois, évite de te faire lancer !",
 ];
+
+export const PEUR_MOMIE = ["Aaah ! La momie !", "Au secours, elle arrive !", "Ne me touche pas, Nebou !", "Cours, cours !"];

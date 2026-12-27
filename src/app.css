@@ -409,3 +409,30 @@ div.brique{pointer-events:none}
 .blessure.pansement{width:30px;height:9px;left:17px;top:6px;background:#f4ecd8;border:1.5px solid #b98d5c;border-radius:3px;transform:rotate(-12deg)}
 .marcheur.e-soin .marcheur-sens>div{animation:soin .6s ease-in-out infinite}
 @keyframes soin{50%{transform:translateY(5px) rotate(-6deg)}}
+
+.bras-tendus .armL,.bras-tendus .armR{transform:rotate(-70deg)!important;animation:none!important}
+.bras-tendus .armR{transform:rotate(70deg)!important}
+.lambeaux{position:absolute;left:32px;top:30px;pointer-events:none}
+.lambeaux i{position:absolute;width:18px;height:5px;background:#e9dfc4;border:1px solid #b8a77e;border-radius:2px;animation:lambeau 3.6s ease-out forwards;transform:rotate(var(--a))}
+@keyframes lambeau{0%{transform:rotate(var(--a)) translateX(0)}30%{transform:rotate(var(--a)) translateX(46px)}80%{transform:rotate(var(--a)) translateX(46px)}100%{transform:rotate(var(--a)) translateX(0);opacity:.2}}
+.marcheur.e-defaite .marcheur-sens{opacity:.55}
+.marcheur.e-fuite .marcheur-sens>div{animation:pas .25s ease-in-out infinite}
+.point-scene{position:absolute;left:22px;top:-26px;width:22px;height:22px;border-radius:50%;background:#F7D88A;color:#3b2616;font-weight:900;text-align:center;line-height:22px;border:2px solid #9a6b25;animation:flotte 1s ease-in-out infinite}
+.scene-secrete{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 60%,rgba(60,35,10,.55),rgba(10,5,2,.92));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:apparait .5s}
+@keyframes apparait{from{opacity:0}}
+.scene-titre{color:#F7D88A;text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.scene-titre b{display:block;font-family:Fraunces,serif;font-size:22px;text-transform:none;letter-spacing:0;color:#FBF1DE;margin-top:4px}
+.scene-duo{display:flex;align-items:flex-end;gap:6px}
+.scene-perso{transition:filter .3s}.scene-perso:not(.parle){filter:brightness(.75)}
+.scene-passer{margin-top:12px}
+
+.carte-secrete-gagnee{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;background:linear-gradient(135deg,#F7D88A,#C8962E)!important;color:#3b2616;margin:8px 0;text-align:center;animation:apparait .5s}
+.carte-secrete-gagnee b{font-family:Fraunces,serif;font-size:18px}
+.secretes{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.secrete{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:2px solid #C8962E}
+.secrete.verrou{filter:grayscale(.8);opacity:.75;border-color:var(--bord)}
+.secrete.active{box-shadow:0 0 0 3px #F7D88A,0 0 14px #F7D88A}
+.secrete-duo{display:flex;align-items:flex-end;flex:none;min-width:70px;justify-content:center}
+.secrete-cadenas{width:40px;height:40px}
+.secrete-texte{display:flex;flex-direction:column;gap:3px;min-width:0}.secrete-texte small{opacity:.8;font-size:12px}
+.scene-secrete{background:radial-gradient(circle at 50% 55%,#5a3a1a 0%,#24140a 55%,#0c0604 100%)!important}
+.marcheur{-webkit-user-select:none}
