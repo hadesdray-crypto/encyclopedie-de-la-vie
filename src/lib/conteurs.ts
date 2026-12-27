@@ -41,6 +41,17 @@ export const CONTEURS: Conteur[] = [
     coucou: ["Tu veux jouer ?", "Oui ? Vite, ma balle roule !"],
   },
   {
+    id: "asu", nom: "Ninazu", titre: "l'asû, le médecin de Sumer", genre: "homme",
+    qui: "À Sumer et à Babylone, l'asû soignait avec des plantes, des onguents et des bandages. Dès qu'un copain tombe trop fort, il accourt avec sa sacoche.",
+    image: "", couleur: "#3e7a5a", hauteur: 0.85, vitesse: 0.95, annonce: "Laisse-moi t'expliquer {t}, calmement.",
+    essai: "Bonjour, je suis Ninazu, l'asû. Un bobo ? Ma sacoche de plantes est toujours prête.",
+    intros: ["Respire bien, et écoute.", "Assieds-toi, je vais t'expliquer.", "Pas de panique, je raconte."],
+    relances: ["Ensuite…", "Voyons la suite.", "Continuons doucement."],
+    fins: ["Voilà. Prends soin de toi !", "C'est fini. Bois de l'eau, surtout !", "Terminé. Repose-toi un peu."],
+    aie: ["Aïe ! Même le médecin a besoin d'un médecin !", "Ouille… Je me soignerai tout seul.", "Hé ! Je suis là pour soigner, pas pour voler !"],
+    coucou: ["Quelqu'un est blessé ?", "Oui ? Tout va bien ?"],
+  },
+  {
     id: "se", nom: "Épi", titre: "l'épi d'orge de Sumer", genre: "enfant",
     qui: "Le petit guide de l'appli. Un épi d'orge : à Sumer, la même orge servait à faire le pain et la bière. Lequel des deux a fait naître les villes ? On ne sait toujours pas ! Il parle vite et il est curieux de tout.",
     image: "", couleur: "#C8962E", hauteur: 1.35, vitesse: 1.05, annonce: "Aujourd'hui, on découvre : {t} !",
@@ -88,4 +99,13 @@ export const FAITS_BALAM = [
   "Pendant que je joue, à Babylone, Hammurabi fait graver ses lois sur une grande pierre.",
   "Les Olmèques, mon peuple, ont sculpté des têtes géantes en pierre, avec des casques comme le mien !",
   "Les Sumériens ont inventé l'écriture vers 3300 avant Jésus-Christ. Moi j'ai inventé le rebond !",
+];
+
+/** Ce que dit le médecin en soignant (faits : asû mésopotamien, lois de Hammurabi, papyrus Edwin Smith). */
+export const SOINS = [
+  "Un peu d'onguent de plantes, un bandage, et ça ira mieux.",
+  "À Babylone, les lois de Hammurabi fixaient même le prix des soins du médecin !",
+  "Ne bouge pas. Un emplâtre de farine et de plantes, comme on faisait à Sumer.",
+  "En Égypte, un vieux papyrus de médecine explique déjà comment soigner les blessures.",
+  "Voilà ! Et la prochaine fois, évite de te faire lancer !",
 ];

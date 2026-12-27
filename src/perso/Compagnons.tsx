@@ -1,14 +1,14 @@
 // Les personnages qui vivent sur l'écran, comme dans Footdex : ils se promènent, on les touche, on les déplace
 // (rester appuyé), on les lance d'un coup de doigt (ils volent, tombent, râlent). Toucher le compagnon ouvre son menu.
 import { useEffect, useRef, useState } from "react";
-import { auHasard, conteurDe, FAITS_BALAM } from "../lib/conteurs";
+import { auHasard, conteurDe, FAITS_BALAM, SOINS } from "../lib/conteurs";
 import { useReglages } from "../lib/reglages";
 import { parler, useParleur } from "../lib/voix";
 import { Bonhomme } from "./Bonhomme";
 
 const L = 64, HT = 72; // taille du personnage à l'écran
 type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne" | "frappe";
-type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number };
+type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number; force?: number };
 const corps = new Map<string, Corps>(); // partagé : un personnage lancé peut en bousculer un autre
 
 // La balle de caoutchouc de Balam : elle rebondit partout, renverse les copains et secoue les boutons.
@@ -37,13 +37,18 @@ export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cach
   if (cache || r.compagnonCache) return null;
   const principal = r.compagnon ?? "se";
   const liste = [principal, ...(r.copains ?? []).filter((c) => c !== principal)];
-  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}{liste.includes("balam") && <Balle />}</>;
+  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}{liste.includes("balam") && <Balle />}{!liste.includes("asu") && <Medecin />}</>;
 }
 
 function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string; principal: boolean; rang: number; promenade: boolean; ouvrirMenu: () => void }) {
   const el = useRef<HTMLDivElement>(null);
   const parleur = useParleur();
   const [vue, setVue] = useState<{ etat: Etat; dir: 1 | -1 }>({ etat: "repos", dir: 1 });
+  const [blesse, setBlesse] = useState<"" | "bosse" | "pansement">("");
+  useEffect(() => {
+    const soigne = (e: Event) => { if ((e as CustomEvent).detail === qui) { setBlesse("pansement"); window.setTimeout(() => setBlesse(""), 20000); } };
+    window.addEventListener("civ-soigne", soigne); return () => window.removeEventListener("civ-soigne", soigne);
+  }, [qui]);
   const geste = useRef<{ bas: boolean; mode: "attente" | "tenu" | "glisse"; sx: number; sy: number; ox: number; oy: number; t0: number; trace: { t: number; x: number; y: number }[]; minuteur?: number }>({ bas: false, mode: "attente", sx: 0, sy: 0, ox: 0, oy: 0, t0: 0, trace: [] });
 
   useEffect(() => {
@@ -61,6 +66,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
       const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
       const z = zone();
       if (c.etat === "vol") {
+        c.force = Math.max(c.force ?? 0, Math.hypot(c.vx, c.vy));
         c.vy += 2600 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vx * dt * 0.9;
         if (c.x < z.g) { c.x = z.g; c.vx = -c.vx * 0.55; }
         if (c.x > z.d) { c.x = z.d; c.vx = -c.vx * 0.55; }
@@ -76,7 +82,10 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (c.y >= z.b && c.vy > 0) {
           c.y = z.b;
           if (c.vy > 700) { c.vy = -c.vy * 0.35; c.vx *= 0.6; }
-          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui); }
+          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui);
+            // grosse chute : une bosse, et le médecin arrive
+            if ((c.force ?? 0) > 1300 && qui !== "asu") { setBlesse("bosse"); window.dispatchEvent(new CustomEvent("civ-blesse", { detail: qui })); }
+            c.force = 0; }
         }
       } else if (c.etat === "sonne") {
         if (t > c.jusqu) { changer("repos"); c.jusqu = t + 2500; }
@@ -153,6 +162,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         <Bonhomme qui={qui} taille={qui === "se" ? 52 : L} parle={parleur === qui} joie={vue.etat === "vol" || vue.etat === "tenu"} />
       </div>
       {vue.etat === "sonne" && <div className="etoiles"><i /><i /><i /></div>}
+      {blesse && <div className={"blessure " + blesse} />}
     </div>
   );
 }
@@ -195,4 +205,54 @@ function Balle() {
   const bouge = (e: React.PointerEvent) => { if (!g.current.bas) return; const now = performance.now(); g.current.trace.push({ t: now, x: e.clientX, y: e.clientY }); g.current.trace = g.current.trace.filter((p) => now - p.t < 110); balle.x = e.clientX; balle.y = e.clientY; balle.vx = 0; balle.vy = 0; };
   const haut = () => { const tr = g.current.trace, a = tr[0], b = tr[tr.length - 1]; g.current.bas = false; if (a && b && b.t > a.t) { balle.vx = ((b.x - a.x) / (b.t - a.t)) * 1000; balle.vy = ((b.y - a.y) / (b.t - a.t)) * 1000; } };
   return <div ref={el} className="balle" role="button" aria-label="La balle de Balam : lance-la d'un coup de doigt" onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut} />;
+}
+
+/** Le médecin de l'époque : il arrive en courant quand un copain tombe trop fort, le soigne, puis repart. */
+function Medecin() {
+  const el = useRef<HTMLDivElement>(null);
+  const parleur = useParleur();
+  const [visible, setVisible] = useState(false);
+  const [soin, setSoin] = useState(false);
+  const [dir, setDir] = useState<1 | -1>(1);
+  useEffect(() => {
+    let occupe = false;
+    const blesse = (e: Event) => {
+      if (occupe) return; occupe = true;
+      const k = (e as CustomEvent).detail as string, z = zone();
+      const p = { x: z.d + 70, y: z.b };
+      setVisible(true); setSoin(false);
+      const montrer = () => { if (el.current) { el.current.style.transform = `translate(${p.x}px, ${p.y}px)`; el.current.style.zIndex = "40"; } };
+      let avant = performance.now(), phase: "va" | "soigne" | "part" = "va", fin = 0;
+      const depart = performance.now() + 1300; let crie = false;
+      const tic = (t: number) => {
+        const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
+        const cible = corps.get(k);
+        if (phase === "va" && t < depart) { montrer(); requestAnimationFrame(tic); return; }
+        if (phase === "va" && !crie) { crie = true; parler("J'arrive ! Ne bouge pas !", undefined, "asu"); }
+        if (phase === "va") {
+          if (!cible) { phase = "part"; }
+          else {
+            const tx = cible.x + (cible.x > window.innerWidth / 2 ? -44 : 44), dx = tx - p.x, dy = cible.y - p.y, d = Math.hypot(dx, dy);
+            setDir(dx < 0 ? -1 : 1);
+            if (d < 6) { phase = "soigne"; fin = t + 3200; setSoin(true); cible.etat = "sonne"; cible.jusqu = t + 3400; window.setTimeout(() => parler(auHasard(SOINS), undefined, "asu"), 900); }
+            else { const v = 230 * dt; p.x += (dx / d) * Math.min(v, d); p.y += (dy / d) * Math.min(v, d); }
+          }
+        } else if (phase === "soigne") {
+          if (t > fin) { phase = "part"; setSoin(false); window.dispatchEvent(new CustomEvent("civ-soigne", { detail: k })); setDir(1); }
+        } else {
+          p.x += 200 * dt;
+          if (p.x > window.innerWidth + 80) { setVisible(false); occupe = false; montrer(); return; }
+        }
+        montrer(); requestAnimationFrame(tic);
+      };
+      requestAnimationFrame(tic);
+    };
+    window.addEventListener("civ-blesse", blesse);
+    return () => window.removeEventListener("civ-blesse", blesse);
+  }, []);
+  return (
+    <div ref={el} className={"marcheur medecin" + (soin ? " e-soin" : " e-marche")} style={{ display: visible ? "block" : "none", pointerEvents: "none" }} aria-hidden="true">
+      <div className="marcheur-sens" style={{ transform: `scaleX(${dir})` }}><Bonhomme qui="asu" taille={L} parle={parleur === "asu"} /></div>
+    </div>
+  );
 }

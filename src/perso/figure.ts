@@ -46,7 +46,7 @@ export const ACCESSOIRES = [
   { id: "barbe-courte", nom: "Barbe courte" }, { id: "coiffe-ronde", nom: "Coiffe ronde (Hammurabi)" }, { id: "nemes", nom: "Némès du pharaon" },
   { id: "ousekh", nom: "Grand collier égyptien" }, { id: "khol", nom: "Yeux au khôl" }, { id: "fausse-barbe", nom: "Barbe postiche du pharaon" },
   { id: "plume", nom: "Plume dans les cheveux" }, { id: "lance", nom: "Lance de chasseur" },
-  { id: "ceinture-balle", nom: "Ceinture de joueur de balle" }, { id: "casque", nom: "Casque olmèque" }, { id: "genouillere", nom: "Genouillère" },
+  { id: "sacoche", nom: "Sacoche de plantes (médecin)" }, { id: "ceinture-balle", nom: "Ceinture de joueur de balle" }, { id: "casque", nom: "Casque olmèque" }, { id: "genouillere", nom: "Genouillère" },
 ];
 
 /** Habiller un conteur à la mode d'une époque, en un toucher. */
@@ -159,6 +159,7 @@ function dessin(o: O, n: number): string {
    <g class="torso">
      ${bras(TL - 1, "armL", 1)}${bras(TR + 1, "armR", -1)}
      ${jupe}${haut}
+     ${a("sacoche") ? `<path d="M${TL + 2} ${top + 2} L${TR + 6} ${bot + 6}" stroke="#6b4a2a" stroke-width="3"/><rect x="${TR - 4}" y="${bot - 4}" width="24" height="20" rx="5" fill="#8a5a2e" stroke="#4e3420" stroke-width="1.5"/><path d="M${TR + 2} ${bot - 4} q4 -10 10 -4" stroke="#5e8a3a" stroke-width="3" fill="none"/><circle cx="${TR + 8}" cy="${bot + 6}" r="2.5" fill="#e8b64a"/>` : ""}
      ${a("ceinture-balle") ? `<path d="M${TL - 8} ${bot - 14} Q${cx} ${bot - 20} ${TR + 8} ${bot - 14} L${TR + 10} ${bot + 4} Q${cx} ${bot - 2} ${TL - 10} ${bot + 4}Z" fill="#5a3a1e" stroke="#2a1a0c" stroke-width="1.5"/>${[-18, -6, 6, 18].map((d) => `<path d="M${cx + d} ${bot - 16} V${bot + 1}" stroke="#8a6232" stroke-width="2"/>`).join("")}` : ""}
      ${a("ousekh") ? `<path d="M${cx - 26} ${top - 2} Q${cx} ${top + 34} ${cx + 26} ${top - 2} Q${cx} ${top + 14} ${cx - 26} ${top - 2}Z" fill="#2b8aa0"/>${[6, 12, 18].map((d) => `<path d="M${cx - 24 + d / 2} ${top} Q${cx} ${top + 14 + d} ${cx + 24 - d / 2} ${top}" stroke="${d === 12 ? "#e8b64a" : "#a3342a"}" stroke-width="2.6" fill="none"/>`).join("")}` : ""}
      ${a("collier") ? `<path d="M${cx - 16} ${top + 1} Q${cx} ${top + 20} ${cx + 16} ${top + 1}" stroke="#2b5aa8" stroke-width="4.5" fill="none" stroke-dasharray="4 2.5"/><circle cx="${cx}" cy="${top + 12}" r="3.4" fill="#e8b64a"/>` : ""}
