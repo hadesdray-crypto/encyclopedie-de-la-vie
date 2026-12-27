@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { auHasard, conteurDe, FAITS_BALAM, PEUR_MOMIE, SOINS } from "../lib/conteurs";
 import { changer, reglages } from "../lib/reglages";
-import { DUREE_ACTIVATION, HISTOIRES, type Histoire } from "./histoires";
+import { HISTOIRES, type Histoire } from "./histoires";
+import { ANECDOTES, ECART_PAROLE, PHRASES_CARACTERE, interDe, useInter } from "./inter";
 import { useReglages } from "../lib/reglages";
 import { parler, useParleur } from "../lib/voix";
 import { Bonhomme } from "./Bonhomme";
@@ -16,12 +17,20 @@ const corps = new Map<string, Corps>(); // partagé : un personnage lancé peut 
 // La balle de caoutchouc de Balam : elle rebondit partout, renverse les copains et secoue les boutons.
 const balle = { x: 120, y: 300, vx: 0, vy: 0, actif: false, dernierCoup: 0 };
 const REACTIONS = ["Oh ! Ça va ?", "Ha ha, bien fait !", "Attention !", "Ouh là, quelle chute !", "Tu ne t'es pas fait mal ?"];
+/** Ce qu'un personnage dit, en tenant compte de son réglage « Il parle » (muet = rien). */
+function dit(qui: string, texte: string) { if (interDe(qui).parole > 0) parler(texte, undefined, qui); }
+function lignes(qui: string, sorte: "aie" | "coucou"): string[] {
+  const ca = interDe(qui).caractere;
+  if (ca !== "naturel") return PHRASES_CARACTERE[ca][sorte];
+  return conteurDe(qui)[sorte] ?? (sorte === "aie" ? ["Aïe !"] : ["Coucou !"]);
+}
+let dernierSpontane = 0;
 function reagir(sauf: string) {
   // un copain réagit (une fois sur deux), pas tout le monde à la fois
   const autres = [...corps.keys()].filter((k) => k !== sauf && corps.get(k)!.etat !== "vol");
   if (!autres.length || Math.random() < 0.5) return;
   const k = auHasard(autres);
-  window.setTimeout(() => parler(auHasard(REACTIONS), undefined, k), 900);
+  window.setTimeout(() => dit(k, auHasard(REACTIONS)), 900);
 }
 function secouer(x: number, y: number) {
   const e = document.elementFromPoint(x, y)?.closest(".pierre, .item, .epoque, .large-bouton, .tuile, .medaillon, button") as HTMLElement | null;
@@ -38,8 +47,8 @@ function zone() {
   return { g: 6, d: w - L - 6, h: Math.max(130, h * 0.45), b: h - 86 - HT };
 }
 
-export { Scene };
-export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cache: boolean }) {
+export { Scene, lignes };
+export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: (qui: string) => void; cache: boolean }) {
   const r = useReglages();
   const principal = r.compagnon ?? "se";
   const liste = [principal, ...(r.copains ?? []).filter((c) => c !== principal)];
@@ -66,7 +75,30 @@ export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cach
   }} />}</>;
 }
 
-function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string; principal: boolean; rang: number; promenade: boolean; ouvrirMenu: () => void }) {
+function Marcheur({ qui, principal, rang, promenade: promenadeGlobale, ouvrirMenu }: { qui: string; principal: boolean; rang: number; promenade: boolean; ouvrirMenu: (qui: string) => void }) {
+  const inter = useInter(qui);
+  const promenade = promenadeGlobale && inter.promene;
+  // il parle tout seul, selon ses réglages : ce qui est à l'écran, ses anecdotes, ou rien
+  useEffect(() => {
+    if (!inter.parole || inter.raconte === "demande") return;
+    const ecart = ECART_PAROLE[inter.parole];
+    const id = window.setInterval(() => {
+      const t = Date.now();
+      if (t - dernierSpontane < 9000 || document.querySelector(".scene-secrete, .voile, .raconte")) return;
+      if (Math.random() > 0.8) return;
+      dernierSpontane = t;
+      const ca = inter.caractere, avant = ca !== "naturel" ? auHasard(PHRASES_CARACTERE[ca].avant) + " " : "";
+      if (inter.raconte === "page") {
+        const p = [...document.querySelectorAll<HTMLElement>(".zone p, .zone .gros, .zone span, .zone small")].filter((e) => !e.closest(".marcheur, button.rond")).map((e) => e.innerText.trim()).filter((x) => x.length > 40 && /[a-zé]{3}/.test(x));
+        const l = qui === "balam" ? FAITS_BALAM : ANECDOTES[qui] ?? Object.values(ANECDOTES).flat();
+        parler(p.length ? avant + (avant ? "" : "Tu sais quoi ? ") + auHasard(p).split(/(?<=[.!?])\s/)[0] : avant + auHasard(l), undefined, qui);
+      } else {
+        const l = qui === "balam" ? FAITS_BALAM : ANECDOTES[qui] ?? Object.values(ANECDOTES).flat();
+        parler(avant + auHasard(l), undefined, qui);
+      }
+    }, ecart / 2);
+    return () => window.clearInterval(id);
+  }, [qui, inter.parole, inter.raconte, inter.caractere]);
   const el = useRef<HTMLDivElement>(null);
   const parleur = useParleur();
   const [vue, setVue] = useState<{ etat: Etat; dir: 1 | -1 }>({ etat: "repos", dir: 1 });
@@ -111,7 +143,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (c.y >= c.sol && c.vy > 0) {
           c.y = c.sol;
           if (c.vy > 700) { c.vy = -c.vy * 0.35; c.vx *= 0.6; }
-          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui);
+          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; dit(qui, auHasard(lignes(qui, "aie"))); reagir(qui);
             // grosse chute : une bosse, et le médecin arrive
             if ((c.force ?? 0) > 1300 && qui === "momie") { changer("defaite"); c.jusqu = t + 3800; setLambeaux(Date.now()); window.setTimeout(() => parler("Voilà… tout est remis en place. Mmmh.", undefined, "momie"), 3000); }
             else if ((c.force ?? 0) > 1300 && qui !== "asu") { setBlesse("bosse"); window.dispatchEvent(new CustomEvent("civ-blesse", { detail: qui })); }
@@ -132,7 +164,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (cible) {
           const [k, o] = cible as [string, Corps], dx = o.x - c.x, dy = o.y - c.y;
           c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
-          if (Math.abs(dx) < 30 && Math.abs(dy) < 60) { o.etat = "vol"; o.vx = c.dir * 260; o.vy = -520; window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k })); parler(auHasard(PEUR_MOMIE), undefined, k); changer("repos"); c.jusqu = t + 3500; }
+          if (Math.abs(dx) < 30 && Math.abs(dy) < 60) { o.etat = "vol"; o.vx = c.dir * 260; o.vy = -520; window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k })); dit(k, auHasard(PEUR_MOMIE)); changer("repos"); c.jusqu = t + 3500; }
           else { const v = 36 * dt; c.x += Math.sign(dx) * Math.min(Math.abs(dx), v); }
         } else if (c.etat === "marche") changer("repos");
       } else if ((c.etat === "repos" || c.etat === "marche") && qui !== "momie" && corps.has("momie") && ["repos", "marche"].includes(corps.get("momie")!.etat) && Math.hypot(corps.get("momie")!.x - c.x, corps.get("momie")!.y - c.y) < 115) {
@@ -140,7 +172,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         const m = corps.get("momie")!;
         c.but = { x: m.x < c.x ? z.d - Math.random() * 40 : z.g + Math.random() * 40, y: c.sol };
         c.dir = c.but.x < c.x ? -1 : 1; changer("fuite");
-        if (t - (c.peur ?? 0) > 9000 && Math.random() < 0.6) { c.peur = t; parler(auHasard(PEUR_MOMIE), undefined, qui); }
+        if (t - (c.peur ?? 0) > 9000 && Math.random() < 0.6) { c.peur = t; dit(qui, auHasard(PEUR_MOMIE)); }
       } else if (c.etat === "sonne") {
         if (t > c.jusqu) { changer("repos"); c.jusqu = t + 2500; }
       } else if (c.etat === "marche" && c.but) {
@@ -153,7 +185,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
           // coup de hanche !
           balle.dernierCoup = t; balle.vx = (Math.random() < 0.5 ? -1 : 1) * (450 + Math.random() * 650); balle.vy = -(900 + Math.random() * 700);
           c.dir = balle.vx < 0 ? -1 : 1; changer("frappe"); c.jusqu = t + 380;
-          if (Math.random() < 0.12) { c.jusqu = t + 6000; window.setTimeout(() => parler(auHasard(FAITS_BALAM), undefined, "balam"), 400); }
+          if (Math.random() < 0.12) { c.jusqu = t + 6000; window.setTimeout(() => dit("balam", auHasard(FAITS_BALAM)), 400); }
         } else {
           c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
           c.x += Math.sign(dx) * Math.min(Math.abs(dx), 150 * dt); c.y += (c.sol - c.y) * Math.min(1, dt * 3);
@@ -197,7 +229,9 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
     const span = a && b ? Math.max(16, b.t - a.t) : 1000;
     const vx = a && b && performance.now() - b.t < 90 ? ((b.x - a.x) / span) * 1000 : 0;
     const vy = a && b && performance.now() - b.t < 90 ? ((b.y - a.y) / span) * 1000 : 0;
-    if ((g.mode === "glisse" || g.mode === "tenu") && Math.hypot(vx, vy) > 450) {
+    if ((g.mode === "glisse" || g.mode === "tenu") && Math.hypot(vx, vy) > 450 && !interDe(qui).lancable) {
+      k.sol = g.mode === "tenu" ? k.y : k.sol; k.etat = "repos"; setVue({ etat: "repos", dir: k.dir }); dit(qui, "Non non, on ne me lance pas !");
+    } else if ((g.mode === "glisse" || g.mode === "tenu") && Math.hypot(vx, vy) > 450) {
       // lancé : il vole pour de vrai
       k.vx = Math.max(-1800, Math.min(1800, vx)); k.vy = Math.max(-1900, Math.min(900, vy)); k.etat = "vol"; k.dir = vx < 0 ? -1 : 1;
       setVue({ etat: "vol", dir: k.dir });
@@ -207,13 +241,12 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
       setVue({ etat: k.etat, dir: k.dir });
     } else if (g.mode === "attente") {
       // un toucher : le compagnon ouvre son menu ; un copain dit coucou
-      if (principal) ouvrirMenu();
-      else { k.etat = "repos"; k.jusqu = performance.now() + 5000; setVue({ etat: "repos", dir: k.dir }); parler(auHasard(conteurDe(qui).coucou ?? ["Coucou !"]), undefined, qui); }
+      k.etat = "repos"; k.jusqu = performance.now() + 5000; setVue({ etat: "repos", dir: k.dir }); ouvrirMenu(qui);
     }
     g.mode = "attente";
   };
   return (
-    <div ref={el} className={`marcheur e-${vue.etat}`} role="button" aria-label={principal ? `${conteurDe(qui).nom} : touche pour son menu, reste appuyé pour le déplacer, lance-le d'un coup de doigt` : conteurDe(qui).nom}
+    <div ref={el} className={`marcheur e-${vue.etat}`} role="button" aria-label={`${conteurDe(qui).nom}${principal ? " (compagnon)" : ""} : touche pour son menu, reste appuyé pour le déplacer, lance-le d'un coup de doigt`}
       onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut}>
       <div className="marcheur-sens" style={{ transform: `scaleX(${vue.dir})` }}>
         <Bonhomme qui={qui} taille={qui === "se" ? 52 : L} parle={parleur === qui} joie={vue.etat === "vol" || vue.etat === "tenu" || vue.etat === "fuite"} className={qui === "momie" ? "bras-tendus" : ""} />

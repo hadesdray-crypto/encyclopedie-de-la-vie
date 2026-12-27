@@ -6,16 +6,16 @@ import { changer, useReglages } from "../lib/reglages";
 import { parler, taire, useParleur } from "../lib/voix";
 import { CadranVoix } from "../ChoixVoix";
 import { Bonhomme } from "./Bonhomme";
-import { ACCESSOIRES, COIFFURES, CORPS, COULEURS_CHEVEUX, MODES, PEAUX, TENUES, type Look } from "./figure";
+import { ACCESSOIRES, COIFFURES, CORPS, COULEURS_CHEVEUX, COULEURS_TISSU, MODES, MOTIFS, PEAUX, TENUES, TYPES_TENUE, creerTenue, type Look } from "./figure";
 import { garderLook, lookDe, LOOKS_DEPART } from "./looks";
 
 type Onglet = "epoque" | "visage" | "tenue" | "objets" | "voix";
 const ONGLETS: { id: Onglet; nom: string }[] = [{ id: "epoque", nom: "Époque" }, { id: "visage", nom: "Visage" }, { id: "tenue", nom: "Tenue" }, { id: "objets", nom: "Objets" }, { id: "voix", nom: "Voix" }];
-const NOMS_EPOQUES: Record<string, string> = { natoufiens: "Natoufiens", gobekli: "Göbekli Tepe", catal: "Çatal Höyük", obeid: "Obeid", uruk: "Uruk", djemdet: "Djemdet Nasr", cites: "Sumer", akkad: "Akkad", ur3: "Ur", babylone: "Babylone", egypte: "Égypte", indus: "Indus", olmeques: "Olmèques" };
+const NOMS_EPOQUES: Record<string, string> = { perso: "Tes tenues créées", natoufiens: "Natoufiens", gobekli: "Göbekli Tepe", catal: "Çatal Höyük", obeid: "Obeid", uruk: "Uruk", djemdet: "Djemdet Nasr", cites: "Sumer", akkad: "Akkad", ur3: "Ur", babylone: "Babylone", egypte: "Égypte", indus: "Indus", olmeques: "Olmèques" };
 
-export function AtelierConteurs() {
+export function AtelierConteurs({ id }: { id?: string } = {}) {
   const r = useReglages();
-  const [qui, setQui] = useState<string>(r.conteur && r.conteur !== "se" ? r.conteur : "kubaba");
+  const [qui, setQui] = useState<string>(id && id !== "se" ? id : r.conteur && r.conteur !== "se" ? r.conteur : "kubaba");
   const [look, setLook] = useState<Look>(lookDe(qui));
   const [onglet, setOnglet] = useState<Onglet>("epoque");
   const [garde, setGarde] = useState(true);
@@ -75,7 +75,8 @@ export function AtelierConteurs() {
         <div className="etage-titre">Coiffure</div>{choix(COIFFURES, look.coiffure, "coiffure", (x) => x.nom)}
         <div className="etage-titre">Couleur des cheveux</div>{choix(COULEURS_CHEVEUX, look.cheveux, "cheveux", (_, i) => ["Noir", "Brun foncé", "Brun", "Roux", "Gris"][i], (x) => x)}
       </>}
-      {onglet === "tenue" && Object.keys(NOMS_EPOQUES).map((ep) => (
+      {onglet === "tenue" && <CreerTenue appliquer={(i) => modif({ tenue: i })} />}
+      {onglet === "tenue" && Object.keys(NOMS_EPOQUES).filter((ep) => TENUES.some((t) => t.epoque === ep)).map((ep) => (
         <div key={ep}><div className="etage-titre">{NOMS_EPOQUES[ep]}</div>
           <div className="atelier-choix">{TENUES.map((t, i) => t.epoque === ep && (
             <button key={i} className={"puce" + (look.tenue === i ? " actif" : "")} onClick={() => modif({ tenue: i })}><span className="pastille" style={{ background: t.c1, borderColor: t.c2 }} />{t.nom}</button>))}</div>
@@ -86,6 +87,29 @@ export function AtelierConteurs() {
         {cree ? <button className="pierre" onClick={() => { if (confirm(`Supprimer ${cree.nom} ?`)) { supprimerPerso(qui); if (r.conteur === qui) changer({ conteur: "kubaba" }); setQui("kubaba"); rafraichir(); } }}>Supprimer</button>
           : <button className="pierre" onClick={() => { setLook(LOOKS_DEPART[qui]); setGarde(false); }}>Tenue d'origine</button>}
         <button className="pierre bouton-garder" style={{ background: "#1F4E9C", color: "#F4EAD5" }} onClick={() => { garderLook(qui, look); changer({ conteur: qui }); setGarde(true); parler(`Merci ! Me voilà prêt${c.genre === "femme" ? "e" : ""} à raconter.`, undefined, qui); }}>{garde ? "Gardé" : `Garder ${c.nom}`}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Créer une nouvelle tenue : la forme, les deux couleurs, le motif, un nom. */
+function CreerTenue({ appliquer }: { appliquer: (i: number) => void }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [t, setT] = useState({ nom: "", type: "robe", c1: COULEURS_TISSU[0], c2: COULEURS_TISSU[9], motif: "" });
+  if (!ouvert) return <button className="large-bouton pierre" onClick={() => setOuvert(true)}>Créer une nouvelle tenue ›</button>;
+  const couleurs = (cle: "c1" | "c2") => <div className="atelier-choix">{COULEURS_TISSU.map((c) => <button key={c} className={"pastille-btn" + (t[cle] === c ? " actif" : "")} style={{ background: c }} aria-label={"Couleur " + c} onClick={() => { const n = { ...t, [cle]: c }; setT(n); }} />)}</div>;
+  return (
+    <div className="cadran pierre-fond">
+      <div className="etage-titre">Forme</div>
+      <div className="atelier-choix">{TYPES_TENUE.map(([v, n]) => <button key={v} className={"puce" + (t.type === v ? " actif" : "")} onClick={() => setT({ ...t, type: v })}>{n}</button>)}</div>
+      <div className="etage-titre">Couleur principale</div>{couleurs("c1")}
+      <div className="etage-titre">Couleur des bords</div>{couleurs("c2")}
+      <div className="etage-titre">Motif</div>
+      <div className="atelier-choix">{MOTIFS.map(([v, n]) => <button key={v} className={"puce" + (t.motif === v ? " actif" : "")} onClick={() => setT({ ...t, motif: v })}>{n}</button>)}</div>
+      <input className="champ-saisie" placeholder="Nom de la tenue" value={t.nom} maxLength={30} onChange={(e) => setT({ ...t, nom: e.target.value })} />
+      <div className="ligne-boutons">
+        <button className="puce" onClick={() => setOuvert(false)}>Annuler</button>
+        <button className="pierre" onClick={() => { const i = creerTenue({ ...t, nom: t.nom.trim() || "Ma tenue" }); appliquer(i); setOuvert(false); }}>Créer et mettre</button>
       </div>
     </div>
   );

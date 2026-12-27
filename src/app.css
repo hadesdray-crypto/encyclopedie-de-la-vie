@@ -436,3 +436,5 @@ div.brique{pointer-events:none}
 .secrete-texte{display:flex;flex-direction:column;gap:3px;min-width:0}.secrete-texte small{opacity:.8;font-size:12px}
 .scene-secrete{background:radial-gradient(circle at 50% 55%,#5a3a1a 0%,#24140a 55%,#0c0604 100%)!important}
 .marcheur{-webkit-user-select:none}
+.menu-onglets{padding:0 14px;position:static;background:none}
+.pastille-btn{width:30px;height:30px;border-radius:50%;border:2px solid #0004;padding:0}.pastille-btn.actif{outline:3px solid var(--lapis);outline-offset:2px}

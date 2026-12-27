@@ -175,3 +175,14 @@ function dessin(o: O, n: number): string {
   const vh = o.buste ? 150 : 214, W = 196 * o.sc, H = vh * o.sc;
   return `<svg class="mfig${o.buste ? " mfig--bust" : ""}" viewBox="-8 0 196 ${vh}" width="${W}" height="${H}" role="img" aria-label="${o.nom}">${corps}<g class="headg"><g transform="translate(90 72) scale(1.5) translate(-80 -58)">${head}</g></g></svg>`;
 }
+
+// Les tenues créées dans l'atelier (ajoutées à la fin de la liste, gardées sur le téléphone).
+export type TenuePerso = { nom: string; type: string; c1: string; c2: string; motif?: string };
+const CLE_TENUES = "civ-tenues";
+export function tenuesPerso(): TenuePerso[] { try { return JSON.parse(localStorage.getItem(CLE_TENUES) || "[]"); } catch { return []; } }
+const NB_BASE = TENUES.length;
+for (const t of tenuesPerso()) TENUES.push({ ...t, epoque: "perso" });
+export function creerTenue(t: TenuePerso): number { const l = [...tenuesPerso(), t]; try { localStorage.setItem(CLE_TENUES, JSON.stringify(l)); } catch { /* rien */ } TENUES.push({ ...t, epoque: "perso" }); return NB_BASE + l.length - 1; }
+export const TYPES_TENUE: [string, string][] = [["peau", "Peaux de bêtes"], ["pagne", "Pagne"], ["kaunakes", "Jupe de laine (kaunakès)"], ["robe", "Robe longue"], ["fourreau", "Robe fourreau"], ["royal", "Manteau drapé"], ["momie", "Bandelettes"]];
+export const MOTIFS: [string, string][] = [["", "Uni"], ["franges", "Franges"], ["rayures", "Rayures"], ["filet", "Résille"], ["trefles", "Trèfles"]];
+export const COULEURS_TISSU = ["#efe4cc", "#d9c79c", "#9c7448", "#6e4e2c", "#b4553a", "#7a2e2a", "#2b4a8c", "#2b8aa0", "#3e7a5a", "#e8b64a", "#fbf8ef", "#14110d"];
