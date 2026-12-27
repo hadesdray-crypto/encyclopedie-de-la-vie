@@ -8,7 +8,9 @@ import { GlobeEcran } from "./GlobeEcran";
 import { Religions } from "./Religions";
 import { Raconte } from "./Raconte";
 import { CadranVoix } from "./ChoixVoix";
-import { CONTEURS, conteurDe } from "./lib/conteurs";
+import { CONTEURS, conteurDe, tousConteurs } from "./lib/conteurs";
+import { Bonhomme } from "./perso/Bonhomme";
+import { AtelierConteurs } from "./perso/Atelier";
 import { AIDE, ANALYSES, ARBRE, AVENTURE, EPOQUES, LIGNES, MONDE, PERIODES_MONDE, POURQUOI, QUESTIONS, SITES, SOURCES, TABLETTES, VOISINS, type Question } from "./data/contenu";
 import credits from "./credits-photos.json";
 import { changer, reglages, useReglages } from "./lib/reglages";
@@ -26,7 +28,7 @@ const FONDS = [
   { id: "fond-babel", nom: "Babel" }, { id: "fond-gizeh", nom: "Gizeh" }, { id: "fond-pierre", nom: "Pierre gravée" },
 ];
 const TITRES: Record<string, string> = {
-  carte: "Le globe", religions: "Les religions", carte2d: "La carte du Proche-Orient", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
+  carte: "Le globe", religions: "Les religions", atelier: "L'atelier des conteurs", carte2d: "La carte du Proche-Orient", frise: "La frise du temps", tablettes: "Les tablettes", monde: "Pendant ce temps dans le monde", pourquoi: "Bière ou pain ?",
   jouer: "Jouer", bibliotheque: "La bibliothèque", traducteur: "Le traducteur", btab: "Tablette", apprendre: "Apprendre le sumérien", cartes: "Mes cartes", arbre: "L'arbre des civilisations", aventure: "Aventure", reglages: "Réglages", sources: "Sources et licences", recherche: "Chercher",
 };
 
@@ -72,6 +74,7 @@ export function App() {
   const [bulle, setBulle] = useState(false);
   const [quitter, setQuitter] = useState(false);
   const [raconte, setRaconte] = useState(false);
+  const presente = useRef(false);
   const [signaler, setSignaler] = useState(false);
   const [menuVoix, setMenuVoix] = useState(false);
   const ecran = pile[pile.length - 1];
@@ -121,6 +124,7 @@ export function App() {
         {ecran.e === "accueil" && <Accueil aller={aller} onAide={() => { setBulle(true); parler(aide, undefined, "se"); }} />}
         {ecran.e === "carte" && <GlobeEcran />}
         {ecran.e === "religions" && <Religions aller={aller} />}
+        {ecran.e === "atelier" && <AtelierConteurs />}
         {ecran.e === "carte2d" && <Carte aller={aller} />}
         {ecran.e === "frise" && <Frise aller={aller} />}
         {ecran.e === "epoque" && <FicheEpoque id={ecran.p!} aller={aller} />}
@@ -149,7 +153,7 @@ export function App() {
           </button>
         ))}
       </nav>
-      {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} portrait={(id) => id === "se" ? <Se taille={40} /> : <img src={conteurDe(id).image} alt="" />} arreter={() => setRaconte(false)} reglerVoix={() => setMenuVoix(true)} menuOuvert={menuVoix} />}
+      {raconte && <Raconte key={pile.length + ecran.e + (ecran.p ?? "")} zone={zone} titre={titre ?? ""} presenter={!presente.current && (presente.current = true)} arreter={() => setRaconte(false)} reglerVoix={() => setMenuVoix(true)} menuOuvert={menuVoix} />}
       {r.guide && !raconte && (
         <button className="guide" aria-label="Épi, le guide" onClick={() => { const o = !bulle; setBulle(o); if (o) parler(aide, undefined, "se"); else taire(); }}><Se /></button>
       )}
@@ -176,7 +180,7 @@ export function App() {
           </div>
         </div>
       )}
-      {menuVoix && <MenuVoix fermer={() => setMenuVoix(false)} accueil={() => { setMenuVoix(false); racine("accueil"); }} reglages={() => { setMenuVoix(false); aller("reglages"); }} />}
+      {menuVoix && <MenuVoix fermer={() => setMenuVoix(false)} accueil={() => { setMenuVoix(false); racine("accueil"); }} reglages={() => { setMenuVoix(false); aller("reglages"); }} atelier={() => { setMenuVoix(false); aller("atelier"); }} />}
       {signaler && <Signaler page={titre ?? "Accueil"} fermer={() => setSignaler(false)} />}
       {entree && <Entree onFin={() => { setEntree(false); changer({ entreeVue: true }); }} />}
     </div>
@@ -682,6 +686,7 @@ function Reglages({ aller, revoir }: { aller: (e: string) => void; revoir: () =>
       <h3>Le conteur</h3>
       <p className="note">Celui qui lit les pages quand tu touches le bouton « Raconte-moi » en haut, et tous les boutons « Écouter ».</p>
       <ChoixConteur />
+      <button className="large-bouton pierre" onClick={() => aller("atelier")}>L'atelier des conteurs : habiller, créer ton conteur ›</button>
       <h3>La voix de {conteurDe(r.conteur).nom}</h3>
       <p className="note">Tu peux aussi régler la voix depuis n'importe quelle page : touche le petit bouton « Voix » en haut.</p>
       <CadranVoix id={r.conteur ?? "kubaba"} />
@@ -771,9 +776,9 @@ function ChoixConteur({ compact }: { compact?: boolean }) {
   const r = useReglages();
   return (
     <div className={"conteurs" + (compact ? " compacts" : "")}>
-      {CONTEURS.filter((c) => c.id !== "se").concat(CONTEURS.filter((c) => c.id === "se")).map((c) => (
+      {tousConteurs().filter((c) => c.id !== "se").concat(CONTEURS.filter((c) => c.id === "se")).map((c) => (
         <button key={c.id} className={"conteur-carte pierre" + ((r.conteur ?? "kubaba") === c.id ? " choisi" : "")} style={{ borderColor: c.couleur }} onClick={() => { changer({ conteur: c.id }); parler(c.essai, undefined, c.id); }}>
-          <span className="raconte-portrait" style={{ borderColor: c.couleur }}>{c.id === "se" ? <Se taille={40} /> : <img src={c.image} alt="" />}</span>
+          <span className="raconte-portrait" style={{ borderColor: c.couleur }}><Bonhomme qui={c.id} taille={c.id === "se" ? 34 : 56} buste={c.id !== "se"} /></span>
           {compact ? <span><b>{c.nom}</b><small>{c.titre}</small></span> : <span><b>{c.nom}</b>, {c.titre}<br /><small>{c.qui}</small></span>}
         </button>
       ))}
@@ -782,7 +787,7 @@ function ChoixConteur({ compact }: { compact?: boolean }) {
 }
 
 // --- Menu « Voix » : s'ouvre depuis n'importe quelle page, sans la quitter ---
-function MenuVoix({ fermer, accueil, reglages: tous }: { fermer: () => void; accueil: () => void; reglages: () => void }) {
+function MenuVoix({ fermer, accueil, reglages: tous, atelier }: { fermer: () => void; accueil: () => void; reglages: () => void; atelier: () => void }) {
   const r = useReglages();
   const c = conteurDe(r.conteur);
   return (
@@ -798,7 +803,8 @@ function MenuVoix({ fermer, accueil, reglages: tous }: { fermer: () => void; acc
         </div>
         <div className="feuille-pied">
           <Pierre onClick={accueil}><img className="ic" src={B("bouton-accueil")} alt="" />Accueil</Pierre>
-          <Pierre onClick={tous}><img className="ic" src={B("bouton-reglages")} alt="" />Tous les réglages</Pierre>
+          <Pierre onClick={atelier}>L'atelier</Pierre>
+          <Pierre onClick={tous}><img className="ic" src={B("bouton-reglages")} alt="" />Réglages</Pierre>
           <Pierre couleur="#1F4E9C" onClick={fermer}>Retour à la page</Pierre>
         </div>
       </div>

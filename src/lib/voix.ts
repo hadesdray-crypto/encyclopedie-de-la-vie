@@ -4,6 +4,14 @@ import { appeler, moduleDisponible } from "./natif";
 import { reglages } from "./reglages";
 import { conteurDe } from "./conteurs";
 import { dire } from "./dire";
+import { mouthOff, mouthOn, mouthPlan } from "../perso/bouche";
+import { useEffect, useState } from "react";
+
+// Qui parle en ce moment (pour animer la bouche du bon bonhomme).
+let parleur: string | null = null;
+const abP = new Set<(q: string | null) => void>();
+function setParleur(q: string | null) { parleur = q; abP.forEach((f) => f(q)); }
+export function useParleur() { const [p, setP] = useState(parleur); useEffect(() => { abP.add(setP); return () => { abP.delete(setP); }; }, []); return p; }
 
 export type VoixTel = { cle: string; index: number; nom: string; reseau: boolean; genre: "femme" | "homme" | "?"; titre: string };
 export type ChoixConteur = { local?: string; reseau?: string; hauteur?: number; vitesse?: number };
@@ -62,7 +70,8 @@ export function parler(brut: string, fin?: () => void, qui?: string, essai?: { c
   const c = conteurDe(id); const ch = choixDe(id);
   const hauteur = essai?.hauteur ?? ch.hauteur ?? c.hauteur;
   const vitesse = essai?.vitesse ?? ch.vitesse ?? c.vitesse;
-  const done = () => { if (moi === jeton) fin?.(); };
+  const done = () => { if (moi === jeton) { mouthOff(); setParleur(null); fin?.(); } };
+  const debut = () => { if (moi === jeton && texte) { mouthPlan(id, texte, vitesse); setParleur(id); mouthOn(); } };
   voixPour(id, essai?.cle).then((v) => {
     if (moi !== jeton) return;
     if (moduleDisponible("TextToSpeech")) {
@@ -70,6 +79,7 @@ export function parler(brut: string, fin?: () => void, qui?: string, essai?: { c
         if (moi !== jeton) return;
         const o: Record<string, unknown> = { text: texte, lang: "fr-FR", rate: vitesse, pitch: hauteur, volume: r.volume, category: "playback" };
         if (v && v.index >= 0) o.voice = v.index;
+        debut();
         appeler("TextToSpeech", "speak", o).then(done, () => {
           // la voix choisie ne marche pas (pas d'Internet…) : on réessaie avec la voix du téléphone
           if (moi !== jeton) return;
@@ -84,13 +94,14 @@ export function parler(brut: string, fin?: () => void, qui?: string, essai?: { c
       u.lang = "fr-FR"; u.rate = vitesse; u.pitch = hauteur; u.volume = r.volume;
       const pv = speechSynthesis.getVoices().find((x) => x.name === v?.nom) ?? speechSynthesis.getVoices().find((x) => x.lang.startsWith("fr"));
       if (pv) u.voice = pv;
-      u.onend = done; u.onerror = done;
+      u.onend = done; u.onerror = done; (u as SpeechSynthesisUtterance).onstart = debut;
       speechSynthesis.speak(u);
     } catch { done(); }
   }, done);
 }
 export function taire() {
   jeton++;
+  mouthOff(); setParleur(null);
   if (moduleDisponible("TextToSpeech")) appeler("TextToSpeech", "stop").catch(() => {});
   try { speechSynthesis.cancel(); } catch { /* rien */ }
 }

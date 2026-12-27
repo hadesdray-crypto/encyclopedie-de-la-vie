@@ -1,6 +1,6 @@
 // Les conteurs : trois personnages de Sumer, chacun avec sa voix et sa façon de raconter.
 export type Conteur = {
-  id: "kubaba" | "lunanna" | "se";
+  id: string;
   nom: string; titre: string; qui: string; genre: "femme" | "homme" | "enfant";
   image: string; couleur: string;
   hauteur: number; vitesse: number; // réglages de départ (le joueur peut les changer)
@@ -35,5 +35,26 @@ export const CONTEURS: Conteur[] = [
     fins: ["Fini ! C'était bien, hein ?", "Et voilà ! On en lit une autre ?", "Terminé ! À bientôt !"],
   },
 ];
-export const conteurDe = (id?: string) => CONTEURS.find((c) => c.id === id) ?? CONTEURS[0];
+// Les personnages créés dans l'atelier : autant qu'on veut, chacun avec son nom, son genre, son allure et sa voix.
+export type Cree = { id: string; nom: string; genre: "femme" | "homme" };
+const CLE_CREES = "civ-crees";
+export function crees(): Cree[] { try { return JSON.parse(localStorage.getItem(CLE_CREES) || "[]"); } catch { return []; } }
+function ecrire(l: Cree[]) { try { localStorage.setItem(CLE_CREES, JSON.stringify(l)); } catch { /* rien */ } }
+export function creerPerso(nom: string, genre: "femme" | "homme"): string { const id = "cree-" + Date.now().toString(36); ecrire([...crees(), { id, nom, genre }]); return id; }
+export function modifierPerso(id: string, p: Partial<Cree>) { ecrire(crees().map((c) => (c.id === id ? { ...c, ...p } : c))); }
+export function supprimerPerso(id: string) { ecrire(crees().filter((c) => c.id !== id)); }
+function versConteur(c: Cree): Conteur {
+  return {
+    id: c.id as Conteur["id"], nom: c.nom || "Sans nom", titre: "créé dans l'atelier", genre: c.genre,
+    qui: "Un personnage que tu as créé toi-même dans l'atelier.", image: "", couleur: "#5E7A2E",
+    hauteur: c.genre === "femme" ? 1.05 : 0.85, vitesse: 0.95, annonce: "Aujourd'hui, je vais te parler de {t}.",
+    essai: `Salut ! Je suis ${c.nom || "ton personnage"}. C'est toi qui m'as créé${c.genre === "femme" ? "e" : ""} ! Je suis prêt${c.genre === "femme" ? "e" : ""} à raconter.`,
+    intros: ["Bienvenue, ami !", "Me voici, prêt à raconter.", "Installe-toi bien."],
+    relances: ["Et ensuite…", "Continuons.", "Écoute ça.", "La suite est passionnante."],
+    fins: ["Voilà pour cette page !", "C'est fini. À bientôt !", "Merci de m'avoir écouté."],
+  };
+}
+/** Tous les conteurs : les trois de l'appli, puis ceux créés dans l'atelier. */
+export function tousConteurs(): Conteur[] { return [...CONTEURS, ...crees().map(versConteur)]; }
+export const conteurDe = (id?: string) => tousConteurs().find((c) => c.id === id) ?? CONTEURS[0];
 export const auHasard = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
