@@ -11,7 +11,7 @@ import { garderLook, lookDe, LOOKS_DEPART } from "./looks";
 
 type Onglet = "epoque" | "visage" | "tenue" | "objets" | "voix";
 const ONGLETS: { id: Onglet; nom: string }[] = [{ id: "epoque", nom: "Époque" }, { id: "visage", nom: "Visage" }, { id: "tenue", nom: "Tenue" }, { id: "objets", nom: "Objets" }, { id: "voix", nom: "Voix" }];
-const NOMS_EPOQUES: Record<string, string> = { natoufiens: "Natoufiens", gobekli: "Göbekli Tepe", catal: "Çatal Höyük", obeid: "Obeid", uruk: "Uruk", djemdet: "Djemdet Nasr", cites: "Sumer", akkad: "Akkad", ur3: "Ur", babylone: "Babylone", egypte: "Égypte", indus: "Indus" };
+const NOMS_EPOQUES: Record<string, string> = { natoufiens: "Natoufiens", gobekli: "Göbekli Tepe", catal: "Çatal Höyük", obeid: "Obeid", uruk: "Uruk", djemdet: "Djemdet Nasr", cites: "Sumer", akkad: "Akkad", ur3: "Ur", babylone: "Babylone", egypte: "Égypte", indus: "Indus", olmeques: "Olmèques" };
 
 export function AtelierConteurs() {
   const r = useReglages();

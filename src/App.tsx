@@ -836,11 +836,11 @@ function MenuPerso({ fermer, actions }: { fermer: () => void; actions: Record<"r
         <div className="feuille-corps">
           <div className="menu-perso-grille">{gros.map(([t, img, f]) => <button key={t} className="pierre menu-perso-btn" onClick={f}><img src={B(img)} alt="" /><span>{t}</span></button>)}</div>
           <div className="etage-titre">Qui est avec toi sur l'écran ?</div>
-          <p className="note">Touche un personnage pour en faire ton compagnon (celui qui ouvre ce menu). « Se promène » : il vient aussi sur l'écran (4 au plus).</p>
+          <p className="note">Touche un personnage pour en faire ton compagnon (celui qui ouvre ce menu). « Se promène » : il vient aussi sur l'écran (autant que tu veux).</p>
           <div className="menu-copains">{tousConteurs().map((x) => (
             <div key={x.id} className={"copain pierre" + (x.id === principal ? " choisi" : "")}>
               <button className="copain-perso" onClick={() => { changer({ compagnon: x.id, copains: copains.filter((k) => k !== x.id) }); parler(auHasardListe(x.coucou ?? ["Me voilà !"]), undefined, x.id); }}><Bonhomme qui={x.id} taille={x.id === "se" ? 30 : 46} buste={x.id !== "se"} /><b>{x.nom}</b></button>
-              {x.id === principal ? <small>Compagnon</small> : <button className={"puce" + (copains.includes(x.id) ? " actif" : "")} onClick={() => changer({ copains: copains.includes(x.id) ? copains.filter((k) => k !== x.id) : [...copains, x.id].slice(-3) })}>{copains.includes(x.id) ? "Se promène" : "Faire venir"}</button>}
+              {x.id === principal ? <small>Compagnon</small> : <button className={"puce" + (copains.includes(x.id) ? " actif" : "")} onClick={() => changer({ copains: copains.includes(x.id) ? copains.filter((k) => k !== x.id) : [...copains, x.id] })}>{copains.includes(x.id) ? "Se promène" : "Faire venir"}</button>}
             </div>))}</div>
           <label className="coche"><input type="checkbox" checked={r.promenade !== false} onChange={(e) => changer({ promenade: e.target.checked })} /> Ils se promènent tout seuls</label>
           <label className="coche"><input type="checkbox" checked={!!r.compagnonCache} onChange={(e) => { changer({ compagnonCache: e.target.checked }); if (e.target.checked) fermer(); }} /> Les cacher (les remettre : Réglages)</label>

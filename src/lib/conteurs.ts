@@ -30,6 +30,17 @@ export const CONTEURS: Conteur[] = [
     fins: ["Ainsi s'achève la tablette.", "C'est fini pour aujourd'hui. Range ton roseau.", "Voilà. Que Nisaba, déesse des scribes, te garde."],
   },
   {
+    id: "balam", nom: "Balam", titre: "le joueur de balle olmèque", genre: "homme",
+    qui: "Il vient du Mexique, chez les Olmèques. Il frappe sa balle de caoutchouc avec les hanches et l'envoie valdinguer partout. Il connaît toute l'histoire, mais attention à sa balle !",
+    image: "", couleur: "#6b4a2a", hauteur: 0.92, vitesse: 1.08, annonce: "Allez, je te raconte {t}, et après on joue !",
+    essai: "Salut ! Moi c'est Balam, joueur de balle olmèque. Attention, ma balle rebondit partout !",
+    intros: ["Attends, je pose ma balle… Voilà !", "Hop ! Écoute bien, ça va aller vite !", "Balam est là, la balle aussi !"],
+    relances: ["Et hop, la suite !", "Tu suis ? On continue !", "Rebond suivant !", "Ce n'est pas fini !"],
+    fins: ["Et voilà ! On reprend la partie ?", "Fini ! Ma balle m'attend.", "C'est tout ! Attention, je relance !"],
+    aie: ["Hé ! Un joueur de balle, ça se respecte !", "Aïe ! Même ma balle tombe moins fort que moi.", "Ouille ! Faute ! Faute !"],
+    coucou: ["Tu veux jouer ?", "Oui ? Vite, ma balle roule !"],
+  },
+  {
     id: "se", nom: "Épi", titre: "l'épi d'orge de Sumer", genre: "enfant",
     qui: "Le petit guide de l'appli. Un épi d'orge : à Sumer, la même orge servait à faire le pain et la bière. Lequel des deux a fait naître les villes ? On ne sait toujours pas ! Il parle vite et il est curieux de tout.",
     image: "", couleur: "#C8962E", hauteur: 1.35, vitesse: 1.05, annonce: "Aujourd'hui, on découvre : {t} !",
@@ -65,3 +76,16 @@ function versConteur(c: Cree): Conteur {
 export function tousConteurs(): Conteur[] { return [...CONTEURS, ...crees().map(versConteur)]; }
 export const conteurDe = (id?: string) => tousConteurs().find((c) => c.id === id) ?? CONTEURS[0];
 export const auHasard = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
+
+/** Ce que Balam raconte entre deux coups de balle (faits vérifiés). */
+export const FAITS_BALAM = [
+  "Le jeu de balle existe depuis au moins 1650 avant Jésus-Christ, au Mexique et en Amérique centrale.",
+  "Ma balle est en caoutchouc plein. Certaines pesaient jusqu'à 4 kilos !",
+  "On frappe la balle surtout avec les hanches, pas avec les pieds. C'est pour ça que j'ai cette grosse ceinture.",
+  "Le plus vieux terrain connu est à Paso de la Amada, au Mexique. Il a environ 3 600 ans.",
+  "Des balles de caoutchouc vieilles d'environ 3 600 ans ont été trouvées à El Manatí, au Mexique.",
+  "Les anneaux de pierre où passe la balle sont arrivés bien plus tard dans l'histoire du jeu.",
+  "Pendant que je joue, à Babylone, Hammurabi fait graver ses lois sur une grande pierre.",
+  "Les Olmèques, mon peuple, ont sculpté des têtes géantes en pierre, avec des casques comme le mien !",
+  "Les Sumériens ont inventé l'écriture vers 3300 avant Jésus-Christ. Moi j'ai inventé le rebond !",
+];

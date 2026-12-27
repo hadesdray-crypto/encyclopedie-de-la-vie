@@ -2,6 +2,7 @@
 import type { Look } from "./figure";
 export const LOOKS_DEPART: Record<string, Look> = {
   kubaba: { corps: 1, peau: 2, coiffure: 2, cheveux: 1, tenue: 8, acc: ["collier", "bracelets", "biere", "sandales"] },
+  balam: { corps: 3, peau: 4, coiffure: 4, cheveux: 0, tenue: 20, acc: ["ceinture-balle", "casque", "genouillere", "collier"] },
   lunanna: { corps: 5, peau: 3, coiffure: 0, cheveux: 4, tenue: 10, acc: ["barbe", "tablette", "calame"] },
 };
 const CLE = "civ-looks";

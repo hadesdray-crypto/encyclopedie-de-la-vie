@@ -1,15 +1,31 @@
 // Les personnages qui vivent sur l'écran, comme dans Footdex : ils se promènent, on les touche, on les déplace
 // (rester appuyé), on les lance d'un coup de doigt (ils volent, tombent, râlent). Toucher le compagnon ouvre son menu.
 import { useEffect, useRef, useState } from "react";
-import { auHasard, conteurDe } from "../lib/conteurs";
+import { auHasard, conteurDe, FAITS_BALAM } from "../lib/conteurs";
 import { useReglages } from "../lib/reglages";
 import { parler, useParleur } from "../lib/voix";
 import { Bonhomme } from "./Bonhomme";
 
 const L = 64, HT = 72; // taille du personnage à l'écran
-type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne";
+type Etat = "repos" | "marche" | "tenu" | "vol" | "sonne" | "frappe";
 type Corps = { x: number; y: number; vx: number; vy: number; etat: Etat; but?: { x: number; y: number }; jusqu: number; dir: 1 | -1; rot: number };
 const corps = new Map<string, Corps>(); // partagé : un personnage lancé peut en bousculer un autre
+
+// La balle de caoutchouc de Balam : elle rebondit partout, renverse les copains et secoue les boutons.
+const balle = { x: 120, y: 300, vx: 0, vy: 0, actif: false, dernierCoup: 0 };
+const REACTIONS = ["Oh ! Ça va ?", "Ha ha, bien fait !", "Attention !", "Ouh là, quelle chute !", "Tu ne t'es pas fait mal ?"];
+function reagir(sauf: string) {
+  // un copain réagit (une fois sur deux), pas tout le monde à la fois
+  const autres = [...corps.keys()].filter((k) => k !== sauf && corps.get(k)!.etat !== "vol");
+  if (!autres.length || Math.random() < 0.5) return;
+  const k = auHasard(autres);
+  window.setTimeout(() => parler(auHasard(REACTIONS), undefined, k), 900);
+}
+function secouer(x: number, y: number) {
+  const e = document.elementFromPoint(x, y)?.closest(".pierre, .item, .epoque, .large-bouton, .tuile, .medaillon, button") as HTMLElement | null;
+  if (!e || e.closest(".marcheur, .balle")) return;
+  e.classList.remove("touche-balle"); void e.offsetWidth; e.classList.add("touche-balle");
+}
 
 function zone() {
   const h = window.innerHeight, w = window.innerWidth;
@@ -20,8 +36,8 @@ export function Compagnons({ ouvrirMenu, cache }: { ouvrirMenu: () => void; cach
   const r = useReglages();
   if (cache || r.compagnonCache) return null;
   const principal = r.compagnon ?? "se";
-  const liste = [principal, ...(r.copains ?? []).filter((c) => c !== principal)].slice(0, 4);
-  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}</>;
+  const liste = [principal, ...(r.copains ?? []).filter((c) => c !== principal)];
+  return <>{liste.map((q, i) => <Marcheur key={q} qui={q} principal={i === 0} rang={i} promenade={r.promenade !== false} ouvrirMenu={ouvrirMenu} />)}{liste.includes("balam") && <Balle />}</>;
 }
 
 function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string; principal: boolean; rang: number; promenade: boolean; ouvrirMenu: () => void }) {
@@ -60,7 +76,7 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         if (c.y >= z.b && c.vy > 0) {
           c.y = z.b;
           if (c.vy > 700) { c.vy = -c.vy * 0.35; c.vx *= 0.6; }
-          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); }
+          else { c.vy = 0; c.vx = 0; c.rot = 0; changer("sonne"); c.jusqu = t + 1700; parler(auHasard(conteurDe(qui).aie ?? ["Aïe !"]), undefined, qui); reagir(qui); }
         }
       } else if (c.etat === "sonne") {
         if (t > c.jusqu) { changer("repos"); c.jusqu = t + 2500; }
@@ -68,6 +84,19 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
         const dx = c.but.x - c.x, dy = c.but.y - c.y, d = Math.hypot(dx, dy);
         if (d < 3) { changer("repos"); c.jusqu = t + 4000 + Math.random() * 9000; }
         else { const v = 55 * dt; c.x += (dx / d) * Math.min(v, d); c.y += (dy / d) * Math.min(v, d); }
+      } else if (qui === "balam" && balle.actif && (c.etat === "repos" || c.etat === "marche") && t > c.jusqu) {
+        const sol = z.b + HT - 12, bx = balle.x - L / 2, dx = bx - c.x, pres = Math.abs(dx) < 26 && balle.y > sol - 70;
+        if (pres && t - balle.dernierCoup > 700) {
+          // coup de hanche !
+          balle.dernierCoup = t; balle.vx = (Math.random() < 0.5 ? -1 : 1) * (450 + Math.random() * 650); balle.vy = -(900 + Math.random() * 700);
+          c.dir = balle.vx < 0 ? -1 : 1; changer("frappe"); c.jusqu = t + 380;
+          if (Math.random() < 0.12) { c.jusqu = t + 6000; window.setTimeout(() => parler(auHasard(FAITS_BALAM), undefined, "balam"), 400); }
+        } else {
+          c.dir = dx < 0 ? -1 : 1; if (c.etat !== "marche") changer("marche");
+          c.x += Math.sign(dx) * Math.min(Math.abs(dx), 150 * dt); c.y += (z.b - c.y) * Math.min(1, dt * 3);
+        }
+      } else if (c.etat === "frappe" as Etat) {
+        if (t > c.jusqu) changer("repos");
       } else if (c.etat === "repos" && promenade && t > c.jusqu) {
         c.but = { x: z.g + Math.random() * (z.d - z.g), y: z.h + Math.random() * (z.b - z.h) };
         c.dir = c.but.x < c.x ? -1 : 1; changer("marche");
@@ -126,4 +155,44 @@ function Marcheur({ qui, principal, rang, promenade, ouvrirMenu }: { qui: string
       {vue.etat === "sonne" && <div className="etoiles"><i /><i /><i /></div>}
     </div>
   );
+}
+
+function Balle() {
+  const el = useRef<HTMLDivElement>(null);
+  const g = useRef<{ bas: boolean; trace: { t: number; x: number; y: number }[] }>({ bas: false, trace: [] });
+  useEffect(() => {
+    const z = zone(); balle.x = z.d / 2; balle.y = z.h; balle.vx = 200; balle.vy = 0; balle.actif = true;
+    let raf = 0, avant = performance.now(), dernierSecoue = 0;
+    const tic = (t: number) => {
+      const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
+      const z = zone(), sol = z.b + HT - 12, R = 11;
+      if (!g.current.bas) {
+        balle.vy += 2200 * dt; balle.x += balle.vx * dt; balle.y += balle.vy * dt;
+        if (balle.x < R) { balle.x = R; balle.vx = Math.abs(balle.vx) * 0.8; }
+        if (balle.x > window.innerWidth - R) { balle.x = window.innerWidth - R; balle.vx = -Math.abs(balle.vx) * 0.8; }
+        if (balle.y < 70) { balle.y = 70; balle.vy = Math.abs(balle.vy) * 0.6; }
+        if (balle.y > sol) { balle.y = sol; balle.vy = Math.abs(balle.vy) > 160 ? -Math.abs(balle.vy) * 0.72 : 0; balle.vx *= 0.92; }
+        if (balle.y >= sol && Math.abs(balle.vx) < 20) balle.vx = 0;
+        const v = Math.hypot(balle.vx, balle.vy);
+        // la balle renverse les copains (pas Balam)
+        corps.forEach((o, k) => {
+          if (k === "balam" || o.etat === "vol" || o.etat === "tenu" || v < 380) return;
+          if (Math.hypot(o.x + L / 2 - balle.x, o.y + HT / 2 - balle.y) < 36) {
+            o.etat = "vol"; o.vx = balle.vx * 0.7; o.vy = -650; balle.vx *= -0.5; balle.vy *= 0.5;
+            window.dispatchEvent(new CustomEvent("civ-bouscule", { detail: k }));
+          }
+        });
+        if (v > 520 && t - dernierSecoue > 160) { dernierSecoue = t; secouer(balle.x, balle.y); }
+      }
+      if (el.current) { el.current.style.transform = `translate(${balle.x - R}px, ${balle.y - R}px) rotate(${balle.x * 3}deg)`; }
+      raf = requestAnimationFrame(tic);
+    };
+    raf = requestAnimationFrame(tic);
+    return () => { cancelAnimationFrame(raf); balle.actif = false; };
+  }, []);
+  // on peut aussi lancer la balle d'un coup de doigt
+  const bas = (e: React.PointerEvent) => { try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* rien */ } g.current = { bas: true, trace: [{ t: performance.now(), x: e.clientX, y: e.clientY }] }; };
+  const bouge = (e: React.PointerEvent) => { if (!g.current.bas) return; const now = performance.now(); g.current.trace.push({ t: now, x: e.clientX, y: e.clientY }); g.current.trace = g.current.trace.filter((p) => now - p.t < 110); balle.x = e.clientX; balle.y = e.clientY; balle.vx = 0; balle.vy = 0; };
+  const haut = () => { const tr = g.current.trace, a = tr[0], b = tr[tr.length - 1]; g.current.bas = false; if (a && b && b.t > a.t) { balle.vx = ((b.x - a.x) / (b.t - a.t)) * 1000; balle.vy = ((b.y - a.y) / (b.t - a.t)) * 1000; } };
+  return <div ref={el} className="balle" role="button" aria-label="La balle de Balam : lance-la d'un coup de doigt" onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut} />;
 }

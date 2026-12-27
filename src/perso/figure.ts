@@ -35,6 +35,7 @@ export const TENUES: { nom: string; type: string; c1: string; c2: string; motif?
   { nom: "Pagne doré du pharaon", type: "pagne", c1: "#f6e7b0", c2: "#2b4a8c", epoque: "egypte" },
   { nom: "Châle à trèfles du roi-prêtre", type: "royal", c1: "#efe4cc", c2: "#a3342a", motif: "trefles", epoque: "indus" },
   { nom: "Pagne de coton", type: "pagne", c1: "#efe9d8", c2: "#b5703e", epoque: "indus" },
+  { nom: "Tenue de joueur de balle", type: "pagne", c1: "#8a5a2e", c2: "#e8b64a", epoque: "olmeques" },
 ];
 
 export const ACCESSOIRES = [
@@ -45,6 +46,7 @@ export const ACCESSOIRES = [
   { id: "barbe-courte", nom: "Barbe courte" }, { id: "coiffe-ronde", nom: "Coiffe ronde (Hammurabi)" }, { id: "nemes", nom: "Némès du pharaon" },
   { id: "ousekh", nom: "Grand collier égyptien" }, { id: "khol", nom: "Yeux au khôl" }, { id: "fausse-barbe", nom: "Barbe postiche du pharaon" },
   { id: "plume", nom: "Plume dans les cheveux" }, { id: "lance", nom: "Lance de chasseur" },
+  { id: "ceinture-balle", nom: "Ceinture de joueur de balle" }, { id: "casque", nom: "Casque olmèque" }, { id: "genouillere", nom: "Genouillère" },
 ];
 
 /** Habiller un conteur à la mode d'une époque, en un toucher. */
@@ -61,6 +63,7 @@ export const MODES: { epoque: string; nom: string; femme: Look; homme: Look }[] 
   { epoque: "babylone", nom: "Babylone", homme: { corps: 3, peau: 2, coiffure: 1, cheveux: 0, tenue: 13, acc: ["barbe", "coiffe-ronde", "bracelets", "sandales"] }, femme: { corps: 1, peau: 2, coiffure: 1, cheveux: 0, tenue: 14, acc: ["collier", "bandeau", "bracelets"] } },
   { epoque: "egypte", nom: "Égypte", homme: { corps: 5, peau: 3, coiffure: 6, cheveux: 0, tenue: 15, acc: ["ousekh", "khol", "sandales"] }, femme: { corps: 0, peau: 3, coiffure: 6, cheveux: 0, tenue: 16, acc: ["ousekh", "khol", "bracelets"] } },
   { epoque: "egypte", nom: "Pharaon", homme: { corps: 5, peau: 3, coiffure: 0, cheveux: 0, tenue: 17, acc: ["nemes", "fausse-barbe", "ousekh", "khol", "baton"] }, femme: { corps: 0, peau: 3, coiffure: 6, cheveux: 0, tenue: 16, acc: ["nemes", "ousekh", "khol"] } },
+  { epoque: "olmeques", nom: "Joueur de balle (Olmèques)", homme: { corps: 3, peau: 4, coiffure: 4, cheveux: 0, tenue: 20, acc: ["ceinture-balle", "casque", "genouillere", "collier"] }, femme: { corps: 0, peau: 4, coiffure: 2, cheveux: 0, tenue: 20, acc: ["ceinture-balle", "genouillere", "collier"] } },
   { epoque: "indus", nom: "Indus", homme: { corps: 1, peau: 4, coiffure: 4, cheveux: 0, tenue: 18, acc: ["barbe-courte", "bandeau", "bracelets"] }, femme: { corps: 0, peau: 4, coiffure: 2, cheveux: 0, tenue: 19, acc: ["bracelets", "collier"] } },
 ];
 
@@ -110,6 +113,7 @@ function dessin(o: O, n: number): string {
   ${a("fausse-barbe") ? `<rect x="73" y="98" width="14" height="30" rx="3" fill="#14110d"/>${[104, 110, 116, 122].map((y) => `<path d="M74 ${y} H86" stroke="#e8b64a" stroke-width="1.6"/>`).join("")}` : ""}
   ${a("nemes") ? `<path d="M36 56 Q34 6 80 6 Q126 6 124 56 L134 104 L112 100 L114 50 Q80 36 46 50 L48 100 L26 104Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1.4"/>${[16, 26, 36].map((y) => `<path d="M40 ${y + 8} Q80 ${y - 6} 120 ${y + 8}" stroke="#2b4a8c" stroke-width="4" fill="none"/>`).join("")}${[60, 70, 80, 90].map((y) => `<path d="M30 ${y + 6} L46 ${y + 4} M114 ${y + 4} L130 ${y + 6}" stroke="#2b4a8c" stroke-width="4"/>`).join("")}<path d="M44 46 Q80 32 116 46" stroke="#2b4a8c" stroke-width="5" fill="none"/><path d="M80 10 q-5 7 0 14 q5 -7 0 -14" fill="#c0392b"/>` : ""}
   ${a("coiffe-ronde") ? `<path d="M36 48 Q36 10 80 10 Q124 10 124 48Z" fill="#7a2e2a"/><rect x="32" y="42" width="96" height="10" rx="5" fill="#e8b64a" stroke="#9a6b25" stroke-width="1"/>` : ""}
+  ${a("casque") ? `<path d="M36 54 Q36 6 80 4 Q124 6 124 54 L126 80 L112 80 L114 52 Q80 38 46 52 L48 80 L34 80Z" fill="#6b4a2a" stroke="#3a2616" stroke-width="1.6"/><path d="M40 44 Q80 28 120 44" stroke="#e8b64a" stroke-width="4" fill="none"/>${[52, 66, 80, 94, 108].map((x) => `<circle cx="${x}" cy="22" r="3" fill="#8a6a3e"/>`).join("")}` : ""}
   ${a("plume") ? `<path d="M110 30 Q132 0 124 -14 Q114 6 106 28Z" fill="#6e4e2c" stroke="#3a2616" stroke-width="1"/>` : ""}
   ${a("bandeau") ? `<path d="M40 44 Q80 28 120 44 L120 51 Q80 35 40 51Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1"/><circle cx="80" cy="36" r="4" fill="#2b5aa8"/>` : ""}
   ${a("couronne") ? `<path d="M38 50 Q38 6 80 4 Q122 6 122 50Z" fill="#e8b64a" stroke="#9a6b25" stroke-width="1.6"/><path d="M38 46 Q80 32 122 46" stroke="#9a6b25" stroke-width="3" fill="none"/>${[52, 66, 80, 94, 108].map((x) => `<path d="M${x} 12 Q${x + 4} 26 ${x} 40" stroke="#c8962e" stroke-width="2" fill="none"/>`).join("")}` : ""}`;
@@ -130,7 +134,7 @@ function dessin(o: O, n: number): string {
   const pied = (x: number) => `<ellipse cx="${x}" cy="${bot + 47}" rx="11" ry="5" fill="${sk}"/>${a("sandales") ? `<path d="M${x - 10} ${bot + 49} H${x + 10}" stroke="#7a4a24" stroke-width="3"/><path d="M${x - 5} ${bot + 43} L${x} ${bot + 47} L${x + 5} ${bot + 43}" stroke="#7a4a24" stroke-width="2" fill="none"/>` : ""}`;
   const lw = 17;
   const jambes = o.type === "pagne" || o.type === "peau"
-    ? `<rect x="${cx - lw - 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/><rect x="${cx + 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/>`
+    ? `<rect x="${cx - lw - 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/><rect x="${cx + 3}" y="${bot}" width="${lw}" height="44" rx="6" fill="${sk}"/>${a("genouillere") ? `<rect x="${cx - lw - 4}" y="${bot + 22}" width="${lw + 2}" height="9" rx="3" fill="#6b4a2a"/>` : ""}`
     : "";
   const jupe = o.type === "peau"
     ? `<path d="M${TL - 4} ${bot - 8} L${TR + 4} ${bot - 8} L${TR + 8} ${bot + 14} L${TR} ${bot + 22} L${cx + 6} ${bot + 16} L${cx - 4} ${bot + 26} L${TL - 2} ${bot + 18} L${TL - 9} ${bot + 22}Z" fill="${o.c1}" stroke="${o.c2}" stroke-width="1.6"/>${[[cx - 12, bot + 4], [cx + 10, bot + 10], [cx - 2, bot + 16]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${o.c2}" opacity=".6"/>`).join("")}`
@@ -155,6 +159,7 @@ function dessin(o: O, n: number): string {
    <g class="torso">
      ${bras(TL - 1, "armL", 1)}${bras(TR + 1, "armR", -1)}
      ${jupe}${haut}
+     ${a("ceinture-balle") ? `<path d="M${TL - 8} ${bot - 14} Q${cx} ${bot - 20} ${TR + 8} ${bot - 14} L${TR + 10} ${bot + 4} Q${cx} ${bot - 2} ${TL - 10} ${bot + 4}Z" fill="#5a3a1e" stroke="#2a1a0c" stroke-width="1.5"/>${[-18, -6, 6, 18].map((d) => `<path d="M${cx + d} ${bot - 16} V${bot + 1}" stroke="#8a6232" stroke-width="2"/>`).join("")}` : ""}
      ${a("ousekh") ? `<path d="M${cx - 26} ${top - 2} Q${cx} ${top + 34} ${cx + 26} ${top - 2} Q${cx} ${top + 14} ${cx - 26} ${top - 2}Z" fill="#2b8aa0"/>${[6, 12, 18].map((d) => `<path d="M${cx - 24 + d / 2} ${top} Q${cx} ${top + 14 + d} ${cx + 24 - d / 2} ${top}" stroke="${d === 12 ? "#e8b64a" : "#a3342a"}" stroke-width="2.6" fill="none"/>`).join("")}` : ""}
      ${a("collier") ? `<path d="M${cx - 16} ${top + 1} Q${cx} ${top + 20} ${cx + 16} ${top + 1}" stroke="#2b5aa8" stroke-width="4.5" fill="none" stroke-dasharray="4 2.5"/><circle cx="${cx}" cy="${top + 12}" r="3.4" fill="#e8b64a"/>` : ""}
    </g>`;

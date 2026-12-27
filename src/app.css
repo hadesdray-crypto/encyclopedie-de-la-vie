@@ -397,3 +397,9 @@ div.brique{pointer-events:none}
 .copain.choisi{outline:3px solid var(--lapis)}
 .copain-perso{display:flex;flex-direction:column;align-items:center;border:none;background:none;padding:0;font-size:12.5px}
 .copain small{font-weight:800;color:var(--lapis);font-size:11px}
+
+.balle{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a5a4a,#1a120c 70%);box-shadow:0 3px 5px rgba(0,0,0,.4);z-index:30;touch-action:none}
+.marcheur.e-frappe .marcheur-sens>div{animation:hanche .38s ease-out}
+@keyframes hanche{40%{transform:rotate(-14deg) translateX(6px)}}
+.touche-balle{animation:secoue .4s ease-out}
+@keyframes secoue{20%{transform:translate(-4px,2px) rotate(-1.5deg)}40%{transform:translate(4px,-2px) rotate(1.5deg)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,0)}}
